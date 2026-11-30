@@ -80,6 +80,24 @@
 			color:#F7F7E4;
 			background:#444444;
 		}
+		ecsc-rules {
+			display: block;
+			background: #000518;
+			color: #FFF;
+			font-family: sans-serif;
+			padding: 4px 16px;
+			margin: 8px 0 8px -50px;
+			border-radius: 8px;
+			p:has(i) {
+				text-wrap: pretty;
+			}
+			i {
+				color: #57C1FF;
+			}
+			a[href] {
+				color: inherit;
+			}
+		}
 	</style>
 </head>
 <body>
@@ -123,13 +141,40 @@ Valid challenge targets are located at:
 <li>instances.x3c.tf:30000-65535 (tcp/udp)  </li>
 </ol>--></li>
 <li>Don't share flags or discuss challenges outside of your team while the CTF is running. <br>
-<ol>
+<ul>
 <li>You are, of course, allowed to discuss the challenges and share solutions once the CTF has ended.  </li>
-</ol></li>
+</ul></li>
+<li>No AI. <br>
+<ul>
+<li><details><summary>(more details)</summary>
+<ecsc-rules>
+<p><b><i>We're stealing the <a href="https://handbook.ecsc2026.de/competition/#611-llm-usage-restrictions">ECSC no AI policy</a>, so essentially:</i></b></p>
+<p>The use of large language models (LLMs) is restricted during the competition. This section describes which kinds of LLM usage are allowed and which are prohibited.</p>
+<p>The term LLM is used here, but the same rules apply to other models that behave similarly to an LLM, even if they are not formally LLMs.</p>
+<p>It is not always clear whether a service uses an LLM, and the LLM features are not always easy to turn off. To leave participants as much freedom as possible within the spirit of the competition, below is a non-exhaustive list of cases where the organizers have a clear stance.</p>
+<p><b>Prohibited</b></p>
+<ul>
+<li>Agentic AI, such as Codex or Claude Code
+<li>LLM-based chats, such as ChatGPT
+<li>LLM-based code completion, such as Copilot
+<li>AI summaries in search engines such as Google
+<li>AI search, such as Google Search in AI mode
+<li>Locally run models
+</ul>
+<p><b>Allowed, for their intended purpose only</b></p>
+<ul>
+<li>Translation software, such as DeepL, for translating text
+<li>OCR software
+<li>Pregenerated content, such as LLM-generated blog posts or services like DeepWiki. The content must be pregenerated: using any interactive LLM features these services offer (e.g. DeepWiki's chat) is forbidden.
+</ul>
+<p>If you are unsure whether a service you want to use is allowed, ask the organizers.</p>
+</ecsc-rules>
+</details></li>
+</ul></li>
 <li>Have fun! <br>
-<ol>
+<ul>
 <li>Let others have fun too! We're an inclusive CTF and discrimination or harassment will not be tolerated.</li>
-</ol></li>
+</ul></li>
 </ol>
 <p>Rules around LLM tool usage will be coming soon, but our intent is to provide a human experience for humans and other living beings.</p>
 <p><i>Note: The rules are <span style="color:darkred">work in progress</span> and <span style="color:darkred">will change</span> before the CTF begins.</i></p>
