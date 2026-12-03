@@ -191,6 +191,120 @@ Music: ??? (surprise!)</p>
 const PRE_SITE_VER = 1;
 const TARGET_TIME = 1796407200*1000;
 
+// rebane epic oidc
+if (!window?.xD)
+    window.xD = (() => {
+        const REDIRECT_URI = document.domain.includes("test") ? `https://${document.domain}/frontend/oidc-callback` : "https://x3c.tf/";
+        const LOGOUT_URI = "https://idp.x3c.tf/if/flow/default-invalidation-flow/";
+        const CLIENT_ID = "berg-client";
+        const PRE = "x26";
+        let refreshTimeout;
+
+        async function bufferToBase64(buffer) {
+          const base64url = await new Promise(r => {
+            const reader = new FileReader()
+            reader.onload = () => r(reader.result)
+            reader.readAsDataURL(new Blob([buffer]))
+          });
+          return base64url.slice(base64url.indexOf(',') + 1);
+        }
+    
+        function cryptoHex(bytes) {
+            return Array.from(crypto.getRandomValues(new Uint8Array(bytes)))
+                .map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+    
+        async function login() {
+            const state = cryptoHex(16);
+            const code_verifier = cryptoHex(32);
+            const code_verifier_enc = new TextEncoder().encode(code_verifier);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', code_verifier_enc);
+            const code_challenge = (await bufferToBase64(new Uint8Array(hashBuffer))).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
+    
+            localStorage.setItem(`${PRE}-state`, state);
+            localStorage.setItem(`${PRE}-verifier`, code_verifier);
+    
+            const params = {
+                "client_id": CLIENT_ID,
+                "redirect_uri": REDIRECT_URI,
+                "response_type": "code",
+                "scope": "openid offline_access",
+                "state": state,
+                "code_challenge": code_challenge,
+                "code_challenge_method": "S256",
+                "response_mode": "query",
+            };
+            document.location = `/api/openid/authorize?${new URLSearchParams(params)}`;
+        }
+    
+        async function logout() {
+            localStorage.removeItem(`${PRE}-refresh`);
+            await fetch("/api/openid/end-session");
+            document.location.href = LOGOUT_URI;
+        }
+    
+        async function fetchAccessToken(code = null) {
+            const params = code ? {
+                "client_id": CLIENT_ID,
+                "code": code,
+                "redirect_uri": REDIRECT_URI,
+                "code_verifier": localStorage.getItem(`${PRE}-verifier`),
+                "grant_type": "authorization_code",
+            } : {
+                "client_id": CLIENT_ID,
+                "refresh_token": localStorage.getItem(`${PRE}-refresh`),
+                "grant_type": "refresh_token",
+            };
+            try {
+                const resp = await fetch("/api/openid/token", {
+                      "headers": { "content-type": "application/x-www-form-urlencoded" },
+                      "body": new URLSearchParams(params),
+                      "method": "POST",
+                    });
+                const {access_token, refresh_token, expires_in} = await resp.json();
+                if (refreshTimeout)
+                    clearTimeout(refreshTimeout);
+                refreshTimeout = setTimeout(() => fetchAccessToken(), expires_in*1000);
+                localStorage.setItem(`${PRE}-refresh`, refresh_token);
+                localStorage.setItem(`${PRE}-access`, access_token);
+                localStorage.setItem(`${PRE}-expires`, Math.floor(Date.now()/1000 + expires_in));
+                return access_token;
+            } catch (e) {
+                // idk some error, token probably expired
+                console.error(e);
+                localStorage.removeItem(`${PRE}-refresh`);
+            }
+        }
+
+        async function getAccessToken() {
+            const refresh_token = localStorage.getItem(`${PRE}-refresh`);
+            if (!refresh_token || refresh_token === "undefined") return localStorage.removeItem(`${PRE}-refresh`);
+            const expires_at = parseInt(localStorage.getItem(`${PRE}-expires`, 0));
+            if (!isNaN(expires_at) && Date.now()/1000 < expires_at) return localStorage.getItem(`${PRE}-access`);
+            return await fetchAccessToken();
+        }
+
+        async function getHeader() {
+            const access_token = await getAccessToken();
+            return access_token ? {"Authorization": `Bearer ${access_token}`} : {};
+        }
+        
+        async function init() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const state = localStorage.getItem(`${PRE}-state`);
+            if (state && urlParams.get("state") === state) {
+                const code = urlParams.get("code");
+                if (code) {
+                    history.pushState({}, "", "?");
+                    localStorage.removeItem(`${PRE}-state`);
+                    await fetchAccessToken(code);
+                }
+            }
+        }
+
+        return {init, login, logout, getHeader, getAccessToken};
+    })();
+
 const time_offset = null;
 
 const countdownTime = document.querySelector("#countdown");
@@ -212,6 +326,10 @@ function animate() {
 		document.location.reload();
 		return;
 	}
+}
+
+window.onload = async () => {
+	await xD.init();
 }
 
 animate();
