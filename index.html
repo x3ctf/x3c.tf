@@ -98,12 +98,30 @@
 				color: inherit;
 			}
 		}
+		#account {
+			& > div {
+				display: flex;
+				gap: 8px;
+				align-items: center;
+			}
+			button { background:#4B492F; color:#FFF; font:inherit; border:none; cursor:pointer; padding: 8px 12px }
+		}
 	</style>
 </head>
 <body>
 <div></div>
 <h1>x3CTF 2026</h1>
 <p id="countdown"></p>
+<section id="account">
+	<p>
+	<div class="loggedIn" style="display:none">
+		<button onclick="xD.logout()">Log out</button><div id="username">asdasd</div>
+	</div>
+	<div class="loggedOut">
+		<button onclick="xD.login()">Log in</button><button onclick="document.location.href='https://idp.x3c.tf/if/flow/berg-enrollment/'">Register</button>
+	</div>
+	</p>
+</section>
 <section>
 <h2>About</h2>
 
@@ -120,7 +138,7 @@
 
 ...
 
-<p>The prizes are still being determined. More information to come.</p>
+<p>We haven't figured them out yet, sorry :(.</p>
 
 <p>We reserve the right to not send out a physical prize if shipping it would be prohibitively difficult or expensive (<a href="https://www.omniva.ee/public/files/failid/hinnakiri-rv-pakiteenused-era-est-en-2024.pdf">shipping costs</a> over 50€ will be decided on a case-by-case basis).</p>
 </section>
@@ -129,22 +147,22 @@
 
 <ol>
 <li>You are allowed to play either individually or with a team. When playing with a team, register and use a single account for the entire team.  
-<!--<ol> same as the other one
+<ol> same as the other one
 <li>If playing on a team, you are allowed to also have 1 personal account, but you are not allowed to submit flags on the personal account.  </li>
-</ol>--></li>
+</ol></li>
 <li>There is no bruteforce or scanning of public infrastructure required to solve the challenges.  </li>
-<li>Attacking or abusing the organizers infrastructure is forbidden.<!--<br /> commenting this out to make the landing page less noisy
+<li>Attacking or abusing the organizers infrastructure is forbidden.<br />
 Valid challenge targets are located at:  
 <ol>
 <li>https://&lt;UUID>.x3c.tf&ZeroWidthSpace;:1337  </li>
 <li>https://&lt;UUID>.x3c.tf&ZeroWidthSpace;:31337  </li>
 <li>instances.x3c.tf:30000-65535 (tcp/udp)  </li>
-</ol>--></li>
+</ol></li>
 <li>Don't share flags or discuss challenges outside of your team while the CTF is running. <br>
 <ul>
 <li>You are, of course, allowed to discuss the challenges and share solutions once the CTF has ended.  </li>
 </ul></li>
-<li>No AI. <br>
+<li><b>No AI.</b> <br>
 <ul>
 <li><details><summary>(more details)</summary>
 <ecsc-rules>
@@ -176,8 +194,6 @@ Valid challenge targets are located at:
 <li>Let others have fun too! We're an inclusive CTF and discrimination or harassment will not be tolerated.</li>
 </ul></li>
 </ol>
-<p>Rules around LLM tool usage will be coming soon, but our intent is to provide a human experience for humans and other living beings.</p>
-<p><i>Note: The rules are <span style="color:darkred">work in progress</span> and <span style="color:darkred">will change</span> before the CTF begins.</i></p>
 </section>
 <section>
 <h2>Credits</h2>
@@ -328,12 +344,23 @@ function animate() {
 	}
 }
 
-window.onload = async () => {
-	await xD.init();
+async function checkLogin() {
+	try {
+		const playerData = (await (await fetch("./api/players/current", {"headers": await xD.getHeader()})).json());
+		document.querySelector("#username").innerText = playerData.name;
+		document.querySelectorAll(".loggedOut").forEach(e => e.style.display = "none");
+		document.querySelectorAll(".loggedIn").forEach(e => e.style.display = "");
+		localStorage.setItem("x26-username", playerData?.name);
+		localStorage.setItem("x26-userid", playerData?.id);
+	} catch {}
 }
 
-animate();
-setInterval(animate, 1000);
+window.onload = async () => {
+	animate();
+	setInterval(animate, 1000);
+	await xD.init();
+	checkLogin();
+}
 </script>
 </body>
 </html>
