@@ -625,6 +625,8 @@ winner-name,winner-name2 {
 <script>
 var IS_ARCHIVE = true;
 
+const fuckedUp = location.hash == "#fuckedup";
+
 const creditsRoll = document.getElementById`creditsRoll`;
 const preDrop = document.getElementById`preDrop`;
 const x3clogo1 = document.getElementById`x3clogo1`;
@@ -1047,7 +1049,7 @@ vinh0212
 luzaurus
 magic
 Squareroots
-`.split("\n").filter(e=>e.length).filter(e=>!["xtea418"].includes(e));
+`.split("\n").filter(e=>e.length).filter(e=>!["xtea418"].includes(e) || fuckedUp);
 
 function fillCreditsRoll() {
 	creditsRoll.innerHTML=`<img style="width:50%" src="../design/x3_26_logo_wide_v3.svg">
@@ -1069,7 +1071,7 @@ function fillCreditsRoll() {
 <div class="challsHere"></div>
 <h2>Platform</h2>
 <p>Berg by NoRelect</p>
-<p>x3OS by Rebane</p>
+<p>x3OS by Rebane</p>`+(fuckedUp?'':`
 <h2>Tweaks</h2>
 <p>subway surfers by Coderion</p>
 <p>Flagstealer by nikost</p>
@@ -1079,7 +1081,7 @@ function fillCreditsRoll() {
 <p>POV: You clicked 'allow notifications' on a shady site by Astrid</p>
 <p>coundown by Coderion</p>
 <p>Battery Sync (for Firefox users :D) by shadow-root</p>
-`;
+`);
 	const challsHere = creditsRoll.querySelector(".challsHere");
 	const difficulties = [
         "leet",
@@ -1622,7 +1624,7 @@ async function init() {
 	//todo:
 	//tryLoadUser();
 	try {
-		const data = await (await fetch("data.json")).json();
+		const data = await (await fetch(fuckedUp?"data-wrong.json":"data.json")).json();
 		solvesData = data["solves"];
 		challengesData = data["challenges"];
 		playersData = data["players"];
@@ -1632,7 +1634,7 @@ async function init() {
 		//loggedInMsg.innerText = `Hi ${myTeam}, press the button below to start :3`
 		//populateUsernames();
 		setTimeout(async() => {
-			const data2 = await (await fetch("data.json?2")).json();
+			const data2 = await (await fetch(fuckedUp?"data-wrong.json?2":"data.json?2")).json();
 			solvesData = data2["solves"];
 			challengesData2 = data2["challenges"];
 			playersData2 = data2["players"];
