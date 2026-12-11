@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>x3CTF 2026 o/</title>
+	 <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Doto:wght@100..900&family=Geo:ital@0;1&family=Patrick+Hand&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=UnifrakturCook:wght@700&display=block" rel="stylesheet">
+    <style type="text/css">
+    	html,body {
+    		margin: 0;
+    		overflow: clip;
+    		font-family: "Cherry Bomb One";
+    		--bg: #FF00C8;
+    		--fg: #2FCFFF;
+    		--aux1: #000;
+    		--aux2: #FFF;
+    		background: var(--bg);
+    		color: var(--fg);
+    	}
+ 		no-scroll {
+ 			display: flex;
+ 			position:fixed;
+ 			top:0;
+ 			left:0;
+ 			width:100vw;
+ 			height:100vh;
+ 			contain: strict;
+ 			perspective: 800px;
+ 			&, * {cursor: url("dot.png") 0 0, auto}
+ 		}
+ 		p-1080 {
+ 			display: flex;
+ 			position: absolute;
+ 			width: 1920px;
+ 			height: 1080px;
+ 			transform-origin: 0 0;
+ 			overflow: visible;
+ 			--scale: min(100vw / 1920px, 100vh / 1080px);
+ 			scale: var(--scale);
+ 			translate: calc((100vw - var(--scale) * 1920px) / 2) calc((100vh - var(--scale) * 1080px) / 2);
+ 		}
+ 		p-10802 {
+ 			display: flex;
+ 			z-index:1;
+ 			position: absolute;
+ 			width: 1920px;
+ 			height: 1080px;
+ 			transform-origin: 0 0;
+ 			overflow: visible;
+ 			--scale: min(100vw / 1920px, 100vh / 1080px);
+ 			scale: var(--scale);
+ 			translate: calc((100vw - var(--scale) * 1920px) / 2) calc((100vh - var(--scale) * 1080px) / 2);
+ 			/*perspective: 800px;*/
+ 			&,* {transform-style: preserve-3d}
+ 		}
+ 		x3-bg {
+ 			position: absolute;
+ 			top:0;left:0;
+ 			display: flex;
+ 			font-size: 1300px;
+ 			line-height: 0;
+ 			 translate: -105px -758px;
+			letter-spacing: -420px;
+			color:var(--aux2);
+			p {
+/* 				-webkit-text-stroke: 4px #000;*/
+ 				&:nth-child(1) { transform: skewY(-30deg) scaleX(0.75) }
+ 				&:nth-child(2) { transform: skewY(30deg) scaleX(0.75); color: var(--aux1); }
+ 				&:nth-child(3) { transform: skewY(-30deg) scaleX(0.75) translateY(100px) }
+ 				&:nth-child(4) { transform: skewY(30deg) scaleX(0.75); color: var(--aux1); }
+ 				&:nth-child(5) { transform: skewY(-30deg) scaleX(0.75) }
+ 			}
+ 		}
+ 		.dc {
+ 			position: absolute;
+ 			top: 0;
+ 			left: 0;
+ 			font-size: 32px;
+ 			transition: transform 0.5s, opacity 2s 5s;
+ 			transform: var(--trans);
+ 			opacity: 0;
+ 			@starting-style {
+ 				transform: skew(0deg,0deg) rotateY(90deg);
+ 				opacity:1;
+ 			}
+ 		}
+ 		.dc {
+ 			position: absolute;
+ 			top: 0;
+ 			left: 0;
+ 			font-size: 32px;
+ 			transition: transform 0.5s, opacity 2s 5s;
+ 			transform: var(--trans);
+ 			opacity: 0;
+ 			@starting-style {
+ 				transform: skew(0deg,0deg) rotateY(90deg);
+ 				opacity:1;
+ 			}
+ 		}
+ 		cur-sor {
+ 			display: block;
+ 			position: absolute;
+ 			top: 0;
+ 			left: 0;
+ 			transition: scale 0.5s, opacity 0.5s;
+ 			transform-origin: 32px 0;
+ 			width:64px;
+ 			height:64px;
+ 			pointer-events:none;
+ 			mix-blend-mode: difference;
+ 			@starting-style {
+ 				scale: 0;
+ 			}
+ 		}
+ 		cur-sors2 {
+ 			position:absolute;
+ 			display:block;
+ 			inset:0;
+/* 			filter: blur(4px);*/
+ 			pointer-events:none;
+ 		}
+ 		cur-sors2 cur-sor {
+ 			mix-blend-mode: initial!important;
+ 			background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="%23000" stroke="%23000" stroke-linecap="round" stroke-linejoin="round"><path d="m15.39,19.94l-3.95-2.89c-.85-.62-1.17-1.73-.78-2.71L15.59,2.02c.15-.37.67-.37.82,0l4.93,12.32c.39.97.07,2.09-.78,2.71l-3.95,2.89c-.36.27-.86.27-1.22,0Z"/></svg>')!important;
+ 		}
+ 		::selection {
+ 			color: #000;
+ 			background: #FFF;
+ 		}
+ 		#volumeControl {
+	position:fixed;
+	top:50%;
+	right: 32px;
+	    width: 50vh;
+    rotate: -90deg;
+    transform-origin: 100% 0;
+    translate: 0 calc(-25vh + 50%);
+    opacity: 0;
+    transition: opacity 0.4s;
+    &::before {
+    	position: absolute;
+    	content:"";
+    	inset: -24px;
+    }
+    &:hover {
+    	opacity: 1;
+    	transition: opacity 0.4s;
+    }
+    &.tutorial::after {
+        pointer-events: none;
+        position: absolute;
+        color: #000;
+        content: "Adjust volume here -->";
+        text-shadow: 2px 2px #FFF;
+        right: -4px;
+        rotate: 90deg;
+        bottom: 0;
+        transform-origin: 100% 0;
+        translate: -24vh;
+        font-family: 'Nokia';
+        font-size: 2rem;
+        opacity: 0;
+        transition: opacity 1s 3s;
+        @starting-style {
+        	opacity:1;
+        }
+    }
+	-webkit-appearance: none;
+          --t: 0;
+          height: 8px;
+          border-radius: 99Q;
+          background: linear-gradient(#8194A3,#BEE6FF,#86C5F8,#439ADF,#025FAC,#1A71B8,#3F85C1,#15456D), linear-gradient(#959595,#959595,#C2C2C2,#EFEFEF,#EFEFEF);
+          background-size: calc(var(--t) * 100%) 100%, 100% 100%;
+          background-repeat: no-repeat;
+          @supports selector(::-moz-range-progress) { 
+            background: linear-gradient(#959595,#959595,#C2C2C2,#EFEFEF,#EFEFEF);
+            background-size: 100% 100%;
+          }
+          box-shadow: 0 0 2px #000;
+          &::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 5px;
+            height: 5px;
+            scale:3;
+            border-radius: 9Q;
+            background: linear-gradient(-150deg, #818284 10%, #E9E8E6);
+            box-shadow: 2px 2px 0 -1px inset #FFFB, 0 0 3px #0004, 0 0 3px inset #0001;
+            cursor: pointer;
+          }
+          &::-moz-range-thumb {
+            width: 5px;
+            height: 5px;
+            scale:3;
+            border: none;
+            border-radius: 9Q;
+            background: linear-gradient(-150deg, #818284 10%, #E9E8E6);
+            box-shadow: 2px 2px 0 -1px inset #FFFB, 0 0 3px #0004, 0 0 3px inset #0001;
+            cursor: pointer;
+          }
+          
+          &::-moz-range-progress {
+            height: 8px;
+            background: linear-gradient(#8194A3,#BEE6FF,#86C5F8,#439ADF,#025FAC,#1A71B8,#3F85C1,#15456D);
+            border-radius: 99Q;
+          }
+}
+		.x3clogo {
+font-family: "Cherry Bomb One";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    font-size: 185px;
+    translate: -50% -50%;
+    line-height: 0.7;
+    color: #FFF;
+    background: linear-gradient(#FE0142, #FF007D);
+    width: 700px;
+    height: 154px;
+    text-align: center;
+			&#x3clogo1 {background:#0000;color:#0000;-webkit-text-stroke: 2px #FE0142;}
+			&#x3clogo2 { contain: strict }
+			animation:x3clogo 1.06s 1 cubic-bezier(0,1,1,1), x3clogo2 0.76s 0.3s 1 cubic-bezier(0,0,1,0);
+			scale: 1;
+				rotate: 0deg;
+			& > div {
+				transform-origin: 50% 67%;
+				transform: scale(1.5);
+				scale: 1;
+				rotate: 0deg;
+				animation:x3clogo 1s 1;
+			}
+		}
+		@keyframes x3clogo {
+			from {
+				scale:0;
+				rotate:-5deg;
+			}
+			to {
+				scale: 1;
+				rotate: 0deg;
+			}
+		}
+		@keyframes x3clogo2 {
+			from {
+				transform: rotateY(0deg) rotateX(0deg) rotateZ(0deg);
+			}
+			to {
+				transform: rotateX(60deg) rotateY(20deg) rotateZ(0deg);
+			}
+		}
+		winner-name {
+    		animation: w1 4.5s 1 cubic-bezier(0,1,1,1) forwards;
+		}
+		winner-name2 {
+    		animation: w2b 4.470s 4s 1 cubic-bezier(1,0,1,0.8) forwards;
+		}
+#nowplaying {
+	display: block;
+	position: fixed;
+	bottom: 16px;
+	left: 0;
+	right: 0;
+	margin: 0 auto;
+	width: fit-content;
+	z-index: 50;
+	transition: opacity 8s;
+	pointer-events: auto;
+	text-align: center;
+	color: var(--fg);
+	& a {
+		color: inherit;
+		text-decoration: underline;
+	}
+}
+winner-name,winner-name2 {
+	display: flex;
+	position: absolute;
+	inset:0;
+    font-size: 185px;
+    color:#FFF;
+        align-items: center;
+    justify-content: center;
+    & > .team {
+    	position: absolute;
+    	white-space: pre;
+    	transform-origin: 50% 67%;
+    	    translate: 0 -30px;
+    }
+    & > .tsub {
+    	position: absolute;
+    	transform-origin: 50% 67%;
+    	    translate: 0 -160px;
+    	   scale:0.2;
+    }
+    & > .team2 {
+    	white-space: pre;
+    	position: absolute;
+    	transform-origin: 50% 67%;
+    	 translate: 0 -30px;
+    	 color: #0008;
+    	transform: translateZ(-50px);
+    }
+    app-icon {
+    	position:absolute;
+    	top:0;
+    	left:0;
+    	width:115px;
+    	height:115px;
+    	transition: transform 7s cubic-bezier(0,1,1,1);
+    	opacity: 0.9;
+    	&::after {
+    		position:absolute;
+    		content:attr(data-name);
+    		top:110%;
+    		left:0;
+    		right:0;
+    		text-align:center;
+    		font-family: Arimo, Helvetica, sans-serif;
+    		color:#FFF;
+    		text-shadow: 0 2px 1px #0008;
+    		font-size:16px;
+    	}
+    }
+    .bgg {
+    	position:absolute;
+    	inset:0;
+    	background:radial-gradient(var(--color),#0000 50%);
+/*    	opacity:0.5;*/
+    	transform: translateZ(-6000px) scale(30);
+    }
+}
+ 
+    #bg2 {
+    	position:absolute;
+    	inset:0;
+    	background:#000;
+    	transform: translateZ(-120000px) scale(500);
+		transform-style:initial;
+    }
+    no-scroll {
+    	-webkit-user-select: none;
+    	user-select: none;
+    }
+ @keyframes w1 {
+			from {
+				transform: rotateX(60deg) rotateY(-160deg) rotateZ(0deg);
+			}
+			to {
+				transform: rotateX(380deg) rotateY(10deg) rotateZ(-10deg);
+			}
+		}
+ @keyframes w2 {
+			from {
+				transform: rotateX(380deg) rotateY(10deg) rotateZ(-10deg);
+			}
+			to {
+				transform: rotateX(1080deg) rotateY(360deg) rotateZ(-90deg);
+			}
+		}
+ @keyframes w2b {
+			from {
+				transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+			}
+			to {
+				transform: rotateX(700deg) rotateY(350deg) rotateZ(-80deg);
+			}
+		}
+ @keyframes w3 {
+			from {
+				transform:  perspective(1000px) translateZ(-1000px) rotateX(-20deg) rotateY(-160deg) rotateZ(-1080deg) ;
+			}
+			to {
+				transform: perspective(400px) translateZ(0px) rotateX(30deg) rotateY(10deg) rotateZ(10deg) ;
+			}
+		}
+ @keyframes w4 {
+			from {
+				transform: perspective(400px) rotateX(30deg) rotateY(10deg) rotateZ(10deg);
+			}
+			to {
+				transform: perspective(800px) rotateX(30deg) rotateY(10deg) rotateZ(10deg);
+			}
+		}
+ @keyframes w4b {
+			from {
+				transform: rotateZ(0deg) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+			}
+			to {
+				transform: rotateZ(90deg) rotateX(20deg) rotateY(160deg) rotateZ(1080deg);
+			}
+		}
+
+ @keyframes w5 {
+			from {
+				transform: rotateX(-50deg) rotateY(-870deg) rotateZ(0deg);
+			}
+			to {
+				transform: rotateX(-5deg) rotateY(10deg) rotateZ(4deg);
+			}
+		}
+ @keyframes w6bX {
+			from,to {
+				transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+			}
+		}
+ @keyframes w6b {
+			from {
+				transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+			}
+			to {
+				transform: rotateX(50deg) rotateY(870deg) rotateZ(-120deg);
+			}
+		}
+
+ @keyframes w7 {
+			from {
+				transform: rotateX(-50deg) rotateY(-800deg) rotateZ(240deg);
+			}
+			to {
+				transform: rotateX(25deg) rotateY(10deg) rotateZ(-15deg);
+			}
+		}
+ @keyframes w8b {
+			from {
+				transform: translateZ(0px) rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+			}
+			to {
+				transform: translateZ(-5000px) rotateX(50deg) rotateY(870deg) rotateZ(-120deg);
+			}
+		}
+		black-overlay {
+			display: block;
+			inset:0;
+			position:absolute;
+			z-index:15;
+			background:#000;
+		}
+
+ 		p-10803 {
+/* 			cursor: auto;*/
+ 			display: flex;
+ 			position: absolute;
+ 			width: 1920px;
+ 			height: 1080px;
+ 			transform-origin: 0 0;
+ 			overflow: visible;
+ 			--scale: min(100vw / 1920px, 100vh / 1080px);
+ 			scale: var(--scale);
+ 			translate: calc((100vw - var(--scale) * 1920px) / 2) calc((100vh - var(--scale) * 1080px) / 2);
+ 			    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color:#000;
+    p {margin:0;position:relative}
+    .bg67{ 
+    	position:absolute;
+    	inset:-500px;
+    	background:radial-gradient(at 50% calc(var(--bg67) + 90%), #ffa50044,#000 50%), radial-gradient(at 60% calc(var(--bg67) + 90%), #ff03db44,#000 50%), radial-gradient(at 40% calc(var(--bg67) + 160%), #ff005e44,#000 50%), radial-gradient(at -1% calc(var(--bg67) + 140%), #ff000044,#000 50%),radial-gradient(at 75% calc(var(--bg67) + 140%), #ff000022,#000 50%), radial-gradient(at 50% calc(var(--bg67) + 50%), #ffc30044,#000 50%), #000;
+    	background-blend-mode: screen;
+    	transition: --bg67 5s cubic-bezier(0,1,0,1);
+    	--bg67: 0px;
+    	@starting-style {
+    		--bg67: 4000px;
+    	}
+     }
+    }
+    @property --bg67 {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+    @keyframes bg67 {
+    	from {
+
+    	}
+    	to {}
+    }
+
+    .bannedUser{
+    	color:red;
+    	position: absolute;
+    	top:0;
+    	left:0;
+    	transform: translate(0, 10vh);
+    	opacity: 0;
+    	font-size: 64px;
+    	transition: transform 4s linear, opacity 3s 1s linear, color 0.25s 1s;
+    	@starting-style{
+    		color:#FFF;
+    		transform: translate(0, 110vh);
+    		opacity: 1;
+    	}
+    }
+    #creditsRoll {
+    	position:absolute;
+    	display:flex;
+    	font-size: 48px;
+    	color:#FFF;
+    	p {margin:0}
+    	h2 {margin-bottom:0}
+    	left:0;
+    	top:0;
+    	width:1920px;
+    	translate: 0 -100%;
+    	transition: translate 32.83s linear;
+    	flex-direction: column;
+    	align-items: center;
+    	@starting-style {
+    		translate: 0 75vh;
+    	}
+    }
+    .challsHere {
+    	    display: flex;
+    flex-direction: row;
+        flex-wrap:wrap;
+    		    justify-content: center;
+    gap:32px;
+    	& > div {
+    		width: 800px;
+    &.solved > :last-child > :last-child {color:#93ff93}
+    		display: flex;
+    		gap: 20px;
+    			align-items: center;
+    		& > :first-child {
+    			width: 115px;
+    			height: 115px;
+    			flex-shrink: 0;
+    		}
+    		& > :last-child {
+    			& > :first-child {
+    			}
+    			& > :last-child {
+    				font-size: 0.8em;
+    			}
+    		}
+    	}
+    }
+    #audio:not(:hover) {opacity:0;display:none}/*todo display none?*/
+    #preDrop {
+    	position:absolute;
+    	top:0;
+    	left:0;
+    	color:#FFF;
+    	font-size: 48px;
+    	translate: calc(960px - 50%) calc(540px - 50%);
+    	filter: url(#captchaFilter);
+    }
+		#scrub {
+			z-index: 777;
+			width: 100%;
+			position: absolute;
+			top: 0;
+			left: 0;
+			height: 32px;
+			background: #FFF7;
+			transition: opacity 0.3s;
+			opacity: 0;
+			&:hover {
+				opacity: 0.9;	
+			}
+			&:active, &:has(:active) {
+				opacity: 1;	
+			}
+			& > div {
+				background: #FF849C;
+				width: 0%;
+				height: 100%;
+			}
+		}
+    </style>
+</head>
+<body>
+	<svg style="position:absolute;top:-99999px;left:-99999px" inert width="768" height="768" viewBox="0 0 768 768" xmlns="http://www.w3.org/2000/svg">
+  <filter id="captchaFilter">
+    <feTurbulence
+      type="turbulence"
+      baseFrequency="0.02"
+      numOctaves="4"
+      seed="0"
+      result="turbulence" />
+    <feDisplacementMap
+      in="SourceGraphic"
+      in2="turbulence"
+      scale="5"
+      xChannelSelector="R"
+      yChannelSelector="G" />
+  </filter>
+</svg>
+<no-scroll>
+	<p-1080>
+		<x3-bg>
+			<p>x</p>
+			<p>3</p>
+			<p>C</p>
+			<p>T</p>
+			<p>F</p>
+		</x3-bg>
+		<dc-msgs></dc-msgs>
+		<cur-sors></cur-sors>
+		<p style="position:absolute;top:0;left:0;translate:calc(960px - 50%) calc(50px + 100%);font-size:100px;line-height:0;margin:0" id="timeCountdown"></p>
+	</p-1080>
+	<p-10802 style="display:none">
+		<div id="bg2"></div>
+		<div id="creditsRoll"></div>
+		<div id="preDrop"></div>
+		<div id="x3clogo1" class="x3clogo" style="display:none"><div>x3CTF</div></div>
+		<div id="x3clogo2" class="x3clogo" style="display:none"><div>x3CTF</div></div>
+		<winner-name2 style="display:none"><winner-name><div>kalmarunionen</div></winner-name></winner-name2>
+	</p-10802>
+	<p-10803 style="display:none">
+		<div class="bg67"></div>
+		<p style="font-size:256px" id="tyname"></p>
+		<p style="font-size:64px">thank u for playing x3CTF :3</p>
+		<p style="font-size:32px">Music: Niomi - dykehitter</p>
+		<cur-sors2></cur-sors2>
+	</p-10803>
+	<black-overlay style="display:none"></black-overlay>
+</no-scroll>
+<div style="position:absolute;inset:0;background:#000;z-index:25;font-size:64px;text-align:center" id="clickToStart">Connecting....</div>
+<div id="nowplaying" style="display:none">now playing: <a target="_blank"></a></div>
+<audio id="audio" style="width:100%" controls preload="auto" src="x26tro.mp3" style="position:fixed;z-index:10"></audio>
+<div id="scrub" style="display:none"><div>
+<script>
+var IS_ARCHIVE = true;
+
+const creditsRoll = document.getElementById`creditsRoll`;
+const preDrop = document.getElementById`preDrop`;
+const x3clogo1 = document.getElementById`x3clogo1`;
+const x3clogo2 = document.getElementById`x3clogo2`;
+const wName = document.querySelector`winner-name`;
+const wName2 = document.querySelector`winner-name2`;
+const blackOverlay = document.querySelector`black-overlay`;
+	
+const noScroll = document.querySelector("no-scroll");
+const p1080 = document.querySelector("p-1080");
+const bg67 = document.querySelector(".bg67");
+const p10802 = document.querySelector("p-10802");
+const p10803 = document.querySelector("p-10803");
+const dcMsgs = document.querySelector("dc-msgs");
+let curSors = document.querySelector("cur-sors");
+const audio = document.getElementById("audio");
+//let TARGET_TIME=Date.now()-60_000*5;
+let TARGET_TIME = IS_ARCHIVE ? Date.now() : (new Date("2026-12-06T21:20:00.000Z")).getTime();
+//let TARGET_TIME=(new Date("2026-12-06T20:55:00.000Z")).getTime();
+
+// ARCHIVE - CONTROLS
+const SCRUB_MAX_TIME = (beat2time(233,170)/4*3+(11*60+10.224-0.05+beat2time(1/4,170)+beat2time(3/4,170)))*1000;//parts.at(-1).start;
+function updateScrub() {
+	document.querySelector("#scrub>div").style.width = `${(Date.now()-TARGET_TIME)/SCRUB_MAX_TIME*100}%`;
+}
+function scrubScrub(t) {
+	if (t < 0 || t >= 1) return;
+	const currentT = (Date.now()-TARGET_TIME)/SCRUB_MAX_TIME;
+	const newTime = (TARGET_TIME-SCRUB_MAX_TIME*(1-currentT)+SCRUB_MAX_TIME*(1-t));
+	const delta = newTime - TARGET_TIME;
+	audio.currentTime += delta;
+	// audio.play();
+	TARGET_TIME = newTime;
+	updateScrub();
+}
+document.querySelector("#scrub").onmousemove = (e) => (e.buttons == 1) && scrubScrub(e.pageX/e.currentTarget.offsetWidth);
+document.querySelector("#scrub").onmousedown = (e) => scrubScrub(e.pageX/e.currentTarget.offsetWidth);
+window.onkeydown = ({code}) => {
+	switch(code) {
+		case "ArrowLeft":
+			TARGET_TIME+=10000;
+			break;
+		case "ArrowRight":
+			TARGET_TIME-=10000;
+			break;
+		default:
+			break;
+	}
+}
+
+//let discordMessages = [];
+function newDcMsg(msg) {
+	try {
+	if (msg.length<512) {
+		//discordMessages = [...discordMessages.filter(e=>e[3]>Date.now()-10000), [...msg.split(" ").slice(0,2).map(e=>parseInt(e)),msg.split(" ").slice(2).join(" "),Date.now()]];
+		const [x,y] = msg.split(" ").slice(0,2).map(e=>parseInt(e));
+		const rand = mulberry32(x+y);
+		const el = document.createElement("p");
+		el.innerText = msg.split(" ").slice(2).join(" ");
+		el.classList.add("dc");
+		el.setAttribute("style",`--trans:skew(${(rand()*2-1)*20}deg, ${(rand()*2-1)*20}deg)`);
+		el.style.translate = `calc(${x}px - 50%) calc(${y}px - 50%)`;
+		dcMsgs.appendChild(el);
+		setTimeout(()=>el.remove(),7000);
+	}
+	} catch (e) { console.error(e) }
+}
+
+    // Epic random
+    function mulberry32(a) {
+        return function() {
+          var t = a += 0x6D2B79F5;
+          t = Math.imul(t ^ t >>> 15, t | 1);
+          t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+          return ((t ^ t >>> 14) >>> 0) / 4294967296;
+        }
+    }
+
+    const challIcons = {
+        "octopusss": "../design/octopusss.svg",
+        "kittidev": "../design/kittidev.svg",
+        "get-rotated-idiot": "../design/getrotatedidiot.svg",
+        "envelope": "../design/envelope2.svg",
+        "tier-list": "../design/tierlist.svg",
+        "rose": "../design/rose.svg",
+        "lucky-primes": "../design/luckyprimes.svg",
+        "tinkeratops": "../design/k8s.svg",
+        "lisp": "../design/aelmo_lisp.svg",
+    }
+        function getIcon(challName) {
+        const seed = [...challName].reduce((a,b,i)=>a+b.charCodeAt(0)*i,0);
+        const rand = mulberry32(seed);
+        let iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 115 115">
+    <defs>
+        <clipPath id="e">
+            <rect y="0" width="115" height="115" rx="21" ry="21" />
+        </clipPath>
+        <linearGradient id="f" x1="57.5" y1="-5.2" x2="57.5" y2="120.2" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#COLOR1" />
+            <stop offset=".50" stop-color="#COLOR2" />
+            <stop offset="1" stop-color="#COLOR3" />
+        </linearGradient>
+        <linearGradient id="h" x1="57.24" y1="-4.31" x2="57.24" y2="57.5" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#fff" stop-opacity=".8" />
+            <stop offset=".11" stop-color="#fff" stop-opacity=".7" />
+            <stop offset=".29" stop-color="#fff" stop-opacity=".56" />
+            <stop offset=".47" stop-color="#fff" stop-opacity=".44" />
+            <stop offset=".65" stop-color="#fff" stop-opacity=".36" />
+            <stop offset=".83" stop-color="#fff" stop-opacity=".32" />
+            <stop offset="1" stop-color="#fff" stop-opacity=".3" />
+        </linearGradient>
+    </defs>
+        <g style="clip-path:url(#e)">
+            <rect style="fill:url(#f)" x="-5.2" y="-5.2" width="125.41" height="125.41" rx="21" ry="21" />
+            <foreignObject x="0" y="0" width="115" height="115">
+                <div style="opacity:0.5;background:repeating-conic-gradient(#0000 0%, #FFF1 1.3%, #0000 2.2%, #FFF1 2.9%, #0000 3.4%, #FFF1 4.8%, #0000 6.5%),repeating-conic-gradient(#FFF1 0%, #0000 1%, #FFF1 1.9%, #0000 2.25%, #FFF1 2.55%, #0000 3.7%, #FFF1 5%);width: 100%;height: 100%;" xmlns="http://www.w3.org/1999/xhtml"></div>
+            </foreignObject>
+            <polyline fill="#COLOR4" points="POINTS"></polyline>
+            <path style="fill:url(#h)" d="m58.94,57.5c29.56,0,60.62-5.55,61.04-20.04l-.15-41.78-125.33.3.15,41.48c4.55,14.26,27.41,20.04,64.3,20.04Z" />
+        </g>
+</svg>`;
+        const baseColor = getRandomRGBSeeded(rand);
+        iconSvg = iconSvg.replace("COLOR1", baseColor.map(i=>i*0.5).map(e=>Math.floor(e).toString(16).padStart(2,0)).join``);
+        iconSvg = iconSvg.replace("COLOR2", baseColor.map(i=>i*0.5+64).map(e=>Math.floor(e).toString(16).padStart(2,0)).join``);
+        iconSvg = iconSvg.replace("COLOR3", baseColor.map(i=>i*0.5+128).map(e=>Math.floor(e).toString(16).padStart(2,0)).join``);
+        iconSvg = iconSvg.replace("COLOR4", [...getRandomRGBSeeded(rand),Math.floor(rand()*256)].map(e=>Math.floor(e).toString(16).padStart(2,0)).join``);
+        iconSvg = iconSvg.replace("POINTS", [...Array(10)].map(e=>(rand()*85+15).toFixed(2)+","+(rand()*85+15).toFixed(2)).join(" "));
+        return `data:image/svg+xml;base64,${btoa(iconSvg)}`
+    }
+    function iconForChall(challName) {
+        return challIcons[challName] ?? getIcon(challName);
+    }
+
+  /**********/
+ /* TIMING */
+/**********/
+
+let time_offset = null;
+function setTimeOffset(time) {
+	time_offset = Date.now() - time;
+}
+
+function getOffsetTime(canFallback = false) {
+	if (time_offset === null) return canFallback ? Date.now() : 0;
+	return Date.now() - time_offset;
+}
+
+ /***********/
+ /* CURSORS */
+/***********/
+
+let lastMouseCoords = [0,0];
+let preLastMouseCoords = [0,0];
+let lastWsCursor = [0,0];
+//p1080.oncontextmenu = (e) => {e.preventDefault(); e.stopPropagation();};
+noScroll.onmousemove = ({clientX, clientY}) => {
+	const {top, left, width, height} = p1080.getBoundingClientRect();
+	lastMouseCoords = [((clientX-left)/width)*1920, ((clientY-top)/height)*1080];
+	processCursors({"13333337":[...lastMouseCoords, Date.now()]});
+};
+
+function getRandomRGBSeeded(rand) {
+    return [Math.floor(rand()*256), Math.floor(rand()*256), Math.floor(rand()*256)];
+}
+
+function getCursorTex(curId) {
+	const rand = mulberry32(parseInt(curId=="13333337"?myWsId:curId,16)%0x10000);
+	const rgb = getRandomRGBSeeded(rand);
+	return `url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="%23${rgb.map(c=>(Math.floor(c/2)+128).toString(16).padStart(2,0)).join('')}" stroke="black" stroke-linecap="round" stroke-linejoin="round"><path d="m15.39,19.94l-3.95-2.89c-.85-.62-1.17-1.73-.78-2.71L15.59,2.02c.15-.37.67-.37.82,0l4.93,12.32c.39.97.07,2.09-.78,2.71l-3.95,2.89c-.36.27-.86.27-1.22,0Z"/></svg>')`;
+}
+
+function processCursors(cursors) {
+	const avgWebsocketResponse = cursors["13333337"]?0:(lastWsTimes[9]-lastWsTimes[0])/9;
+	let curCount = 0;
+	for (const [id, v] of Object.entries(cursors)) {
+		if (curCount++ > 10000) break;
+		const [x,y,last] = v;
+		let cur = document.getElementById(id);
+		if (!cur) {
+			cur = document.createElement("cur-sor");
+			cur.id = id;
+			//const rand = mulberry32(parseInt(id,16));
+			//cur.style.transform = `skew(${(rand()*2-1)*20}deg, ${(rand()*2-1)*20}deg)`;
+			cur.style.backgroundImage = getCursorTex(id);
+			curSors.appendChild(cur);
+		}
+		let newTranslate = `${x-32}px ${y}px`;
+		if (cur.style.translate != newTranslate) {
+			cur.style.transition = `scale 0.5s, opacity 0.5s, translate ${avgWebsocketResponse}ms linear, rotate ${avgWebsocketResponse}ms linear`;
+			cur.style.translate = newTranslate;
+			// cur.style.transform = `skew(${((960-x)/960)*20}deg, ${((540-y)/540)*-80}deg)`;
+			cur.style.rotate = `atan2(${960-x}, ${y-540})`;
+			// cur.style.transform = `skew(${((960-x)/960)*20}deg, ${((540-y)/540)*-80}deg)`;
+		}
+		cur.style.opacity = (last < Date.now()-10_000) ? 0 : 1;
+		if (last < Date.now()-11_000) {
+			delete cursors[id];
+			cur.remove();
+		}
+	}
+}
+
+
+  /*************/
+ /* WEBSOCKET */
+/*************/
+
+let cursors = {};
+let myWsId = "13333337";
+let lastWsTimes = Array(10).fill(0).map(e=>Date.now());
+let wsLog = [];
+let wsLogIdx = 0;
+
+/*
+So we fucked up and didn't get a clear websocket capture through
+my usual archival methods, but I still had a Chrome window open
+and after a fun "DevToolsing DevTools and then realizing I can
+just export a har" adventure I got a websocket log!
+The issue with this log is that it's from my computer, which
+has a clock that's off by 183ms. So to make sure that every
+thing is synced properly we have to apply the 183ms offset 
+to the websocket data capture.
+*/
+const REBANE_COMPUTER_TIMESHIFT = 183;
+
+fetch("ws_log_chrome_recovered.jsonl").then(r=>r.text()).then(r=>wsLog=r.split("\n").filter(e=>e.length).map(e=>JSON.parse(e)));
+function replay_ws() {
+	if (!wsLog.length) return;
+	const currentWsTime = getOffsetTime(true) - TARGET_TIME + (new Date("2026-12-06T21:20:00.000Z")).getTime() - REBANE_COMPUTER_TIMESHIFT;
+	while (wsLogIdx && wsLog[wsLogIdx-1]["time"] > currentWsTime) wsLogIdx--;
+	while (wsLog.length > wsLogIdx && wsLog[wsLogIdx]["time"] < currentWsTime) {
+		const e = wsLog[wsLogIdx];
+		wsLogIdx++;
+		if (!e.data.startsWith("uwui") && wsLog[wsLogIdx]["time"] < currentWsTime - 10000) continue;
+		process_ws_message(e.data);
+	}
+}
+
+function process_ws_message(data, ws) {
+  	if (!IS_ARCHIVE && data.startsWith("uwui")) {
+  		myWsId = data.split(" ")[1];
+  	} else if (data.startsWith("uwuc")) {
+  		//if (wsLog[wsLogIdx]["time"] < currentWsTime - 10000) return;
+  		lastWsTimes.shift();
+  		lastWsTimes.push(Date.now());
+  		if (audio.currentTime >= 12*60+28)// && audio.currentTime < 14*60+13.41)
+  			return;
+  		for (const cursor of data.split(" ").slice(1)) {
+  			const cursorId = cursor.slice(0,8);
+
+  			if (cursorId == myWsId) continue;
+  			if (cursorId.length !== 8) continue;
+  			const cursorPos = cursor.slice(8).split("x").map(z=>parseInt(z));
+  			cursors[cursorId] = [...cursorPos,Date.now()];
+  		}
+  		//cursors = data.split(" ").map(x=>x.split("x").map(z=>parseInt(z))).filter(e=>e[0]!=lastWsCursor[0]||e[1]!=lastWsCursor[1]);
+  		if (lastWsCursor[0] !== lastMouseCoords[0] || lastWsCursor[1] !== lastMouseCoords[1]) {
+  			lastWsCursor = [...lastMouseCoords];
+  			if (!IS_ARCHIVE)
+				ws.send(`cur ${Math.floor(lastMouseCoords[0])} ${Math.floor(lastMouseCoords[1])}`);
+  		}
+  		processCursors(cursors);
+  	} else if (data.startsWith("uwu")) {
+  		newDcMsg(data.slice(4));
+  	} else {
+  		const [_w1, site_ver, _w2, current_time, mvm] = data.split(" ");
+  		if (!IS_ARCHIVE) {
+	  		setTimeOffset(parseInt(current_time));
+			setTimeout(() => ws.send("meow"), 10000);
+  		}
+  	}
+}
+
+const WS_ENDPOINT = "wss://x3c.tf/irc/";
+function ws_connect() {
+	// live ws code - disabled
+  const ws = new WebSocket(WS_ENDPOINT);
+  //ws.onopen = () => ws.send("nya~");
+  ws.onopen = () => ws.send("cur -100 -100");
+
+  ws.onmessage = function(e) {
+  	process_ws_message(e.data, ws);
+  };
+
+  ws.onclose = function(e) {
+    console.log('Socket closed, reconnecting... ', e.reason);
+    setTimeout(() => ws_connect(), 1000);
+  };
+
+  ws.onerror = function(err) {
+    console.error('Socket error: ', err.message, 'Closing socket');
+    ws.close();
+  };
+};
+
+function getPlayerName(playerId) {
+	return playersData.find(p => p.id == playerId)?.name ?? playerId;
+}
+
+function fillForPlace(idx,label) {
+	wName.innerText = "";
+	let [uuid, score] = solvePlayerData.sortedPlayers[idx];
+	const rand = mulberry32(parseInt(uuid.slice(0,4),16));
+	let d = document.createElement("div");
+	d.classList.add("bgg");
+	//d.setAttribute("style",`--color:hsl(${rand()*360}deg 100% 50%)`);
+	d.setAttribute("style",`--color:hsl(${[286,62,175,222][idx]} 100% 50%)`);
+	wName.appendChild(d);
+
+	d = document.createElement("div");
+	d.classList.add("team");
+	const teamName = getPlayerName(uuid);
+	d.innerText = teamName;
+	d.style.scale = Math.min(1,1/(teamName.length/15));
+	wName.appendChild(d);
+
+	d = document.createElement("div");
+	d.classList.add("team2");
+	d.innerText = teamName;
+	d.style.scale = Math.min(1,1/(teamName.length/15));
+	wName.appendChild(d);
+
+	d = document.createElement("div");
+	d.classList.add("tsub");
+	d.innerText = label;
+	wName.appendChild(d);
+
+	const solvedChalls = solvePlayerData.sortedSolves.filter(e=>e.playerId==uuid).map(e=>e.challengeName);
+	solvedChalls.forEach(chall=>{
+		const appIcon = document.createElement("app-icon");
+		appIcon.style.backgroundImage = `url('${iconForChall(chall)}')`;
+		appIcon.style.backgroundSize = "100% 100%";
+		appIcon.dataset.name = challengesData.find(e=>e.name==chall).displayName;
+		const distance = (rand()*2-1.5);
+		const distanceAdjust = (1-distance)*0.75;
+		const xOff = (distanceAdjust*1920)*rand()+(1920-distanceAdjust*1920)/2;
+		const yOff = (distanceAdjust*1080)*rand()+(1080-distanceAdjust*1080)/2;
+		appIcon.style.transform = `translate3d(960px,540px,0) rotateX(${rand()*360}deg) rotateY(${rand()*360}deg) rotateZ(${rand()*360}deg)`;
+		setTimeout(()=>{
+			appIcon.style.transform = `translate3d(calc(${xOff}px - 50%),calc(${yOff}px - 50%),${1000*distance}px) rotateX(${rand()*360}deg) rotateY(${rand()*360}deg) rotateZ(${rand()*360}deg)`;
+		},16);
+		wName.appendChild(appIcon);
+	});
+}
+
+const BANNED_USERS = `
+Louis K. Goendong
+linkster78
+BogglingBuddies
+newbie12
+secfz
+Quangtd719
+S0LO_Cheeser
+linearthrone22
+502CTF
+zoverin
+louis
+flagaholic
+javanesse_lang
+CVLT
+MaiMeeFlag
+Luzaurus
+Nattt
+cyberman
+Kran
+xtea418
+CYBERDUNE CLUB
+gpt-oss-120b
+SSPS{CYB3R_T34M}
+ni
+CipherCartel
+TruongCongThanh
+c_shells_by_the_c_shors
+Magic
+EnumFirst
+ExploitX
+Brunnerne
+whoknows08122
+DWY_YK
+Felipebc2
+Gyr0gh0st
+griin
+s3gf4ult
+ronin_
+levoaaan
+Kentucky Flag Catchers
+raspberrypi
+TUCsec
+L4mar
+Alibsh12
+Fanta
+AbdoX2
+javaness_lang
+secfz  
+Jordansec
+Bugs B0unt3r
+gyr0gh0st
+AmbushDeKewl
+MaiMeeflag
+abdox2
+javaness
+kentucky
+jordansec
+bugs bount3r
+felipebc2
+lalith
+dwy_yk
+maimeeflag
+cyb340xwolf
+Rewind
+Spuffxz
+bqa
+fr3nzy
+lakiluk
+mrazek
+myre4m1
+raffox24
+ssxqw
+vinh0212
+luzaurus
+magic
+Squareroots
+`.split("\n").filter(e=>e.length).filter(e=>!["xtea418"].includes(e));
+
+function fillCreditsRoll() {
+	creditsRoll.innerHTML=`<img style="width:50%" src="../design/x3_26_logo_wide_v3.svg">
+<h2>x3 Team</h2>
+<p>Coderion</p>
+<p>DagurB</p>
+<p>Raptor</p>
+<p>rdx4.2</p>
+<p>Rebane</p>
+<p>ShadowCone</p>
+<h2>Additional writeup reviewers</h2>
+<p>aelmo</p>
+<p>Fabi_07</p>
+<p>Jorian</p>
+<p>Macabely</p>
+<p>tritoke</p>
+<p>Zukane</p>
+<h2>Challenges</h2>
+<div class="challsHere"></div>
+<h2>Platform</h2>
+<p>Berg by NoRelect</p>
+<p>x3OS by Rebane</p>
+<h2>Tweaks</h2>
+<p>subway surfers by Coderion</p>
+<p>Flagstealer by nikost</p>
+<p>larp by joseph</p>
+<p>Tortue.ca by Marx314</p>
+<p>My little scoreboard by ShadowCone</p>
+<p>POV: You clicked 'allow notifications' on a shady site by Astrid</p>
+<p>coundown by Coderion</p>
+<p>Battery Sync (for Firefox users :D) by shadow-root</p>
+`;
+	const challsHere = creditsRoll.querySelector(".challsHere");
+	const difficulties = [
+        "leet",
+        "hard",
+        "medium",
+        "easy",
+        "baby",
+    ];
+    const challenges = challengesData.sort(
+        (a,b) =>
+            (b.categories[0].localeCompare(a.categories[0])) ||
+            (difficulties.indexOf(b.difficulty) - difficulties.indexOf(a.difficulty)) ||
+            a.name.localeCompare(b.name)
+    );
+    challenges.forEach(chall=>{
+    	if (chall.name =="notification") return;
+    	const div = document.createElement("div");
+    	const div2 = document.createElement("div");
+    	const p1 = document.createElement("p");
+    	const p2 = document.createElement("p");
+    	p1.innerText = `${chall.displayName} by ${chall.author}`;
+    	const solvesCount = getFilteredSolves().filter(e => e.challengeName == chall.name).length;
+    	p2.innerText = `${solvesCount} solves`;
+    	if (isChallSolved(chall.name)) {
+    		div.classList.add("solved");
+    		p2.innerText += " (you included!)"
+    	}
+    	div2.appendChild(p1);
+    	div2.appendChild(p2);
+    	const img = document.createElement("img");
+    	img.src = iconForChall(chall.name);
+    	div.appendChild(img);
+    	div.appendChild(div2);
+    	challsHere.appendChild(div);
+    });
+}
+function isChallSolved(challName) {
+    try {
+        return solvesData.find(e => e.playerId == selfPlayerId && e.challengeName == challName);
+    } catch {
+        return false;
+    }
+}
+
+let inCredits = false;
+function scrubBack() {
+	inCredits = false;
+	curSors = document.querySelector("cur-sors");
+	document.querySelectorAll("cur-sor").forEach(e=>e.remove());
+	processCursors(cursors);
+	p10802.style.display = "none";
+	p10803.style.display = "none";
+	p10802.style.background = "#4440";
+	x3clogo1.style.display = "none";
+	x3clogo2.style.display = "none";
+	blackOverlay.style.display = "none";
+	bg2.style.background = "#112";
+	wName2.style.display = "none";
+	wName.style.animation = "";
+	wName.style.transition = "none";
+	preDrop.style.display = "none";
+	creditsRoll.style.display="none";
+	wName.style.opacity=1;
+	bg67.setAttribute("style","");
+}
+
+function creditsPart(){
+	const currentTime = audio.currentTime - parts.at(-1).start;
+	const currentBeat = time2beat(currentTime)*4/3; // fuck up time signature lmfao
+
+	inCredits = true;
+
+	if (once(currentBeat, 1)) {
+		animateHappy();
+		p10802.style.display = "";
+		p10803.style.display = "none";
+		p10802.style.background = "#4440";
+		x3clogo1.style.display = "none";
+		x3clogo2.style.display = "none";
+		blackOverlay.style.display = "none";
+		bg2.style.background = "#112";
+		wName2.style.display = "none";
+		wName.style.animation = "";
+		wName.style.transition = "none";
+		preDrop.style.display = "none";
+		creditsRoll.style.display="none";
+		wName.style.opacity=1;
+		curSors = document.querySelector("cur-sors");
+		// preDrop.style.display = "";
+		bg67.setAttribute("style","");
+	}
+/*
+
+	if (once(currentBeat, 16)) preDrop.innerText = "x3ctf 2026 is coming to a close";
+	if (once(currentBeat, 20)) preDrop.innerText = "was a pretty chaotic one this year";
+	if (once(currentBeat, 20)) preDrop.innerText = "";
+	/*
+x3ctf 2026 is coming to a close
+it was a pretty chaotic time this year
+but we hope y'all still had fun
+sorry about all the random rule changes
+and reschedulings and stuff we made
+god this outro is so rushed too
+i'm writing this like 25 minutes before it's supposed to go on
+but idk i hope y'all enjoy this stuff
+
+
+
+anyways time to announce the winners
+but uh first uh
+	
+*/
+	if (once(currentBeat, 68)) {//idk
+		preDrop.style.display = "";
+		preDrop.style.filter = "none";
+		preDrop.innerText = "lets announce the winners";
+	}
+
+	if (once(currentBeat, 71)) {
+		nowplaying.style.display = "none";
+		blackOverlay.style.display = "";
+		blackOverlay.style.opacity = "1";
+	}
+
+	// 72 - 88
+	if (once(currentBeat, 72)) {
+		preDrop.innerText = "jk first we have to ban these sloppers lmfao";
+		blackOverlay.style.display = "none";
+	}
+
+	BANNED_USERS.forEach((username,i)=>{
+		if (once(currentBeat,71.99+(/*88*/86-72)*(i/BANNED_USERS.length))) {
+			const bannedUser = document.createElement("div");
+			bannedUser.classList.add("bannedUser");
+			bannedUser.innerText = username;
+			bannedUser.style.translate = `calc(${1520*Math.random(0)+200}px - 50%)`;
+			p10802.appendChild(bannedUser);
+		}
+	});
+
+	if (once(currentBeat, 87)) {
+		fillCreditsRoll();
+		creditsRoll.style.translate = "0 75vh";
+	}
+
+	if (once(currentBeat, 87+4/12)) {
+		creditsRoll.style.display="";
+		preDrop.style.display = "none";
+		document.querySelectorAll(".bannedUser").forEach(e=>e.style.filter="opacity(0)")
+	}
+	if (once(currentBeat, 87+5/12)){
+		creditsRoll.style.display="none";
+		preDrop.style.display = "";
+		document.querySelectorAll(".bannedUser").forEach(e=>e.style.filter="")
+	}
+	if (once(currentBeat, 87+8/12)){
+		creditsRoll.style.display="";
+		preDrop.style.display = "none";
+		document.querySelectorAll(".bannedUser").forEach(e=>e.style.filter="opacity(0)")
+	}
+	if (once(currentBeat, 87+9/12)){
+		creditsRoll.style.display="none";
+		preDrop.style.display = "";
+		document.querySelectorAll(".bannedUser").forEach(e=>e.style.filter="")
+	}
+	if (once(currentBeat, 88)){
+		preDrop.style.display = "none";
+		preDrop.style.filter = "";
+		document.querySelectorAll(".bannedUser").forEach(e=>e.remove());
+		creditsRoll.style.display="";
+		creditsRoll.style.translate = "";
+	}
+
+	if (once(currentBeat, 119)) {
+		creditsRoll.style.display="none";
+		blackOverlay.style.display = "";
+	}
+
+	if (once(currentBeat, 119+8/12)) {
+		blackOverlay.style.display = "none";
+	}
+
+	if (once(currentBeat, 120)) {
+		preDrop.style.display = "";
+		preDrop.innerText = "okay so time to announce the real winners now";
+	}
+	if (once(currentBeat, 123))
+		preDrop.innerText = "thank you so much to everyone who played fair";
+	if (once(currentBeat, 127))
+		preDrop.innerText = "i hope you had lots of fun";
+	if (once(currentBeat, 131))
+		preDrop.innerText = "this one is for you <3";
+
+	if (currentBeat >= 120 && currentBeat < 134+8/12) {
+		//let t = ((currentBeat-120)/(14+8/12));
+		//let t = ((Math.floor(currentBeat*3)/3-120)/(14+8/12));
+		let t = Math.min(1,((Math.floor(currentBeat*3)/3-120)/(14)));
+		//preDrop.style.rotate=`${(mulberry32(Math.floor(currentBeat*3))()*2-1)*5}deg`;
+		document.querySelector("#captchaFilter > feTurbulence").setAttribute("seed",Math.floor(currentBeat*3));
+
+		//const msg= "okay so we had a bunch of sloppers this year but there were a lot of you playing fair too! so uh, here's the awards ceremony for all of you that did play fair";
+		//preDrop.innerText = msg.slice(0+t*(msg.length- 20),20+t*(msg.length-20));
+		
+	}
+
+	if (once(currentBeat, 134+8/12)) {
+		preDrop.style.display = "none";
+		p10802.style.background = "#0000";
+		bg2.style.background = "#000";
+		solvePlayerData = getSolvePlayerData();
+	}
+	if (once(currentBeat, 135)) {
+		x3clogo1.style.display = "";
+		x3clogo2.style.display = "";
+	}
+
+	if (once(currentBeat, 136)) {
+		x3clogo1.style.display = "none";
+		x3clogo2.style.display = "none";
+		wName2.style.display = "";
+		fillForPlace(0,"1st place");
+	}
+
+	if (once(currentBeat, 142+11/12)) {
+		wName.style.opacity=0;
+	}
+	if (once(currentBeat, 143)) {
+		wName.style.opacity=1;
+		wName.style.animation = "none";
+		wName.style.transform = "rotateX(190deg) rotateY(93deg) rotateZ(-12deg)";
+	}
+
+	if (once(currentBeat, 143+3/12)) {
+		wName.style.opacity=0;
+	}
+	if (once(currentBeat, 143+4/12)) {
+		wName.style.opacity=1;
+		wName.style.transform = "rotateX(99deg) rotateY(-23deg) rotateZ(24deg)";
+	}
+	if (once(currentBeat, 143+7/12)) {
+		wName.style.opacity=0;
+	}
+	if (once(currentBeat, 143+8/12)) {
+		wName.style.opacity=1;
+		wName.style.transform = "rotateX(-72deg) rotateY(46deg) rotateZ(-75deg)";
+	}
+	if (once(currentBeat, 143+11/12)) {
+		wName.style.opacity=0;
+	}
+	if (once(currentBeat, 144)) {
+		wName.style.opacity=1;
+		wName.style.transform = "";
+		wName.style.animation="w3 4.5s 1 cubic-bezier(0,1,1,1) forwards, w4 4.235s 4.5s 1 cubic-bezier(1,0,1,0.8) forwards";
+		wName2.style.animation="w4b 4.770s 4s 1 cubic-bezier(1,0,1,0.8) forwards";
+		fillForPlace(1,"2nd place");
+	}
+
+	if (once(currentBeat, 151+4/12))
+		wName.style.opacity=1;
+	if (once(currentBeat, 151+5/12))
+		wName.style.opacity=0;
+	if (once(currentBeat, 151+6/12))
+		wName.style.opacity=1;
+	if (once(currentBeat, 151+7/12))
+		wName.style.opacity=0;
+
+	if (once(currentBeat, 151+8/12))
+		wName.style.opacity=1;
+	if (once(currentBeat, 151+9/12))
+		wName.style.opacity=0;
+	if (once(currentBeat, 151+10/12))
+		wName.style.opacity=1;
+	if (once(currentBeat, 151+11/12))
+		wName.style.opacity=0;
+	if (once(currentBeat, 152)) {
+		wName.style.opacity=1;
+		fillForPlace(2,"3rd place");
+		wName.style.animation="w5 5s 1 cubic-bezier(0,1,1,1) forwards";
+		wName2.style.animation="w6bX 1s 0s 1 cubic-bezier(1,0,1,0.8) forwards, w6b 4.770s 4s 1 cubic-bezier(1,0,1,0.8) forwards";
+	}
+
+
+	
+	if (once(currentBeat, 159+4/12)){
+		wName.style.opacity=1;
+		blackOverlay.style.display = "";
+		blackOverlay.style.opacity = 0.75;
+	}
+	if (once(currentBeat, 159+5/12))
+		blackOverlay.style.opacity = 0;
+	if (once(currentBeat, 159+6/12))
+		blackOverlay.style.opacity = 0.75;
+	if (once(currentBeat, 159+7/12))
+		blackOverlay.style.opacity = 0;
+
+	if (once(currentBeat, 159+8/12))
+		blackOverlay.style.opacity = 0;
+	if (once(currentBeat, 159+9/12))
+		blackOverlay.style.opacity = 0.75;
+	if (once(currentBeat, 159+10/12))
+		blackOverlay.style.opacity = 0;
+	if (once(currentBeat, 159+11/12))
+		blackOverlay.style.opacity = 0.75;
+
+	if (once(currentBeat, 160)) {
+		wName.style.opacity=1;
+		blackOverlay.style.opacity = 0;
+		blackOverlay.style.display = "none";
+		fillForPlace(3,"4th place");
+		wName.style.animation="w7 4.5s 1 cubic-bezier(0,1,1,1) forwards";
+		wName2.style.animation="w8b 4.770s 4s 1 cubic-bezier(1,0,1,0.8) forwards";
+	}
+	if (once(currentBeat, 167+8/12)) {
+		blackOverlay.style.display = "";
+		blackOverlay.style.transition = "opacity 0.35s";
+		blackOverlay.style.opacity=0;
+		setTimeout(()=>blackOverlay.style.opacity=1,16);
+	}
+	if (once(currentBeat, 168)) {
+		blackOverlay.style.display = "none";
+		wName2.style.display = "none";
+	}
+	if (once(currentBeat, 173+2/12)) {
+		curSors = document.querySelector("cur-sors2");
+		cursors = {}
+		document.querySelectorAll("cur-sor").forEach(e=>e.remove());
+		processCursors(cursors);
+		p10802.style.display = "none";
+		p10803.style.display = "";
+		tyname.innerText = selfPlayerName;
+		tyname.style.scale = Math.min(1,1/(selfPlayerName.length/15));
+	}
+
+	if (once(currentBeat, 224)) {
+		bg67.setAttribute("style","--bg67:4000px;transition:--bg67 10s cubic-bezier(0,1,0,1);");
+	}
+
+	if (once(currentBeat, 233)) {
+		audio.pause();
+	}
+
+	//document.querySelectorAll("p").forEach(p=>p.innerText = currentBeat.toFixed(1));
+}
+
+function beat2time(beat, bpm=SONG_BPM) {
+    return beat*4/(bpm/60.);
+}
+
+function time2beat(t, bpm=SONG_BPM) {
+    return (t)*(bpm/60.)/4;
+}
+
+const SONG_BPM = 170;
+const parts = [
+			{
+				name: "",
+				link: "",
+				start: 0,
+				bpm: 160,
+				beatOff: 0,
+				colors: ["#FF00C8","#2FCFFF","#000","#FFF"],
+			},
+			{
+				name: "trndytrndy - n64 error",
+				link: "https://trndytrndy.bandcamp.com/album/archives-vol-1",
+				start: 6.88,
+				bpm: 194,
+				beatOff: 0,
+				colors: ["#FF00C8","#2FCFFF","#000","#FFF"],
+			},
+			{
+				name: "ATW - Super Powerful Deerfriend",
+				link: "https://pagefortysix.bandcamp.com/album/a-small-horse",
+				start: 60*1+46.94,
+				bpm: 140,
+				beatOff: 0,
+				colors: ["#81d1b3","#005f89","#315195","#608952"],
+			},
+			{
+				name: "Vylet Pony - telephone",
+				link: "https://vyletpony.bandcamp.com/album/can-openers-notebook-fish-whisperer",
+				start: 60*5+27.78,
+				bpm: 168,
+				beatOff: 0,
+				colors: ["#3E498B","#CC647F","#2C9E84","#2F96D9"],
+			},
+			{
+				name: "Black Dresses - LAST LOVE SONG ON THIS LITTLE PLANET",
+				link: "https://blackdresses.bandcamp.com/album/laughingfish",
+				start: 60*8+19.58,
+				bpm: 180,
+				beatOff: 0,
+				colors: ["#FFFFFF","#000","#FD7E01","#0000D6"],
+			},
+			{
+				name: "Niomi - dykehitter",
+				link: "https://niomiautemn.bandcamp.com/album/yumi",
+				start: 11*60+10.224-0.05+beat2time(1/4)+beat2time(3/4),
+				bpm: SONG_BPM, // 150
+				beatOff: 0,
+				colors: ["#111122","#ffc708","#795EAD","#493280"],
+			},
+		];
+function animateHappy() {
+	const currentPartIdx = parts.findLastIndex(e => e.start <= audio.currentTime) ?? 0;
+	const currentPart = parts[currentPartIdx];
+	if (nowplaying.querySelector("a").innerText != currentPart.name) {
+		document.body.classList[(currentPart.name === "")?"remove":"add"]("countdowning2");
+		nowplaying.style.display = (currentPart.name === "")?"none":"";
+		nowplaying.querySelector("a").innerText = currentPart.name;
+		nowplaying.querySelector("a").href = currentPart.link;
+		document.querySelectorAll("html,body").forEach(e=>{
+			e.setAttribute("style",`--bg:${currentPart.colors[0]};--fg:${currentPart.colors[1]};--aux1:${currentPart.colors[2]};--aux2:${currentPart.colors[3]}`);
+			e.style.background = currentPart.colors[0];
+			e.style.color = currentPart.colors[1];
+		});
+	}
+
+	const currentBeat = time2beat(audio.currentTime-currentPart.start, currentPart.bpm) - currentPart.beatOff;
+	const ctTarget = Math.floor(currentBeat*currentPart.ratio);
+	if (lastCTupdate != ctTarget || currentPart.ratio == -1) {
+		//updateCountdowner();
+		lastCTupdate = ctTarget;
+	}
+	//countdownTime.textContent = currentBeat.toFixed(2);
+}
+let lastCTupdate = -1;
+function animate(){
+	const targetAudioTime = (getOffsetTime(true) - TARGET_TIME)/1000;
+	if (Math.abs(audio.currentTime-targetAudioTime) > 0.1 && audio.currentTime < 1 || Math.abs(audio.currentTime-targetAudioTime) > 2)
+		audio.currentTime = targetAudioTime;
+
+	timeCountdown.innerText = Math.floor((60*12+23.64)-audio.currentTime) + "s";
+	//if (audio.currentTime >= parts.at(-1).start) {
+	//if (audio.currentTime >= 60*12+26.82) {
+	// if (audio.currentTime >= 60*11+28.59) {
+	if (audio.currentTime >= 60*12+23.64) {
+		creditsPart();
+	} else {
+		if (inCredits)
+			scrubBack();
+		animateHappy();
+	};
+}
+
+
+function s(t) { // saturate
+	return Math.max(0,Math.min(1,t));
+}
+function textt(txt,t) {
+	return txt.slice(0,Math.round(t*txt.length))
+}
+
+let lastOnce = -1;
+function once(currentBeat, beat) {
+	if (lastOnce > currentBeat) lastOnce = -1;
+	if (lastOnce < beat && currentBeat >= beat) {
+		lastOnce = beat;
+		return true;
+	}
+}
+	function animate_catch() {
+		try {
+			if (IS_ARCHIVE) {
+				replay_ws();
+				updateScrub();
+			}
+			animate();	
+		} catch (e) {
+			console.error(e)
+		}
+		requestAnimationFrame(animate_catch);
+	}
+
+	function prepare() {
+		requestAnimationFrame(animate_catch);
+	}
+
+function createVolumeControl(opacity) {
+	const volumeControl = document.createElement("input");
+	volumeControl.type = "range";
+	volumeControl.min = "0";
+	volumeControl.step = "0.01";
+	volumeControl.max = "1";
+	volumeControl.value = audio.volume;
+	volumeControl.id = "volumeControl";
+	volumeControl.classList.add("tutorial");
+	volumeControl.setAttribute("style",`--t:${audio.volume};opacity:1`);
+	volumeControl.oninput = () => {
+        volumeControl.setAttribute("style",`--t:${volumeControl.value}`);
+		audio.volume = volumeControl.value;
+	}
+	volumeControl.onchange = () => {
+        volumeControl.setAttribute("style",`--t:${volumeControl.value}`);
+		audio.volume = volumeControl.value;
+	}
+	setTimeout(()=>(volumeControl.style.opacity="",volumeControl.classList.remove("tutorial")),4000);
+	document.body.appendChild(volumeControl);
+	return volumeControl;
+}
+
+window.outroRunning = false;
+	function outro() {
+		if (outroRunning) return;
+		outroRunning = true;
+		if (IS_ARCHIVE)
+			TARGET_TIME = Date.now();
+		createVolumeControl(1);
+		audio.currentTime = 0;
+		//audio.currentTime = 60*12+26.47;
+		//audio.currentTime = 60*13+33;
+		//audio.currentTime = 60*13+33+10;
+		audio.play();
+		audio.volume = 0;
+		// silly silly silly
+		for (let i = 0; i<=70; i++) {
+			setTimeout(() => {audio.volume = i/100}, i*10)	
+		}
+		requestAnimationFrame(prepare);
+
+
+	// ARCHIVE - SCRUBBING INDICATOR
+		if (IS_ARCHIVE) {
+			document.querySelector("#scrub").style.display = "";
+			setTimeout(() => document.querySelector("#scrub").style.opacity = 1, 2000);
+			setTimeout(() => document.querySelector("#scrub").style.opacity = "", 4500);
+		}
+	}
+
+let solvePlayerData;
+let solvesData = null;
+let challengesData = null;
+let playersData = null;
+let myLittleScoreboard = null;
+let hasInit = false;
+async function init() {
+	if (hasInit) return;
+	hasInit = true;
+	updateUsername();
+	//todo:
+	//tryLoadUser();
+	try {
+		const data = await (await fetch("data.json")).json();
+		solvesData = data["solves"];
+		challengesData = data["challenges"];
+		playersData = data["players"];
+		myLittleScoreboard = data["mls"];
+			filteredSolvesCache = null;
+		//startThingButton.disabled = false;
+		//loggedInMsg.innerText = `Hi ${myTeam}, press the button below to start :3`
+		//populateUsernames();
+		setTimeout(async() => {
+			const data2 = await (await fetch("data.json?2")).json();
+			solvesData = data2["solves"];
+			challengesData2 = data2["challenges"];
+			playersData2 = data2["players"];
+			myLittleScoreboard = data2["mls"];
+			filteredSolvesCache = null;
+			//populateScoreboard();
+		}, 60000 + Math.random()*60000)
+	} catch {
+		hasInit = false;
+		setTimeout(()=>init(), Math.random()*10000);
+		return;
+	}
+	if (!IS_ARCHIVE)
+		ws_connect();
+	clickToStart.innerText = `Click to start\n(plays with audio, flashy visuals)`;
+	clickToStart.onclick = () => (clickToStart.style.display = "none",outro());
+
+	//ws_connect();
+	//await populateScoreboard();
+
+}
+window.onload = ()=>init();
+
+</script>
+<script type="text/javascript">
+let selfPlayerId;
+let selfPlayerName;
+let loggedIn;
+function updateUsername() {
+    const username = localStorage.getItem("x26-username");
+    const playerId = localStorage.getItem("x26-userid");
+    selfPlayerId = (playerId !== "undefined" && playerId) || null;
+    selfPlayerName = (username !== "undefined" && username) || "player";
+    loggedIn = (username && username !== "undefined");
+}
+
+let filteredSolvesCache;
+let authorIds = new Set();
+let playerIsAuthor = false;
+function getFilteredSolves() {
+    if (filteredSolvesCache) return filteredSolvesCache;
+    if (!playersData) return solvesData;
+    authorIds = new Set(playersData.filter(e=>e.attributes.author).map(e=>e.id));
+    playerIsAuthor = authorIds.has(selfPlayerId);
+    filteredSolvesCache = solvesData.filter(solve=>authorIds.has(solve.playerId) == playerIsAuthor);
+    if (myLittleScoreboard)
+        filteredSolvesCache = filteredSolvesCache.filter(solve=>myLittleScoreboard.includes(solve.playerId) || solve.playerId == selfPlayerId);
+    return filteredSolvesCache;
+}
+
+function getSolvePlayerData() {
+    const sortedSolves = getFilteredSolves().sort((a,b)=>new Date(a.solvedAt).getTime()-new Date(b.solvedAt).getTime());
+    const sortedPlayers = [...new Set(getFilteredSolves().map(e => e.playerId))]
+        .map(e=>[e,playerScoreAtTime(e,-1)])
+        .sort((a,b)=>b[1]-a[1]);
+    return {sortedSolves, sortedPlayers};
+}
+
+function calculateChallPoints(challName) {
+    return calculateChallPointsAtTime(challName, -1);
+}
+
+let challPointsCache = {};
+function calculateChallPointsAtTime(challName, time) {
+    if (time!=-1&&challPointsCache[challName+time]) return challPointsCache[challName+time];
+    const max_score=500, min_score=100, decay=50;
+    const num_solves = getFilteredSolves().filter(e => e.challengeName == challName && (time == -1 || time >= new Date(e.solvedAt))).filter(e => myLittleScoreboard.includes(e.playerId)).length;
+    const score = ((min_score - max_score) / (decay * decay)) * (num_solves ** 2) + max_score;
+    const challPoints = Math.max(min_score, Math.ceil(score));
+    challPointsCache[challName+time] = challPoints;
+    return challPoints;
+}
+
+function playerScoreAtTime(playerId, time) {
+    const playerSolves = getFilteredSolves().filter(e => e.playerId == playerId && (time == -1 || time >= new Date(e.solvedAt)));
+    const playerScore = playerSolves.reduce((sum, e) => sum + calculateChallPointsAtTime(e.challengeName, time), 0);
+    return playerScore;
+}
+</script>
+</body>
+</html>

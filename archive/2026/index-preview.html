@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>x3CTF 2026</title>
+    <style>/* BASE */
+ipod-screen {
+    display: flex;
+    flex-direction: column;
+    container-type: inline-size;
+    width: 320px;
+    height: 480px;
+    contain: strict;
+    position: relative;
+    /*border: 2px solid black;*/
+    box-shadow: 0 0 0 2px #151515CC, 0 0 8px inset #15151588;
+    border-radius:1px;
+    top: 108px;
+    left: 33px;
+    pointer-events: auto;
+    font-family: Arimo, Helvetica, sans-serif;
+}
+html,body{width:100svw;height:100svh;max-width:100svw;max-height:100svh;margin:0;background:linear-gradient(#283560 40%, #141b35),linear-gradient(#712e5f, #283560 40%, #141b35),#283560}
+body{overflow:clip;contain:strict}
+ipod-shell {
+    position:absolute;
+    top:0;
+    left:0;
+    translate: calc(50svw - 50%) calc(50svh - 50%);
+    --scale: 99svh / 699px;
+    scale:var(--scale);
+    transition: transform 0.4s, rotate 0.4s, filter 0.4s;
+}
+ipod-shell.intro {
+/*    transition: transform 1s cubic-bezier(0,1.4,0,1);*/
+    transition: transform 1.5s cubic-bezier(0,1.4,0,0.99);
+    @starting-style {
+        transform: scale(3);
+    }
+    home-screen {
+        home-apps > app-icon {
+            --y: calc(round(down, (sibling-index() - 1) / 4) - 3.5);
+        }
+        home-dock > app-icon {
+            --y: 3;
+        }
+        & > * > app-icon {
+            --x: calc(mod(sibling-index() - 1,4) - 1.5);
+            --epic-ratio: max(0,max(abs(var(--x)), abs(var(--y))) - 2 );
+            transition: translate 0.3s, opacity 0.3s, transform calc(0.6s - var(--epic-ratio) * 0.05s) calc(var(--epic-ratio) * 0.1s) cubic-bezier(0,0,0,1);
+            @starting-style {
+                transform: scale(calc(1.5 + var(--epic-ratio))) translate(calc(var(--x) * 200px), calc(var(--y) * 200px));
+            }
+        }
+    }
+}
+ipod-shell.ready home-screen>*>app-icon,open-folder {
+    will-change: transform;
+}
+ipod-shell {
+    display: block;
+    position: absolute;
+    width: 385px;
+    height: 699px;
+    background-size: 100% 100%;
+    pointer-events: none;
+    transform: translate3d(0, 0, 0);
+}
+ipod-shell-outer {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 385px;
+    height: 699px;
+    background: radial-gradient(circle at 5% 100%, #000, #0002 8%, #0000 20%),
+                radial-gradient(circle at 92% 100%,  #000, #0002 7%, #0000 20%),
+                radial-gradient(circle at 0% 3%, #000, #0002 5%, #0000 20%),
+                radial-gradient(circle at 100% 4%,  #000, #0002 4%, #0000 20%),
+                linear-gradient(#C0C1C3, #C1C2C4, #4D4E50);
+    transition: box-shadow 0.4s;
+    box-shadow: 0 0 2px inset #FFF, 0 0 2px inset #000, 0 0 5px #0004, 2px 2px 32px #1100;
+    border-radius: 51px;
+    @supports (corner-shape:superellipse(1.3)) {
+        corner-shape: superellipse(1.3);
+        border-radius: 57px;
+    }
+}
+ipod-shell-inner {
+    display: block;
+    position: absolute;
+    top: 12px;
+    left: 13px;
+    width: 360px;
+    height: 674px;
+    background: radial-gradient(100% 100% at 100% -20%, #202224, #101114 30%, transparent 55%),radial-gradient(at 100% 0%, #323334, transparent), #090909;
+    background-blend-mode: screen, screen, normal;
+    border-radius: 39px;
+    box-shadow: 0 0 3px 4px #111,
+                0 0 5px 4px #FFF,
+                0 0 3px 7px #FFF8,
+                0 0 2px inset #111;
+    @supports (corner-shape:superellipse(1.3)) {
+        corner-shape: superellipse(1.3);
+        border-radius: 45px;
+    }
+    &::after {
+        content:"";
+        position: absolute;
+        left: 148px;
+        right: 148px;
+        border-radius:99Q;
+        top: 44px;
+        height:10px;
+        background:radial-gradient(circle at 50% 75%, #000 10%, #0000 30%),radial-gradient(circle at 50% 25%, #000 10%, #0000 30%),#222;
+        background-size: 2px 4px, 2px 4px;
+        background-position: 1px 0, 0 0;
+        box-shadow: 0 2px 1px inset #0004, 0 -2px 1px inset #FFF4;
+        box-shadow: 0 2px 1px inset #000E, 0 -2px 1px inset #5C5C5CEE;
+    }
+}
+#home-button {
+    display: flex;
+    pointer-events: auto;
+    cursor: pointer;
+    position: absolute;
+    width: 66px;
+    height: 66px;
+    top: 608px;
+    left: 160px;
+    font-size:0;
+    border:none;
+    background: linear-gradient(14deg, #75797e, #3c3e3f 16%, #101010 45%, #0c0c0c 50%, #050505);
+    /*outline:2px solid #010101;*/
+    border-radius:99Q;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 1px -1px 1px #FFF2 inset, 0 0 1px 1px #010101;
+    transition: 0.2s filter, 0.2s box-shadow, 0.2s translate;
+    &:hover, &:focus-visible {
+        filter: brightness(1.05);
+        translate: 0 -0.25px;
+    }
+    &:focus-visible {
+        outline: 2px solid #FFFA;
+        transition: 0.2s filter, 0.2s box-shadow, 0.2s translate, 0.2s outline-color;
+    }
+    &:active:focus-visible {
+        outline-color: #FFFF;
+    }
+    &:active {
+        filter: brightness(0.95);
+        box-shadow: 1px -1px 1px #0002 inset, 0 0 1px 1px #010101;
+        translate: 0 0.5px;
+    }
+    &::after {
+        content: "";
+        padding: 11px;
+        outline-offset: -1px;
+        outline: #777777 2px solid;
+        border-radius: 6px;
+        background: #0004;
+        box-shadow: 0 0 2px 1px #777, 0 0 2px 0px inset #777;
+    }
+}
+#pwr-btn, #vol-mute, #vol-up, #vol-down {
+    display: flex;
+    pointer-events: auto;
+    cursor: pointer;
+    position: absolute;
+    font-size:0;
+    border:none;
+    border-left:20px solid #0000;
+    border-right:10px solid #0000;
+    background:linear-gradient(#000 -2px, #666, #000 7px);
+    background-repeat: no-repeat;
+    box-sizing: content-box;
+    padding:0;
+    transform-origin: calc(100% - 10px) 50%;
+    transition: scale 0.2s;
+    scale: 1.05 1;
+    &:hover, &:focus-visible {
+        scale: 1.2 1;
+        &::before { scale: calc(1 / 1.2) 1; opacity: 1; }
+    }
+    &:focus-visible {
+        outline: none;
+        &::after {
+            content:"";
+            position: absolute;
+            inset: 0;
+            border-radius: 2px;
+            outline: 2px solid #00F;
+            outline-offset: 2px;
+        }
+        &::before { opacity: 1; }
+    }
+    &:active {
+        scale: 0.5 1;
+        &::before { scale: calc(1 / 0.5) 1; translate: -50% -50%; opacity: 1; }
+    }
+    &::before {
+        transition: translate 0.2s, scale 0.2s, opacity 0.2s;
+        position: absolute;
+        font-size: 14px;
+        right: 5px;
+        content: attr(title);
+        width: max-content;
+        color:#EEF;
+        top: calc(50%);
+        translate: 0 -50%;
+        opacity: 0;
+    }
+}
+#vol-mute {
+    top: 86px;
+    left: -22px;
+    width: 3px;
+    height: 24px;
+}
+#vol-up {
+    top: 130px;
+    left: -22px;
+    width: 3px;
+    height: 35px;
+}
+#vol-down {
+    top: 177px;
+    left: -22px;
+    width: 3px;
+    height: 35px;
+}
+#pwr-btn {
+    top: -24px;
+    left: 282px;
+    width: 3px;
+    height: 49px;
+    rotate: 90deg;
+    &::before { content: initial; }
+    &:hover, &:focus-visible { scale: 1.3 1; }
+    &:active { scale: 0.5 1; }
+}
+status-bar {
+    pointer-events: none;
+    -webkit-user-select: none;
+    user-select: none;
+    display: flex;
+    justify-content: space-between;
+    color: #FFF;
+    width: 100%;
+    height: 20px;
+    font-size: 0.8em;
+    font-weight: 600;
+    --sb1: #000C;
+    --sb2: #000C;
+    background: linear-gradient(var(--sb1), var(--sb2));
+    box-shadow: 0 -2px 0 2px var(--sb1), 0 -2px 0 2px var(--sb1);
+    position:absolute;
+    top:0;
+    z-index: 100;
+    box-sizing: border-box;
+    padding: 1px;
+    & > span:nth-child(1) {
+        font-size: 0.95em;
+        margin-left: 3px;
+        margin-top: 2px;
+        flex: 1
+    }
+    & > span:nth-child(2) {
+        font-size: 0.95em;
+        /*display: inline flex;*/
+        justify-content: center;
+        margin-top: 2px;
+        max-width:180px;
+        overflow:clip;
+        text-overflow:ellipsis;
+        white-space: pre;
+    }
+    & > span:nth-child(3) {
+        display: inline flex;
+        justify-content: flex-end;
+        flex: 1
+    }
+    battery-indicator {
+        position: relative;
+        width:15px;
+        height:6px;
+        --color: #FFF;
+        background:linear-gradient(90deg, var(--color, red) 100%, #0000 100%);
+        outline: 1px solid #FFF;
+        outline-offset: 0px;
+        margin:4px;
+        margin-right: 5px;
+        margin-top: 5px;
+        padding:1px;
+        display: block;
+        background-clip: content-box;
+        &::before {
+            font-size: 0.95em;
+            position: absolute;
+            content: "100%";
+            top: -3px;
+            right: 22px;
+        }
+        &::after {
+            content: "";
+            position: absolute;
+            outline: 1px solid #FFF;
+            top:3px;
+            bottom:3px;
+            left: calc(100% + 0.9px);
+            width: 1px;
+        }
+    }
+}
+
+/* HOME SCREEN */
+app-icon {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    p {
+        margin: 0;
+        font-weight: 600;
+        color: #FFF;
+        text-align: center;
+        font-size: 0.68em;
+        text-shadow: 0 2px 1px #0008;
+    }
+}
+app-icon[data-badge] {
+    &::after {
+        content: attr(data-badge);
+        position: absolute;
+        display: block;
+        border-radius: 999px;
+        font-weight: 600;
+        color: #FFF;
+        padding: 1px 4px;
+        font-size: 0.8em;
+        top: 0;
+        right: 0;
+        border: 2px solid #FFF;
+        box-sizing: border-box;
+        background: radial-gradient(circle at 50% -80%, #FFFD, #0000 140%), linear-gradient(#FC0511, #E2040F, #C50103);
+        translate: 40% -40%;
+        box-shadow: 0px 3px 5px #0003;
+    }
+    &[data-icon="notification"]::after{content:none}
+}
+home-screen {
+    display: flex;
+    --offset: 0px;
+    flex-direction: column;
+    & > * {
+        flex-shrink: 0;
+    }
+    home-apps, home-dock {
+        display: flex;
+        flex-wrap: wrap;
+        margin: 13px 15px;
+        gap: 28px 18px;
+    }
+    home-dock {
+        transition: translate 0.3s;
+        justify-content: center;
+    }
+    home-nav {
+        display: flex;
+        height: 18px;
+    }
+    home-apps {
+        align-content: flex-start;
+        min-width:290px;
+        min-height:324px;
+        transition: translate 0.3s;
+        translate: 0 calc(-1 * var(--offset));
+    }
+    home-apps, home-dock {
+        app-icon {
+            &:focus-visible {
+                &,* {outline:none}
+                &>img,&>app-folder {
+                    outline: 2px solid #F0F;
+                    outline-offset: 2px;
+                }
+            }
+            transition: translate 0.3s, opacity 0.3s;
+            width: 59px;
+            height: 60px;
+            img, app-folder {
+                margin: 1px 1px 3px;
+                width: 57px;
+                height: 57px;
+                border-radius:11px;
+                overflow:clip;
+            }
+            img {
+                box-shadow: 0 1px 1px 0 #0008;
+            }
+            --folderbg: linear-gradient(3.4533deg,#0000 10.0584%,#CCCCFF04,#0000 36.2066%,#CCCCFF03,#0000 91.3160%),linear-gradient(90.0204deg,#0000 11.5558%,#CCCCFF04,#0000 69.2700%,#CCCCFF03,#0000 90.7322%),linear-gradient(1.4494deg,#0000 11.4527%,#CCCCFF02,#0000 32.3564%,#CCCCFF04,#0000 92.2323%),linear-gradient(86.5393deg,#0000 2.7011%,#CCCCFF03,#0000 33.2447%,#CCCCFF03,#0000 92.7727%),linear-gradient(-2.7515deg,#0000 0.9977%,#CCCCFF04,#0000 34.4552%,#CCCCFF04,#0000 94.6274%),linear-gradient(86.5523deg,#0000 10.1488%,#CCCCFF03,#0000 46.0384%,#CCCCFF04,#0000 95.7451%),linear-gradient(3.8255deg,#0000 0.5920%,#CCCCFF04,#0000 41.0859%,#CCCCFF04,#0000 98.2420%),linear-gradient(87.7273deg,#0000 5.9217%,#CCCCFF02,#0000 33.3328%,#CCCCFF02,#0000 86.3509%),linear-gradient(2.0053deg,#0000 4.8355%,#CCCCFF03,#0000 49.6325%,#CCCCFF04,#0000 99.2729%),linear-gradient(93.6816deg,#0000 6.3535%,#CCCCFF04,#0000 69.9898%,#CCCCFF04,#0000 95.3098%),linear-gradient(1.0069deg,#0000 0.7094%,#CCCCFF04,#0000 51.0048%,#CCCCFF02,#0000 95.2579%),linear-gradient(87.5268deg,#0000 9.1908%,#CCCCFF03,#0000 63.0600%,#CCCCFF03,#0000 90.0877%),linear-gradient(3.1733deg,#0000 7.2187%,#CCCCFF02,#0000 38.8550%,#CCCCFF04,#0000 85.7323%),linear-gradient(94.7208deg,#0000 4.0347%,#CCCCFF03,#0000 60.6095%,#CCCCFF04,#0000 85.4632%),linear-gradient(-1.2725deg,#0000 0.2343%,#CCCCFF04,#0000 41.0255%,#CCCCFF04,#0000 86.4060%),linear-gradient(93.9859deg,#0000 14.3576%,#CCCCFF02,#0000 63.3628%,#CCCCFF04,#0000 89.9462%),linear-gradient(-3.2151deg,#0000 6.8703%,#CCCCFF03,#0000 48.0125%,#CCCCFF02,#0000 90.3499%),linear-gradient(88.6585deg,#0000 11.9305%,#CCCCFF02,#0000 35.2024%,#CCCCFF02,#0000 94.9717%),linear-gradient(-3.5827deg,#0000 3.1836%,#CCCCFF04,#0000 33.1349%,#CCCCFF03,#0000 96.0057%),linear-gradient(92.2950deg,#0000 4.2212%,#CCCCFF02,#0000 37.6047%,#CCCCFF04,#0000 90.2847%),#2A2D36;
+            --folderbs: 100% 4.0192px,3.4591px 100%,100% 4.8983px,1.7113px 100%,100% 1.4629px,3.1647px 100%,100% 2.3445px,1.8477px 100%,100% 2.9913px,3.8000px 100%,100% 1.8478px,2.5723px 100%,100% 1.2865px,2.6913px 100%,100% 3.2728px,4.1059px 100%,100% 2.1680px,2.1083px 100%,100% 4.0125px,2.5722px 100%,100% 100%;
+            p {
+                transition: opacity 0.05s 0.25s;
+            }
+            app-folder {
+                display: flex;
+                flex-wrap: wrap;
+                align-content: flex-start;
+                gap: 2.90px;
+                position: relative;
+                min-width: 57px;
+                min-height: 57px;
+                padding: 7.4px;
+                box-sizing: border-box;
+                box-shadow: 0 0px 0px 0 #0000, 0 1px 1px 0 #0008, 0 0.4px 0 0 inset #FFF8;
+                background: linear-gradient(#CECECE, #949494);
+                contain: strict;
+                transition: box-shadow 0.1s;
+                app-icon {
+                    pointer-events: none;
+                    zoom: 0.205;
+                    &[data-badge]::after {
+                        content: "";
+                        padding:16px;
+                        scale: 0.5;
+                    }
+                    p {
+                        opacity: 0;
+                        margin-bottom: -100px;
+                    }
+                }
+                &::before {
+                    content:"";
+                    position: absolute;
+                    border-radius:9.5px;
+                    inset: 2px;
+                    box-shadow: 0 2px 2px inset #000A, 0 0 8px inset #0004, 0 0.4px 0 0 #FFF8;
+                    background: var(--folderbg);
+                    background-size: var(--folderbs);
+                }
+            }
+            &:has(open-folder.open) {
+                app-folder {
+                    box-shadow: 0 3px 8px 0 #0004, 0 1px 1px 0 #0008, 0 0.4px 0 0 inset #FFF8;
+                }
+                & > p {
+                    opacity:0;
+                    transition: opacity 0.05s;
+                }
+            }
+            & > p {
+                margin: 0 -5px;
+                text-wrap: balance;
+            }
+        }
+    }
+}
+ipod-screen {
+    position: relative;
+    home-screen {
+        position: absolute;
+        inset: 20px 0 0;
+        display: flex;
+        flex-direction: column;
+    }
+    home-screen {
+        padding-top: 20px;
+        inset: 0;
+    };
+}
+ipod-screen-border {
+    position: absolute;
+    pointer-events: none;
+    z-index:1;
+    box-shadow: 0 0 0 1px #1A1A1A;
+    top: 108px;
+    left: 33px;
+    width: 320px;
+    height: 480px;
+}
+/* CHALL SCREEN */
+app-icon[data-badge] {
+    &::after {
+        content: attr(data-badge);
+        position: absolute;
+        display: block;
+        border-radius: 999px;
+        font-weight: 600;
+        color: #FFF;
+        padding: 1px 4px;
+        font-size: 0.8em;
+        top: 0;
+        right: 0;
+        border: 2px solid #FFF;
+        box-sizing: border-box;
+        background: radial-gradient(circle at 50% -80%, #FFFD, #0000 140%), linear-gradient(#FC0511, #E2040F, #C50103);
+        translate: 40% -40%;
+        box-shadow: 0px 3px 5px #0003;
+    }
+    &.solved::after {
+        background: radial-gradient(circle at 50% -80%, #FFFD, #0000 140%), linear-gradient(#39ff43, #14951a, #0b610c);
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    *{transition:none!important}
+}
+</style>
+    <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
+</head>
+<body>
+<ipod-shell class="intro">
+    <ipod-shell-outer></ipod-shell-outer>
+    <ipod-shell-inner></ipod-shell-inner>
+    <button id="pwr-btn">Power button</button>
+    <button id="vol-mute">Mute/unmute</button>
+    <button id="vol-up">Volume up</button>
+    <button id="vol-down">Volume down</button>
+    <ipod-screen style="background: linear-gradient(#15545d, #8b8fa9 30%),linear-gradient(#419CA8,#BEBEBF 30%)/*url(refs/IOS_5_home_screen.png)url(refs/100@2x~iphone.png)*/;background-size:100% 100%">
+        <status-bar><span>x3CTF</span><span id="clock">20:51</span><span><battery-indicator battery="100" class="charging"></battery-indicator></span></status-bar>
+        <div style="margin-top:20px"></div>
+        <home-screen>
+            <home-apps><app-icon><img src="design/camera.svg" draggable="false"><p>Camera</p></app-icon><app-icon><img src="design/stocks.svg" draggable="false"><p>Scoreboard</p></app-icon><app-icon><img src="design/cydia.svg" draggable="false"><p>Kittia</p></app-icon><app-icon><img src="design/music.svg" draggable="false"><p>Music</p></app-icon><app-icon folder="web"><app-folder><app-icon data-badge=0 data-icon="lisp"><img></app-icon><app-icon data-badge=0 data-icon="tier-list"><img></app-icon><app-icon data-badge=0 data-icon="x3-renderer"><img></app-icon><app-icon data-badge=0 data-icon="x3-shop"><img></app-icon><app-icon data-badge=0 data-icon="the-x3-daily"><img></app-icon></app-folder><p>web</p></app-icon><app-icon folder="crypto"><app-folder><app-icon data-badge=0 data-icon="jaywalk"><img></app-icon><app-icon data-badge=0 data-icon="lucky-primes" class="solved"><img></app-icon><app-icon data-badge=0 data-icon="token"><img></app-icon><app-icon data-badge=0 data-icon="cool-theory"><img></app-icon><app-icon data-badge=0 data-icon="one-line-trig"><img></app-icon><app-icon data-badge=0 data-icon="polyd"><img></app-icon><app-icon data-badge=0 data-icon="cmsidh"><img></app-icon><app-icon data-badge=0 data-icon="dkz"><img></app-icon></app-folder><p>crypto</p></app-icon><app-icon folder="rev"><app-folder><app-icon data-badge=0 data-icon="lost" class="solved"><img></app-icon><app-icon data-badge=0 data-icon="scrombler"><img></app-icon><app-icon data-badge=0 data-icon="drunk-exe"><img></app-icon><app-icon data-badge=0 data-icon="avrtf"><img></app-icon></app-folder><p>rev</p></app-icon><app-icon folder="pwn"><app-folder><app-icon data-badge=0 data-icon="heapsorry"><img></app-icon><app-icon data-badge=0 data-icon="larplusplus"><img></app-icon><app-icon data-badge=0 data-icon="rose"><img></app-icon></app-folder><p>pwn</p></app-icon><app-icon folder="misc"><app-folder><app-icon data-badge=0 data-icon="kittidev" class="solved"><img></app-icon><app-icon data-badge=0 data-icon="protocols"><img></app-icon><app-icon data-badge=0 data-icon="protocols-revenge"><img></app-icon><app-icon data-badge=0 data-icon="qflip"><img></app-icon><app-icon data-badge=0 data-icon="yay-stego"><img></app-icon><app-icon data-badge=0 data-icon="bmp"><img></app-icon><app-icon data-badge=0 data-icon="envelope"><img></app-icon><app-icon data-badge=0 data-icon="nullcode"><img></app-icon><app-icon data-badge=0 data-icon="get-rotated-idiot"><img></app-icon></app-folder><p>misc</p></app-icon><app-icon data-icon="notification" data-badge="500"><img draggable="false"><p>Notification</p></app-icon></home-apps>
+            <home-nav></home-nav>
+            <home-dock>
+            <app-icon><img src="design/x3app.svg" draggable="false"><p>x3CTF</p></app-icon><app-icon><img src="design/cloud.svg" draggable="false"><p>Account</p></app-icon><app-icon><img src="design/settings.svg" draggable="false"><p>Settings</p></app-icon></home-dock>
+        </home-screen>
+    </ipod-screen>
+    <button id="home-button" title="Home button">Home button</button>
+    <ipod-screen-border></ipod-screen-border>
+</ipod-shell>
+<script>
+    // Epic random
+    function mulberry32(a) {
+        return function() {
+          var t = a += 0x6D2B79F5;
+          t = Math.imul(t ^ t >>> 15, t | 1);
+          t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+          return ((t ^ t >>> 14) >>> 0) / 4294967296;
+        }
+    }
+    function getRandomRGBSeeded(rand) {
+        return [Math.floor(rand()*256), Math.floor(rand()*256), Math.floor(rand()*256)];
+    }
+    function getIcon(challName) {
+        console.log(challName)
+        const seed = [...challName].reduce((a,b,i)=>a+b.charCodeAt(0)*i,0);
+        const rand = mulberry32(seed);
+        let iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 115 115">
+    <defs>
+        <clipPath id="e">
+            <rect y="0" width="115" height="115" rx="21" ry="21" />
+        </clipPath>
+        <linearGradient id="f" x1="57.5" y1="-5.2" x2="57.5" y2="120.2" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#COLOR1" />
+            <stop offset=".50" stop-color="#COLOR2" />
+            <stop offset="1" stop-color="#COLOR3" />
+        </linearGradient>
+        <linearGradient id="h" x1="57.24" y1="-4.31" x2="57.24" y2="57.5" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#fff" stop-opacity=".8" />
+            <stop offset=".11" stop-color="#fff" stop-opacity=".7" />
+            <stop offset=".29" stop-color="#fff" stop-opacity=".56" />
+            <stop offset=".47" stop-color="#fff" stop-opacity=".44" />
+            <stop offset=".65" stop-color="#fff" stop-opacity=".36" />
+            <stop offset=".83" stop-color="#fff" stop-opacity=".32" />
+            <stop offset="1" stop-color="#fff" stop-opacity=".3" />
+        </linearGradient>
+    </defs>
+        <g style="clip-path:url(#e)">
+            <rect style="fill:url(#f)" x="-5.2" y="-5.2" width="125.41" height="125.41" rx="21" ry="21" />
+            <foreignObject x="0" y="0" width="115" height="115">
+                <div style="opacity:0.5;background:repeating-conic-gradient(#0000 0%, #FFF1 1.3%, #0000 2.2%, #FFF1 2.9%, #0000 3.4%, #FFF1 4.8%, #0000 6.5%),repeating-conic-gradient(#FFF1 0%, #0000 1%, #FFF1 1.9%, #0000 2.25%, #FFF1 2.55%, #0000 3.7%, #FFF1 5%);width: 100%;height: 100%;" xmlns="http://www.w3.org/1999/xhtml"></div>
+            </foreignObject>
+            <polyline fill="#COLOR4" points="POINTS"></polyline>
+            <path style="fill:url(#h)" d="m58.94,57.5c29.56,0,60.62-5.55,61.04-20.04l-.15-41.78-125.33.3.15,41.48c4.55,14.26,27.41,20.04,64.3,20.04Z" />
+        </g>
+</svg>`;
+        const baseColor = getRandomRGBSeeded(rand);
+        iconSvg = iconSvg.replace("COLOR1", baseColor.map(i=>i*0.5).map(e=>Math.floor(e).toString(16).padStart(2,0)).join``);
+        iconSvg = iconSvg.replace("COLOR2", baseColor.map(i=>i*0.5+64).map(e=>Math.floor(e).toString(16).padStart(2,0)).join``);
+        iconSvg = iconSvg.replace("COLOR3", baseColor.map(i=>i*0.5+128).map(e=>Math.floor(e).toString(16).padStart(2,0)).join``);
+        iconSvg = iconSvg.replace("COLOR4", [...getRandomRGBSeeded(rand),Math.floor(rand()*256)].map(e=>Math.floor(e).toString(16).padStart(2,0)).join``);
+        iconSvg = iconSvg.replace("POINTS", [...Array(10)].map(e=>(rand()*85+15).toFixed(2)+","+(rand()*85+15).toFixed(2)).join(" "));
+        return `data:image/svg+xml;base64,${btoa(iconSvg)}`
+    }
+    document.querySelectorAll("app-icon:has(>img:not([src]))").forEach(e=>e.querySelector("img").src=getIcon(e.dataset.icon))
+</script>
+</body></html>

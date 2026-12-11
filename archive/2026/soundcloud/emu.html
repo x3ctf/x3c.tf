@@ -1,0 +1,123 @@
+<style>
+	body { margin:0; margin-bottom: 56px }
+	now-playing {
+		display: block;
+		background: #F5F5F5;
+		border-bottom: 1px solid #E5E5E5;
+	}
+	footer {
+		border-top: 1px solid #E5E5E5;
+		background: #F5F5F5;
+		position: fixed;
+		height: 55px;
+		bottom: 0;
+		left: 0;
+		right: 0;
+	}
+</style>
+<title>SC emu by rebane2001</title>
+<now-playing>
+	<audio id=audio controls></audio>
+</now-playing>
+<footer></footer>
+<script>
+	const widgetId = `widget_${Date.now()}`;
+	const audio = document.getElementById("audio");
+	const playlistId = parseInt(new URLSearchParams(location.search).get("pl") || 2262045545, 10);
+	let playlist = {};
+	let currentTrackIdx = 0;
+	let currentTrack = {};
+
+	async function post(method, value=null) {
+		top.postMessage(JSON.stringify({widgetId, method, value}));
+	}
+
+	async function loadTrack(idx) {
+		currentTrackIdx = idx;
+		currentTrack = playlist.tracks[idx];
+		audio.src = `./opus/${currentTrack.id}.opus`;
+		audio.play();
+	}
+
+	async function onMessage(msg) {
+		const {method, value} = JSON.parse(msg.data);
+		switch (method) {
+			case "skip":
+				loadTrack(parseInt(value));
+				break;
+			case "seekTo":
+				audio.currentTime = parseFloat(value) / 1000;
+				break;
+			case "pause":
+				audio.pause();
+				break;
+			case "play":
+				audio.play();
+				break;
+			case "toggle":
+				audio.paused?audio.play():audio.pause();
+				break;
+			case "setVolume":
+				audio.volume = parseFloat(value)/100;
+				break;
+			case "getSounds":
+				post(method, playlist.tracks);
+				break;
+			case "getCurrentSound":
+				post(method, currentTrack);
+				break;
+			default:
+				break;
+		}
+	}
+
+	function playNext() {
+		if (playlist.tracks[currentTrackIdx+1])
+			loadTrack(++currentTrackIdx);
+	}
+
+	function playbackUpdate(eventName) {
+		const eventMap = {
+			pause: "pause",
+			play: "play",
+			seeked: "seek",
+			ended: "finish",
+			// real sc sends these at 60 per second
+			// and we send them at 4 per second
+			// but this is okay because getEstimatedPosition
+			timeupdate: "playProgress",
+		}
+		post(eventMap[eventName], {
+			currentPosition: audio.currentTime * 1000,
+			loadedProgress: 1,
+			loadedProgress: audio.currentTime / audio.duration,
+			soundId: currentTrack.id,
+		});
+	}
+
+	function hookAudioEvents(audio) {
+		["pause","play","seeked","timeupdate","ended"].forEach(eventName => {
+			audio.addEventListener(eventName, ()=>playbackUpdate(eventName), {passive: true});
+		});
+		audio.addEventListener("ended", playNext);
+	}
+
+	function rerouteUrls(playlist) {
+		playlist.tracks.forEach(track => {
+			track.artwork_url = track.artwork_url.replace("https://i1.sndcdn.com/", `./soundcloud/img/`);
+			track.waveform_url = track.waveform_url.replace("https://wave.sndcdn.com/", `./soundcloud/wave/`);
+		});
+	}
+
+	async function init() {
+		playlist = await fetch(`${playlistId}-full.json`).then(r=>r.json());
+		rerouteUrls(playlist);
+		document.querySelector("footer").innerText = `${playlist.title} by ${playlist.user.username}`;
+		await loadTrack(0);
+		window.onmessage = onMessage;
+		hookAudioEvents(audio);
+		await post("ready");
+	}
+
+	window.onload = init;
+</script>

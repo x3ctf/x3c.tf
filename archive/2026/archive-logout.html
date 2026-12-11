@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+	html, body {
+		font-family: system-ui, sans-serif;
+		background: linear-gradient(#283560 40%, #141b35),linear-gradient(#712e5f, #283560 40%, #141b35),#283560;
+		color: #FFF;
+		text-align: center;
+		height: 100%;
+		overflow: hidden;
+	}
+</style>
+</head>
+<body>
+	<h1>x3CTF Archive</h1>
+	<p>Logging out...</p>
+<script>
+	localStorage.removeItem("x26-username");
+	localStorage.removeItem("x26-userid");
+	document.location.href = (/^#[a-z0-9\-]+.html$/.test(document.location.hash)) ? document.location.hash.slice(1) : "../";
+</script>
+</body>

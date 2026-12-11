@@ -1,0 +1,2044 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>\x3C/script></title>
+	<link rel="icon" type="image/x-icon" href="./favicon.ico" />
+  <meta content="x3CTF 2026" property="og:title" />
+  <meta content="\x3C/script>" property="og:description" />
+  <meta content="https://x3c.tf/" property="og:url" />
+  <meta content="#F7F7E4" data-react-helmet="true" name="theme-color" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Doto:wght@100..900&family=Geo:ital@0;1&family=Patrick+Hand&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=UnifrakturCook:wght@700&display=block" rel="stylesheet">
+	<style>
+		/* ----------- */
+		@font-face {
+			font-family: "Nokia";
+			src: url("nokiafc22.ttf") format("truetype");
+		}
+		@font-face {
+			font-family: "XanhMono";
+			src: url("XanhMono-Regular.ttf") format("truetype");
+		}
+
+		html, body {
+			--bg:#f7f7e4;
+			--fg:#444;
+			background: #f7f7e4;
+			font-family: Nokia, monospace;
+			font-size: 16px;
+			line-height: 1.1;
+			text-size-adjust: none;
+  			-webkit-text-size-adjust: none;
+  			color-scheme: light;
+  			color: #444;
+		}
+
+		h1 {
+			font-size: 2em;
+			font-weight: normal;
+			color: #000;
+			@media (width >= 800px) {
+				margin-top: 0;
+			}
+		}
+		h2 {
+			font-size: 1em;
+			text-transform: uppercase;
+			font-weight: normal;
+			background: #d4e1e9;
+			color: #000;
+/*			width: fit-content;*/
+			padding: 3px 3px 0 3px;
+			margin-bottom: -8px;
+		}
+		body {
+			transform: rotate3d(0, 0, 1, 0deg);
+		}
+		section {
+			@media (width >= 800px) {
+				max-width: 400px;
+			}
+		}
+		a[href] {
+			color: #757575;
+			color: #00F;
+		}
+		#countdown {
+			font-size: 3em;
+			text-align: right;
+			@media (width >= 800px) {
+				position: fixed;
+				top: 0;
+				left: 0;
+				transform: translate(calc(50vw - 200px + 400px - 50%), calc(50vh - 50%)) rotate(45deg) skew(45deg, 0);
+				font-size: min(10vw, 20vh);
+			}
+			margin: 0;
+			font-family: "XanhMono", monospace;
+			color: #4b492f;
+			z-index: -1;
+		}
+		::selection {
+			color:#F7F7E4;
+			background:#444444;
+		}
+		ecsc-rules {
+			display: block;
+			background: #000518;
+			color: #FFF;
+			font-family: sans-serif;
+			padding: 4px 16px;
+			margin: 8px 0 8px -50px;
+			border-radius: 8px;
+			p:has(i) {
+				text-wrap: pretty;
+			}
+			i {
+				color: #57C1FF;
+			}
+			a[href] {
+				color: inherit;
+			}
+		}
+		#account {
+			& > div {
+				display: flex;
+				gap: 8px;
+				align-items: center;
+			}
+			button { background:#4B492F; color:#FFF; font:inherit; border:none; cursor:pointer; padding: 8px 12px }
+		}
+		/* ----------- */
+
+		body {
+			margin:0;
+		}
+		html:has(body.countdowning) {
+			height: 100vh;
+			max-height: 100vh;
+			overflow: clip;
+		}
+		body.countdowning {
+			height: 100vh;
+			max-height: 100vh;
+			overflow: clip;
+		}
+
+		audio {
+			position: fixed;
+			top: 8px;
+			left: 8px;
+			width: calc(100% - 16px);
+			opacity: 0.5;
+			z-index: 1000;
+		}
+		#introOverlay {
+			position: fixed;
+			inset: 0;
+			z-index: 100;
+			overflow:clip;
+			pointer-events: none;
+		}
+		#iveWasted {
+			font-size-adjust: 0.5;
+			font-family: Arial, Helvetica, sans-serif;
+			margin: 0;
+			font-size: calc(5.5vw + 5.5vh);
+			color: #000;
+		}
+		#x3clogo {
+			font-family: "Cherry Bomb One";
+			position: absolute;
+			top: 50%;
+			left: 50%;
+			font-size: 10vw;
+			translate: -50% -50%;
+			line-height: 0.7;
+			padding: 0 4vw 1.6vw;
+		}
+		.x3cnew {
+			position: absolute;
+			top:0;left:0;
+			width: 40vw;
+			translate: calc(50vw - 50%) calc(50vh - 50%);
+			transition: scale 5s cubic-bezier(0,1,0.1,1), transform 5s cubic-bezier(0,1,0.1,1);
+			@starting-style {
+				scale: 4;
+				transform: translate(0, -10vw);
+			}
+		}
+		#x3cnew2 {
+			position: absolute;
+			top:0;left:0;
+			width: 50vw;
+	   display: flex;
+    flex-direction: column;
+    gap: 13vw;
+    font-family: 'Cherry Bomb One';
+    color: #FFF;
+    font-size: 3vw;
+    p {
+    	margin:0;
+    	&:nth-child(2) {text-align:right}
+    }
+			translate: calc(50vw - 50%) calc(50vh - 50%);
+			transition: scale 8s cubic-bezier(0,1,0.5,1), transform 8s cubic-bezier(0,1,0.5,1);
+			@starting-style {
+				scale: 8;
+				transform: translate(0, -10vw);
+			}
+		}
+	</style>
+	<style>
+		/* ipod imports */
+ipod-screen {
+    display: flex;
+    flex-direction: column;
+    container-type: inline-size;
+    width: 320px;
+    height: 480px;
+    contain: strict;
+    position: relative;
+    /*border: 2px solid black;*/
+    box-shadow: 0 0 0 2px #151515CC, 0 0 8px inset #15151588;
+    border-radius:1px;
+    top: 108px;
+    left: 33px;
+    pointer-events: auto;
+    font-family: Arimo, Helvetica, sans-serif;
+}
+ipod-shell {
+    position:absolute;
+    top:0;
+    left:0;
+    translate: round(down, 50svw - 50%, 1px) round(down, 50svh - 50%, 1px);
+    --scale:min(99svh / 699px, 99svw / 320px);
+    scale:var(--scale);
+    transition: transform 0.4s, rotate 0.4s, filter 0.4s;
+}
+ipod-shell {
+    display: block;
+    position: absolute;
+    width: 385px;
+    height: 699px;
+    /*background: url("shell.png");*/
+    background-size: 100% 100%;
+    pointer-events: none;
+    /* kill subpixel anti-aliasing */
+    transform: translate3d(0, 0, 0);
+}
+ipod-shell-outer {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 385px;
+    height: 699px;
+    background: radial-gradient(circle at 5% 100%, #000, #0002 8%, #0000 20%),
+                radial-gradient(circle at 92% 100%,  #000, #0002 7%, #0000 20%),
+                radial-gradient(circle at 0% 3%, #000, #0002 5%, #0000 20%),
+                radial-gradient(circle at 100% 4%,  #000, #0002 4%, #0000 20%),
+                linear-gradient(#C0C1C3, #C1C2C4, #4D4E50);
+    transition: box-shadow 0.4s;
+    box-shadow: 0 0 2px inset #FFF, 0 0 2px inset #000, 0 0 5px #0004, 2px 2px 32px #1100;
+    border-radius: 51px;
+    @supports (corner-shape:superellipse(1.3)) {
+        corner-shape: superellipse(1.3);
+        border-radius: 57px;
+    }
+}
+ipod-shell-inner {
+    display: block;
+    position: absolute;
+    top: 12px;
+    left: 13px;
+    width: 360px;
+    height: 674px;
+    background: radial-gradient(100% 100% at 100% -20%, #202224, #101114 30%, transparent 55%),radial-gradient(at 100% 0%, #323334, transparent), #090909;
+    background-blend-mode: screen, screen, normal;
+    border-radius: 39px;
+    box-shadow: 0 0 3px 4px #111,
+                0 0 5px 4px #FFF,
+                0 0 3px 7px #FFF8,
+                0 0 2px inset #111;
+    @supports (corner-shape:superellipse(1.3)) {
+        corner-shape: superellipse(1.3);
+        border-radius: 45px;
+    }
+    &::after {
+        content:"";
+        position: absolute;
+        left: 148px;
+        right: 148px;
+        border-radius:99Q;
+        top: 44px;
+        height:10px;
+        background:radial-gradient(circle at 50% 75%, #000 10%, #0000 30%),radial-gradient(circle at 50% 25%, #000 10%, #0000 30%),#222;
+        background-size: 2px 4px, 2px 4px;
+        background-position: 1px 0, 0 0;
+        box-shadow: 0 2px 1px inset #0004, 0 -2px 1px inset #FFF4;
+        box-shadow: 0 2px 1px inset #000E, 0 -2px 1px inset #5C5C5CEE;
+    }
+}
+#home-button {
+    display: flex;
+    pointer-events: auto;
+    cursor: pointer;
+    position: absolute;
+    width: 66px;
+    height: 66px;
+    top: 608px;
+    left: 160px;
+    font-size:0;
+    border:none;
+    background: linear-gradient(14deg, #75797e, #3c3e3f 16%, #101010 45%, #0c0c0c 50%, #050505);
+    /*outline:2px solid #010101;*/
+    border-radius:99Q;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 1px -1px 1px #FFF2 inset, 0 0 1px 1px #010101;
+    transition: 0.2s filter, 0.2s box-shadow, 0.2s translate;
+    &:hover, &:focus-visible {
+        filter: brightness(1.05);
+        translate: 0 -0.25px;
+    }
+    &:focus-visible {
+        outline: 2px solid #FFFA;
+        transition: 0.2s filter, 0.2s box-shadow, 0.2s translate, 0.2s outline-color;
+    }
+    &:active:focus-visible {
+        outline-color: #FFFF;
+    }
+    &:active {
+        filter: brightness(0.95);
+        box-shadow: 1px -1px 1px #0002 inset, 0 0 1px 1px #010101;
+        translate: 0 0.5px;
+    }
+    &::after {
+        content: "";
+        padding: 11px;
+        outline-offset: -1px;
+        outline: #777777 2px solid;
+        border-radius: 6px;
+        background: #0004;
+        box-shadow: 0 0 2px 1px #777, 0 0 2px 0px inset #777;
+    }
+}
+#pwr-btn, #vol-mute, #vol-up, #vol-down {
+    display: flex;
+    pointer-events: auto;
+    cursor: pointer;
+    position: absolute;
+    font-size:0;
+    border:none;
+    border-left:20px solid #0000;
+    border-right:10px solid #0000;
+    background:linear-gradient(#000 -2px, #666, #000 7px);
+    background-repeat: no-repeat;
+    box-sizing: content-box;
+    padding:0;
+    transform-origin: calc(100% - 10px) 50%;
+    transition: scale 0.2s;
+    scale: 1.05 1;
+    &:hover, &:focus-visible {
+        scale: 1.2 1;
+        &::before { scale: calc(1 / 1.2) 1; opacity: 1; }
+    }
+    &:focus-visible {
+        outline: none;
+        &::after {
+            content:"";
+            position: absolute;
+            inset: 0;
+            border-radius: 2px;
+            outline: 2px solid #00F;
+            outline-offset: 2px;
+        }
+        &::before { opacity: 1; }
+    }
+    &:active {
+        scale: 0.5 1;
+        &::before { scale: calc(1 / 0.5) 1; translate: -50% -50%; opacity: 1; }
+    }
+}
+#vol-mute {
+    top: 86px;
+    left: -22px;
+    width: 3px;
+    height: 24px;
+}
+#vol-up {
+    top: 130px;
+    left: -22px;
+    width: 3px;
+    height: 35px;
+}
+#vol-down {
+    top: 177px;
+    left: -22px;
+    width: 3px;
+    height: 35px;
+}
+#pwr-btn {
+    top: -24px;
+    left: 282px;
+    width: 3px;
+    height: 49px;
+    rotate: 90deg;
+    &::before { content: initial; }
+    &:hover, &:focus-visible { scale: 1.3 1; }
+    &:active { scale: 0.5 1; }
+}
+ipod-screen {
+    position: relative;
+}
+ipod-screen-border {
+    position: absolute;
+    pointer-events: none;
+    z-index:1;
+    box-shadow: 0 0 0 1px #1A1A1A;
+    top: 108px;
+    left: 33px;
+    width: 320px;
+    height: 480px;
+}
+status-bar {
+    transition: --sb1 0.2s, --sb2 0.2s, color 0.2s, text-shadow 0.2s, font-weight 0.2s;
+    pointer-events: none;
+    -webkit-user-select: none;
+    user-select: none;
+    display: flex;
+    justify-content: space-between;
+    color: #FFF;
+    width: 320px;
+    height: 20px;
+    font-size: 0.8em;
+    font-weight: 600;
+    --sb1: #000C;
+    --sb2: #000C;
+    background: linear-gradient(var(--sb1), var(--sb2));
+    box-shadow: 0 -2px 0 2px var(--sb1), 0 -2px 0 2px var(--sb1);
+    position:absolute;
+    top:0;
+    z-index: 100;
+    box-sizing: border-box;
+    padding: 1px;
+    & > span:nth-child(1) {
+        font-size: 0.95em;
+        margin-left: 3px;
+        margin-top: 3px;
+        flex: 1
+    }
+    & > span:nth-child(2) {
+        width:20px;
+        height:26px;
+        position:relative;
+        scale:0.5;
+        transform-origin: 50% 20%;
+        &::before{content:"";display:block;position:absolute;inset:0 3px;border:3px solid #FFF;border-radius:9Q}
+        &::after{content:"";display:block;background:#FFF;position:absolute;left:0;right:0;bottom:0;height:14px;border-radius:1px}
+
+    }
+    & > span:nth-child(3) {
+        display: inline flex;
+        justify-content: flex-end;
+        flex: 1
+    }
+    battery-indicator {
+        position: relative;
+        width:15px;
+        height:6px;
+        --batt: 100;
+        --color: #FFF;
+        background:linear-gradient(90deg, var(--color, red) calc(var(--batt) * 1%), #0000 max(1px, var(--batt) * 1%));
+        outline: 1px solid #FFF;
+        outline-offset: 0px;
+        margin:4px;
+        margin-right: 5px;
+        margin-top: 5px;
+        padding:1px;
+        display: block;
+        background-clip: content-box;
+        &::before {
+            font-size: 0.95em;
+            position: absolute;
+            content: "100%";
+            top: -2px;
+            right: 22px;
+        }
+        &::after {
+            content: "";
+            position: absolute;
+            outline: 1px solid #FFF;
+            top:3px;
+            bottom:3px;
+            left: calc(100% + 0.9px);
+            width: 1px;
+        }
+    }
+}
+lock-screen {
+    position: absolute;
+    inset: 20px 0 0;
+    display: flex;
+    flex-direction: column;
+    background:#000;
+}
+@property --t {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+#sltxt {
+--t:0;
+transition: --t 3s linear;
+position:absolute;left: 97px;font-size: 1.5rem;opacity:1; background:linear-gradient(90deg,#4D4D4D calc(200% * var(--t) - 100%),#FFF calc(200% * var(--t) - 50%),#4D4D4D calc(200% * var(--t)));-webkit-background-clip: text;-webkit-text-fill-color: transparent;
+}
+glow-screen {
+	display: flex;
+	flex-direction: column;
+    position:absolute;
+    top:0;
+    left:0;
+    translate: round(down, 50svw - 50%, 1px) round(down, 50svh - 50%, 1px);
+    --scale:min(99svh / 480px, 99svw / 320px);
+    scale:calc(var(--scale) * 0.5);
+    width:320px;
+    height:480px;
+    background: #112;
+    box-shadow: 0 0 128px #4482, 0 0 96px #4482, 0 0 64px #4482, 0 0 32px #4481;
+    justify-content: center;
+    align-items: center;
+    p { margin:0 }
+    gap: 12px;
+    &.empy { #spinner, p {display:none} }
+    transition: opacity 0.06s;
+    @starting-style {
+    	opacity: 0;
+    }
+}
+#glow1 {
+	display: block;
+	overflow: hidden;
+	position: relative;
+	transition: opacity 1.5s 0.5s;
+/*	transition: opacity 0s;*/
+}
+#spinner {
+	width: 24px;
+	height:24px;
+	line {
+		animation: spinner 0.8s linear infinite;
+		animation-delay: calc(0.8s / 12 * sibling-index() - 10s);
+	}
+}
+#glowMsgs {
+	position:absolute;
+	left:8px;
+	right:8px;
+	bottom:8px;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	color:#FFF;
+	font-family: Arimo, Helvetica, sans-serif;
+}
+@keyframes spinner {
+	from{stroke:#EEF}
+	50%{stroke:#112}
+}
+	cmd-prompt {
+		display: flex;
+		flex-direction:column;
+		width:640px;
+		height:320px;
+		background:#000;
+		box-shadow: 0 0 24px #0006;
+		border: 1px solid #8888;
+		scale:1;
+		opacity:1;
+		position:absolute;
+		top:43px;
+		left:20px;
+		&.hidn {
+			scale:0.95;
+			opacity:0;
+		}
+		& > :first-child {
+			background:#000;
+			color:#FFF;
+		}
+		&.hidn > :first-child {
+			background:#2B2B2B;
+			color:#888;
+		}
+		transition: scale 0.3s, opacity 0.3s;
+		@starting-style {
+			scale:0.95;
+			opacity:0;
+		}
+	}
+audio:not(:hover){opacity:0}
+#credits1,#credits2 {
+	position:absolute;
+	inset:0;
+	display: flex;
+	padding: 3vw;
+	gap: 3vw;
+	font-size: min(6vw,7vh);
+	font-family: "XanhMono";
+	color: #FFF;
+	p {
+		margin: 0;
+	}
+}
+#credits1 {
+	& > * {
+		flex: 1;
+		text-align:center;
+		display: flex;
+    	flex-direction: column;
+    	justify-content: center;
+    	place-items: center;
+	}
+	transition: translate 3s cubic-bezier(0,1,1,1), scale 3s cubic-bezier(0,1,0,1);
+	@starting-style {
+		translate: 0 -20vh;
+		scale: 3;
+	}
+}
+#credits2 {
+	text-align:center;
+	/*& > div > p {
+		transition: opacity 0.5s calc(0.8s + 0.02s * sibling-index()), translate 0.5s calc(0.8s + 0.02s * sibling-index());
+		@starting-style {
+			opacity: 0;
+			translate: 4vw 0;
+		}
+	}*/
+}
+super-filter {
+	display:flex;
+	inset:0;
+	position:absolute;
+	z-index:105;
+}
+#x3cnew {
+	.s {
+		transition: scale 5s cubic-bezier(0,1,0.1,1);
+		transform-origin: 50% 50%;
+		@starting-style {
+		scale: 3;
+		}
+	}
+	.r {
+		transition: scale 5s cubic-bezier(0,1,0.1,1);
+		transform-origin: 50% 50%;
+		@starting-style {
+		scale: 0.2;
+		}
+	}
+	.j {
+		transition: translate 5s cubic-bezier(0,1,0.1,1);
+		@starting-style {
+		translate: 0 -25%;
+		}
+	}
+}
+#nowplaying {
+	display: block;
+	position: fixed;
+	bottom: 16px;
+	left: 0;
+	right: 0;
+	margin: 0 auto;
+	width: fit-content;
+	z-index: 50;
+	transition: opacity 8s;
+	pointer-events: auto;
+	text-align: center;
+	color: var(--fg);
+	background: var(--bg);
+	& a {
+		color: inherit;
+		text-decoration: underline;
+	}
+}
+#countdownContainer {
+	@media (width < 800px)  {display:none}
+	&:not(.active) {
+		display: none;
+	}
+	@starting-style {
+		opacity: 0;
+	}
+	transition: opacity 2s;
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translate(calc(50vw - 200px + 400px - 50%), calc(50vh - 50%));
+    text-align:center;
+    p {
+    	background:#F7F7E4;
+    }
+    & button{
+    	font-size: min(5vw, 10vh);
+    	color: inherit;
+    	cursor: pointer;
+    	border-radius: 0px;
+    	border: 4px solid ;
+    	background:#F7F7E4;
+    	&:hover {
+    		background: hsl(from #F7F7E4 h s calc(l + 10));
+    	}
+    	&:active {
+    		background: hsl(from #F7F7E4 h s calc(l - 10));
+    	}
+    }
+}
+#epicContainer {
+	display: none;
+	transition: opacity 2s;
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translate(calc(50vw - 200px + 400px - 50%), calc(50vh - 50% - 5vh));
+    text-align:center;
+    font-family: "XanhMono";
+    font-size: 8rem;
+    font-size: min(9vw, 18vh);
+    color: var(--fg);
+    transition: opacity 4s 2s;
+    @starting-style {
+    	opacity: 0;
+    }
+    text-shadow:
+    	0px -2px var(--bg),
+    	0px -2px var(--bg),
+    	-2px 0px var(--bg),
+    	2px 0px var(--bg),
+    	-2px -2px var(--bg),
+    	2px -2px var(--bg),
+    	-2px 2px var(--bg),
+    	2px 2px var(--bg),
+    	0px -1px var(--bg),
+    	0px -1px var(--bg),
+    	-1px 0px var(--bg),
+    	1px 0px var(--bg),
+    	-1px -1px var(--bg),
+    	1px -1px var(--bg),
+    	-1px 1px var(--bg),
+    	1px 1px var(--bg);
+    p {
+    	margin: 0;
+    }
+    :last-child {
+    	margin-top: -1em;
+        font-size: 0.125em;
+        letter-spacing: 1em;
+    }
+}
+#chatSection {
+	display: none;
+	position: absolute;
+	top: 0;
+	width: 400px;
+	right: 8px;
+	bottom: 8px;
+	z-index:-2;
+	max-width: initial;
+	text-align:right;
+}
+body.countdowning {
+	#epicContainer {
+		display: block;
+	}
+	#countdownContainer {
+		pointer-events: none;
+		opacity:0;
+	}
+	#stuffContainer {
+		max-height: calc(100% - 16px);
+		overflow: auto;
+		scrollbar-width: none;
+	}
+	#countdown {
+		text-shadow:
+    	0px -2px var(--bg),
+    	0px -2px var(--bg),
+    	-2px 0px var(--bg),
+    	2px 0px var(--bg),
+    	-2px -2px var(--bg),
+    	2px -2px var(--bg),
+    	-2px 2px var(--bg),
+    	2px 2px var(--bg),
+    	0px -4px var(--bg),
+    	0px -4px var(--bg),
+    	-4px 0px var(--bg),
+    	4px 0px var(--bg),
+    	-4px -4px var(--bg),
+    	4px -4px var(--bg),
+    	-4px 4px var(--bg),
+    	4px 4px var(--bg);
+	}
+	&.countdowning2 {
+		a[href] {
+			color: inherit;
+		}
+		h1 {
+			color: currentColor;
+		}
+		#account button, h2 {
+			color: var(--bg);
+			background: var(--fg);
+		}
+		#countdown {
+			color: var(--fg);
+		}
+	}
+	&.countdowning3 {
+		#stuffContainer {
+			display: none;
+		}
+	}
+	#chatSection {
+		display: block;
+		opacity: 1;
+		transition: opacity 1s;
+		@starting-style {
+			opacity: 0;
+		}
+	}
+}
+
+#volumeControl {
+	position:fixed;
+	top:50%;
+	right: 32px;
+	    width: 50vh;
+    rotate: -90deg;
+    transform-origin: 100% 0;
+    translate: 0 calc(-25vh + 50%);
+    opacity: 0;
+    transition: opacity 0.4s;
+    &::before {
+    	position: absolute;
+    	content:"";
+    	inset: -24px;
+    }
+    &:hover {
+    	opacity: 1;
+    	transition: opacity 0.4s;
+    }
+    &.tutorial::after {
+        pointer-events: none;
+        position: absolute;
+        color: #000;
+        content: "Adjust volume here -->";
+        text-shadow: 2px 2px #FFF;
+        right: -4px;
+        rotate: 90deg;
+        bottom: 0;
+        transform-origin: 100% 0;
+        translate: -24vh;
+        font-family: 'Nokia';
+        font-size: 2rem;
+        opacity: 0;
+        transition: opacity 1s 3s;
+        @starting-style {
+        	opacity:1;
+        }
+    }
+	-webkit-appearance: none;
+          --t: 0;
+          height: 8px;
+          border-radius: 99Q;
+          background: linear-gradient(#8194A3,#BEE6FF,#86C5F8,#439ADF,#025FAC,#1A71B8,#3F85C1,#15456D), linear-gradient(#959595,#959595,#C2C2C2,#EFEFEF,#EFEFEF);
+          background-size: calc(var(--t) * 100%) 100%, 100% 100%;
+          background-repeat: no-repeat;
+          @supports selector(::-moz-range-progress) { 
+            background: linear-gradient(#959595,#959595,#C2C2C2,#EFEFEF,#EFEFEF);
+            background-size: 100% 100%;
+          }
+          box-shadow: 0 0 2px #000;
+          &::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 5px;
+            height: 5px;
+            scale:3;
+            border-radius: 9Q;
+            background: linear-gradient(-150deg, #818284 10%, #E9E8E6);
+            box-shadow: 2px 2px 0 -1px inset #FFFB, 0 0 3px #0004, 0 0 3px inset #0001;
+            cursor: pointer;
+          }
+          &::-moz-range-thumb {
+            width: 5px;
+            height: 5px;
+            scale:3;
+            border: none;
+            border-radius: 9Q;
+            background: linear-gradient(-150deg, #818284 10%, #E9E8E6);
+            box-shadow: 2px 2px 0 -1px inset #FFFB, 0 0 3px #0004, 0 0 3px inset #0001;
+            cursor: pointer;
+          }
+          
+          &::-moz-range-progress {
+            height: 8px;
+            background: linear-gradient(#8194A3,#BEE6FF,#86C5F8,#439ADF,#025FAC,#1A71B8,#3F85C1,#15456D);
+            border-radius: 99Q;
+          }
+}
+#chatStuff2 {
+	position: absolute;
+	inset:0;
+	contain: strict;
+}
+#chatStuff3 {
+	position: absolute;
+	left:0;
+	right:0;
+	bottom:0;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+		#scrub {
+			z-index: 777;
+			width: 100%;
+			position: absolute;
+			top: 0;
+			left: 0;
+			height: 32px;
+			background: #FFF7;
+			transition: opacity 0.3s;
+			opacity: 0;
+			&:hover {
+				opacity: 0.9;	
+			}
+			&:active, &:has(:active) {
+				opacity: 1;	
+			}
+			& > div {
+				background: #FF849C;
+				width: 0%;
+				height: 100%;
+			}
+		}
+</style>
+</head>
+<body>
+<div style="padding:8px" id="stuffContainer">
+	<div id="countdownContainer">
+	<button onclick=startCountdown() id=countdownBtn>Join the countdown</button>
+	<p>Join us for a mini-set with some cool music and visuals!</p>
+	</div>
+<section id=chatSection>
+<!--<h2>Chat</h2>-->
+<div id=chatStuff2>
+	<div id=chatStuff3></div>
+</div>
+</section>
+<!-- BEGIN ahfjkhasdkjfhaskjdfhaksjdfhkjsahdkjfh AREA -->
+<h1>x3CTF 2026</h1>
+<p id="countdown"></p>
+<section id="account">
+	<p>
+	<div class="loggedIn" style="display:none">
+		<button onclick="xD.logout()">Log out</button><div id="username">asdasd</div>
+	</div>
+	<div class="loggedOut">
+		<button onclick="xD.login()">Log in</button><button onclick="IS_ARCHIVE?xD.login():document.location.href='https://idp.x3c.tf/if/flow/berg-enrollment/'">Register</button>
+	</div>
+	</p>
+</section>
+<section>
+<h2>About</h2>
+
+<p>x3CTF is a cute little jeopardy-style CTF with web, pwn, rev, crypto, and misc challs!</p>
+
+<p>x3CTF 2026 will run from Dec 4th 18:00 UTC until Dec 6th 18:00 UTC (48h). Be here a few minutes early for a fun surprise ^_^.</p>
+
+<p>Check us out on <a href="https://ctftime.org/event/3450">CTFtime</a>, join our <a href="https://discord.gg/WpFHfD6nqH">Discord</a> server, and explore our <a href="/archive/">previous years' archives</a>.</p>
+<section>
+</section>
+<h2>Prizes</h2>
+
+<p>List of prizes:</p>
+
+...
+
+<p>We haven't figured them out yet, sorry :(.</p>
+
+<p>We reserve the right to not send out a physical prize if shipping it would be prohibitively difficult or expensive (<a href="https://www.omniva.ee/public/files/failid/hinnakiri-rv-pakiteenused-era-est-en-2024.pdf">shipping costs</a> over 50€ will be decided on a case-by-case basis).</p>
+</section>
+<section>
+<h2>Rules</h2>
+
+<ol>
+<li>You are allowed to play either individually or with a team. When playing with a team, register and use a single account for the entire team.  
+<ol> same as the other one
+<li>If playing on a team, you are allowed to also have 1 personal account, but you are not allowed to submit flags on the personal account.  </li>
+</ol></li>
+<li>There is no bruteforce or scanning of public infrastructure required to solve the challenges.  </li>
+<li>Attacking or abusing the organizers infrastructure is forbidden.<br />
+Valid challenge targets are located at:  
+<ol>
+<li>https://&lt;UUID>.x3c.tf&ZeroWidthSpace;:1337  </li>
+<li>https://&lt;UUID>.x3c.tf&ZeroWidthSpace;:31337  </li>
+<li>instances.x3c.tf:30000-65535 (tcp/udp)  </li>
+</ol></li>
+<li>Don't share flags or discuss challenges outside of your team while the CTF is running. <br>
+<ul>
+<li>You are, of course, allowed to discuss the challenges and share solutions once the CTF has ended.  </li>
+</ul></li>
+<li><b>No AI.</b> <br>
+<ul>
+<li><details><summary>(more details)</summary>
+<ecsc-rules>
+<p><b><i>We're stealing the <a href="https://handbook.ecsc2026.de/competition/#611-llm-usage-restrictions">ECSC no AI policy</a>, so essentially:</i></b></p>
+<p>The use of large language models (LLMs) is restricted during the competition. This section describes which kinds of LLM usage are allowed and which are prohibited.</p>
+<p>The term LLM is used here, but the same rules apply to other models that behave similarly to an LLM, even if they are not formally LLMs.</p>
+<p>It is not always clear whether a service uses an LLM, and the LLM features are not always easy to turn off. To leave participants as much freedom as possible within the spirit of the competition, below is a non-exhaustive list of cases where the organizers have a clear stance.</p>
+<p><b>Prohibited</b></p>
+<ul>
+<li>Agentic AI, such as Codex or Claude Code
+<li>LLM-based chats, such as ChatGPT
+<li>LLM-based code completion, such as Copilot
+<li>AI summaries in search engines such as Google
+<li>AI search, such as Google Search in AI mode
+<li>Locally run models
+</ul>
+<p><b>Allowed, for their intended purpose only</b></p>
+<ul>
+<li>Translation software, such as DeepL, for translating text
+<li>OCR software
+<li>Pregenerated content, such as LLM-generated blog posts or services like DeepWiki. The content must be pregenerated: using any interactive LLM features these services offer (e.g. DeepWiki's chat) is forbidden.
+</ul>
+<p>If you are unsure whether a service you want to use is allowed, ask the organizers.</p>
+</ecsc-rules>
+</details></li>
+</ul></li>
+<li>Have fun! <br>
+<ul>
+<li>Let others have fun too! We're an inclusive CTF and discrimination or harassment will not be tolerated.</li>
+</ul></li>
+</ol>
+</section>
+<section>
+<h2>Credits</h2>
+
+<p>The x3CTF team consists of <a href="https://blog.gk.wtf/">Coderion</a>, <a href="https://dagurb.com">DagurB</a>, Raptor, rdx4.2, <a href="https://lyra.horse">Rebane</a>, and ShadowCone.<br />
+We're using the Berg CTF Platform by <a href="https://norelect.ch/">NoRelect</a>, with a custom frontend by Rebane.<br />
+Music: ??? (surprise!)</p>
+</section>
+2026 nya~
+<!-- END ahfjkhasdkjfhaskjdfhaksjdfhkjsahdkjfh AREA -->
+</div>
+<!-- <audio src="x26introset.mp3" controls muted id="audioVis"></audio> -->
+<!-- <h1 id=debugText></h1> -->
+<div id="epicContainer">
+	<p>x3CTF</p>
+	<p>is starting in</p>
+</div>
+<div id="introOverlay">
+<div id="nowplaying" style="display:none">now playing: <a target="_blank"></a></div>
+<div style="display:none" id="credits1">
+	<div>
+		<p style="font-size:0.5em">An event by the x3CTF team:</p>
+		<p>Coderion</p>
+		<p>DagurB</p>
+		<p>Raptor</p>
+		<p>rdx4.2</p>
+		<p>Rebane</p>
+		<p>ShadowCone</p>
+		<p style="font-size:0.5em;opacity:0">x</p>
+	</div>
+	<div style="font-size:0.5em">
+		<p>With the Berg platform by</p>
+		<svg style="width:60%;margin:1.8vw 0 0" fill="#fff" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 154"><polygon fill="#57c65b" points="0 154 0 0 89 54 0 154"/><polygon fill="#9edc55" points="120 0 30 100 120 154 120 0"/><path d="m192.89,88.09c-1.26-3.73-3.09-6.98-5.48-9.74-2.39-2.76-5.29-4.92-8.68-6.46-3.4-1.54-7.21-2.31-11.44-2.31s-7.98.77-11.36,2.31c-3.38,1.54-6.25,3.69-8.63,6.46-2.38,2.76-4.19,6.01-5.46,9.74-1.26,3.73-1.89,7.76-1.89,12.11v1.28c0,4.34.63,8.37,1.89,12.08,1.26,3.71,3.09,6.95,5.48,9.71,2.39,2.77,5.28,4.92,8.66,6.46,3.38,1.54,7.18,2.31,11.41,2.31s8.02-.77,11.38-2.31c3.36-1.54,6.23-3.69,8.63-6.46,2.39-2.76,4.22-6,5.48-9.71,1.26-3.71,1.89-7.74,1.89-12.08v-1.28c0-4.34-.63-8.38-1.89-12.11Zm-8.46,13.39c0,3.01-.36,5.84-1.09,8.49s-1.79,5-3.2,7.04c-1.41,2.04-3.18,3.65-5.32,4.81-2.13,1.17-4.61,1.75-7.43,1.75s-5.36-.58-7.51-1.75c-2.15-1.17-3.94-2.77-5.37-4.81-1.43-2.04-2.5-4.39-3.2-7.04-.71-2.65-1.06-5.48-1.06-8.49v-1.28c0-2.97.35-5.78,1.06-8.43.7-2.65,1.77-5.01,3.2-7.07,1.43-2.06,3.21-3.68,5.34-4.87,2.13-1.19,4.61-1.78,7.43-1.78s5.35.59,7.49,1.78c2.13,1.19,3.91,2.81,5.34,4.87,1.43,2.06,2.5,4.42,3.23,7.07s1.09,5.46,1.09,8.43v1.28Z"/><path d="m209.26,49.88h26.83c6.09,0,11.23.93,15.45,2.78,4.21,1.86,7.42,4.59,9.63,8.21,2.21,3.62,3.31,8.06,3.31,13.33,0,3.71-.75,7.1-2.25,10.16s-3.66,5.66-6.46,7.79c-2.8,2.13-6.15,3.72-10.05,4.76l-3.01,1.17h-25.22l-.11-8.74h19.04c3.86,0,7.07-.68,9.63-2.03s4.49-3.18,5.79-5.48c1.3-2.3,1.95-4.84,1.95-7.63,0-3.12-.61-5.84-1.84-8.18s-3.15-4.15-5.76-5.43-5.98-1.92-10.1-1.92h-16.09v72.25h-10.74V49.88Z"/><polygon points="256.63 130.92 236.92 94.19 248.11 94.13 268.09 130.26 268.09 130.92 256.63 130.92"/><path d="m302.94,132.04c-4.19,0-7.99-.71-11.38-2.14-3.4-1.43-6.31-3.44-8.74-6.04-2.43-2.6-4.3-5.68-5.59-9.24s-1.95-7.46-1.95-11.69v-2.34c0-4.9.72-9.27,2.17-13.11s3.41-7.1,5.9-9.77c2.49-2.67,5.31-4.69,8.46-6.07,3.15-1.37,6.42-2.06,9.8-2.06,4.3,0,8.02.74,11.16,2.23,3.13,1.48,5.71,3.55,7.71,6.21,2,2.65,3.49,5.77,4.45,9.35s1.45,7.49,1.45,11.72v4.62h-44.98v-8.41h34.68v-.78c-.15-2.67-.7-5.27-1.64-7.79-.95-2.52-2.44-4.6-4.48-6.23-2.04-1.63-4.82-2.45-8.35-2.45-2.34,0-4.49.49-6.46,1.48s-3.66,2.44-5.07,4.37c-1.41,1.93-2.5,4.29-3.28,7.07s-1.17,5.99-1.17,9.63v2.34c0,2.86.4,5.54,1.2,8.04.8,2.5,1.97,4.7,3.51,6.6,1.54,1.89,3.41,3.38,5.62,4.45,2.21,1.08,4.72,1.61,7.54,1.61,3.64,0,6.72-.74,9.24-2.23,2.52-1.48,4.73-3.47,6.62-5.96l6.23,4.95c-1.3,1.97-2.95,3.84-4.95,5.62s-4.46,3.23-7.38,4.34c-2.91,1.11-6.36,1.67-10.33,1.67Z"/><rect x="339.23" y="45.43" width="10.35" height="85.5"/><path d="m391.11,132.04c-4.19,0-7.99-.71-11.38-2.14-3.4-1.43-6.31-3.44-8.74-6.04-2.43-2.6-4.3-5.68-5.59-9.24s-1.95-7.46-1.95-11.69v-2.34c0-4.9.72-9.27,2.17-13.11s3.41-7.1,5.9-9.77c2.49-2.67,5.31-4.69,8.46-6.07,3.15-1.37,6.42-2.06,9.8-2.06,4.3,0,8.02.74,11.16,2.23,3.13,1.48,5.71,3.55,7.71,6.21,2,2.65,3.49,5.77,4.45,9.35.96,3.58,1.45,7.49,1.45,11.72v4.62h-44.98v-8.41h34.68v-.78c-.15-2.67-.7-5.27-1.64-7.79-.95-2.52-2.44-4.6-4.48-6.23-2.04-1.63-4.82-2.45-8.35-2.45-2.34,0-4.49.49-6.46,1.48s-3.66,2.44-5.07,4.37c-1.41,1.93-2.5,4.29-3.28,7.07s-1.17,5.99-1.17,9.63v2.34c0,2.86.4,5.54,1.2,8.04.8,2.5,1.97,4.7,3.51,6.6,1.54,1.89,3.41,3.38,5.62,4.45,2.21,1.08,4.72,1.61,7.54,1.61,3.64,0,6.72-.74,9.24-2.23,2.52-1.48,4.73-3.47,6.62-5.96l6.23,4.95c-1.3,1.97-2.95,3.84-4.95,5.62s-4.46,3.23-7.38,4.34c-2.91,1.11-6.36,1.67-10.33,1.67Z"/><path d="m450.67,123.58c2.45,0,4.71-.5,6.79-1.5,2.08-1,3.79-2.38,5.12-4.15,1.34-1.76,2.1-3.78,2.28-6.04h9.8c-.19,3.56-1.38,6.88-3.59,9.94-2.21,3.06-5.09,5.53-8.66,7.4-3.56,1.87-7.48,2.81-11.75,2.81-4.53,0-8.47-.8-11.83-2.39-3.36-1.59-6.14-3.79-8.35-6.57-2.21-2.78-3.86-5.98-4.96-9.6-1.09-3.62-1.64-7.45-1.64-11.49v-2.34c0-4.04.55-7.88,1.64-11.49s2.75-6.82,4.96-9.6c2.21-2.78,4.99-4.97,8.35-6.57,3.36-1.6,7.3-2.39,11.83-2.39s8.83.96,12.36,2.87c3.53,1.91,6.3,4.51,8.32,7.79,2.02,3.28,3.12,7,3.31,11.16h-9.8c-.19-2.49-.88-4.73-2.09-6.74-1.21-2-2.84-3.61-4.9-4.81-2.06-1.21-4.46-1.81-7.21-1.81-3.15,0-5.8.62-7.93,1.87-2.13,1.24-3.82,2.91-5.07,5.01s-2.13,4.42-2.67,6.96-.81,5.13-.81,7.76v2.34c0,2.64.26,5.23.78,7.79.52,2.56,1.4,4.88,2.64,6.96,1.24,2.08,2.93,3.74,5.06,4.98,2.13,1.24,4.8,1.87,7.99,1.87Z"/><rect x="478.89" y="70.7" width="32.56" height="7.9"/><path d="m489.91,56.06h10.3v59.95c0,2.04.31,3.58.95,4.62.63,1.04,1.45,1.73,2.45,2.06s2.08.5,3.23.5c.85,0,1.75-.08,2.7-.25.95-.17,1.66-.31,2.14-.42l.06,8.41c-.82.26-1.88.51-3.2.75-1.32.24-2.9.36-4.76.36-2.52,0-4.84-.5-6.96-1.5s-3.79-2.68-5.04-5.04c-1.24-2.36-1.86-5.54-1.86-9.55v-59.89Z"/></svg>
+		<!-- <p>and frontend by Rebane</p> --><p style="opacity:0">x</p>
+	</div>
+</div>
+<div style="display:none" id="credits2">
+	<div style="display:grid;grid-template-columns:1fr 1fr 1fr">
+		<!--[...new Set(challengesData.map(e=>e.author))].map(e=>'<p>'+e+'</p>').join('\n')-->
+		<p style="font-size:0.5em">With challs from:</p><span></span><span></span>
+<p>rebane2001</p>
+<p>tritoke</p>
+<p>Dimitris_Toulis</p>
+<p>rdx4.2</p>
+<p>Jorian</p>
+<p>NoRelect</p>
+<p>dagurb</p>
+<p>pingotux</p>
+<p>Epsilon</p>
+<p>xtea418</p>
+<p>Macabely</p>
+<p>fabi07</p>
+<p>KLPP</p>
+<p>Zukane</p>
+<p>cfi2017</p>
+<p>aelmo</p>
+	</div>
+</div>
+	<p id="iveWasted"></p>
+<glow-screen id=glow1 style="display:none">
+	<div id=glowMsgs></div>
+</glow-screen>
+<glow-screen id=glow2 style="display:none">
+	<p style="font-family:'Cherry Bomb One';color:#FFF;font-size:7rem;margin-top:-0.2lh">x3</p>
+	<svg id="spinner" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" stroke-linecap="round" stroke-width="3"><line x1="19.69" y1="9.6" x2="22.69" y2="4.4"/><line x1="22.4" y1="12.31" x2="27.6" y2="9.31"/><line x1="23.39" y1="16" x2="29.39" y2="16"/><line x1="22.4" y1="19.69" x2="27.6" y2="22.69"/><line x1="19.69" y1="22.4" x2="22.69" y2="27.6"/><line x1="16" y1="23.39" x2="16" y2="29.39"/><line x1="12.31" y1="22.4" x2="9.31" y2="27.6"/><line x1="9.6" y1="19.69" x2="4.4" y2="22.69"/><line x1="8.61" y1="16" x2="2.61" y2="16"/><line x1="9.6" y1="12.31" x2="4.4" y2="9.31"/><line x1="12.31" y1="9.6" x2="9.31" y2="4.4"/><line x1="16" y1="8.61" x2="16" y2="2.61"/></svg>
+</glow-screen>
+<ipod-shell style="display:none">
+	<!--<p style="position:absolute;font-size: 30rem;left: 50%;top: 50%;margin: 0;translate: -50% -50%;font-family: 'Cherry Bomb One';color: #000;text-shadow: -2px -2px #FFF4;">x3CTF</p>-->
+    <ipod-shell-outer></ipod-shell-outer>
+    <ipod-shell-inner></ipod-shell-inner>
+    <button id="pwr-btn"></button>
+    <button id="vol-mute"></button>
+    <button id="vol-up"></button>
+    <button id="vol-down"></button>
+    <ipod-screen style="background:#000">
+    	<status-bar><span>x3CTF</span><span id="clock"></span><span><battery-indicator battery=100></battery-indicator></span></status-bar>
+    	<lock-screen>
+    		<div style="display:flex;align-items:center;justify-content:center;height:93px;background:linear-gradient(#464646,#313131,#1A1A1A 50%,#000 50%);border-top:1px solid #5C5C5C;border-bottom:1px solid #202020;flex-direction:column;color:#FFF">
+    			<div style="font-weight:200;font-size:3rem" id="secondsUtilI"></div>
+    			<div style="font-weight:400;font-size:1rem">seconds until x3ctf</div>
+    		</div>
+    		<div style="flex:1;position:relative">
+    			<!-- <p id="x3wp" style="position:absolute;font-size: 16rem;left: 50%;top: 50%;margin: 0;translate: -50% -60%;font-family: 'Cherry Bomb One';color: #000;text-shadow: -1px -1px #FFF4;transition:scale 0.8s">x3</p> -->
+    		</div>
+    		<div style="display:flex;align-items:center;justify-content:center;height:94px;background:linear-gradient(#3E3E3E,#2A2A2A,#161616 50%,#000 50%);border-top:1px solid #5C5C5C">
+    			<slider-thing style="display:flex;position:relative;align-items:center;background:linear-gradient(#000,#0B0B0B,#171717);width:280px;height:52px;box-sizing:border-box;border:1px solid #444;border-radius:14px">
+    				<p id="sltxt">slide to unlock</p>
+    				<slider-thumb-thing id=slthumb style="display:flex;align-items:center;justify-content:center;margin-left:2px;border-radius:11px;width:68px;height:46px;position:relative;background:linear-gradient(#FFF,#DDD 50%,#D2D2D2 50%,#A7A7A7)"><div style="position:absolute;width:52px;height:27px;background:#0004;clip-path:polygon(18% 28%,52% 28%,52% 4%,80% 50%, 52% 96%, 52% 72%, 18% 72%)"></div><div style="position:absolute;width:50px;height:25px;background:linear-gradient(#CBCBCB,#A4A4A4 50%,#8B8B8B 50%,#666666);clip-path:polygon(18% 28%,52% 28%,52% 4%,80% 50%, 52% 96%, 52% 72%, 18% 72%)"></div></slider-thumb-thing>
+    			</slider-thing>
+    		</div>
+    	</lock-screen>
+    </ipod-screen>
+    <button id="home-button"></button>
+    <ipod-screen-border inert></ipod-screen-border>
+</ipod-shell>
+<cmd-prompt style="display:none" id="cmdPrompt">
+	<div style="align-items: center;gap:5px;display:flex;height:29px;padding:8px;box-sizing:border-box;font-family:system-ui;font-size:9pt"><div style="color:#FFF;height:11px;width:14px;border:1px solid #8F9297;background:#000;box-shadow:0 2px inset #D3D9E0;font-family:system-ui;font-size:9px;line-height: 12px;">C:\.</div><span style="margin-top:-1px">C:\WINDOWS\system32\cmd.exe</span><div style="display:flex;align-items: center;margin-left:auto;gap:35px;margin-right:10px"><div style="width:10px;height:1px;background:currentColor"></div><div style="width:10px;height:10px;outline:1px solid currentColor;outline-offset:-1px"></div><div style="width:10px;height:10px;position:relative;overflow:clip"><div style="position:absolute;left:-50%;top:50%;translate:0 -0.5px;width:20px;rotate:45deg;height:1px;background:currentColor"></div><div style="position:absolute;left:-50%;top:50%;translate:0 -0.5px;width:20px;rotate:-45deg;height:1px;background:currentColor"></div></div></div></div>
+	<div style="color:#C0C0C0;padding:0 1px;font-family:Consolas;font-size:14px" id="cmdContent"></div>
+</cmd-prompt>
+	<div id="x3clogo" style="display:none">x3CTF</div>
+	<div id="x3cnew2" style="display:none">
+		<p>Welcome to</p>
+		<p>2026 edition</p>
+	</div>
+	<svg id="x3cnew" class="x3cnew" style="display:none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 256 96"><defs><style>.j{fill:url(#i);}.k{fill:#fff;filter:url(#g);}.l{isolation:isolate;}.m{stroke:#fff;stroke-width:3.6px;}.m,.n,.o,.p{fill:none;}.q{clip-path:url(#d);}.r{fill:url(#f);mix-blend-mode:screen;opacity:.1;}.n{stroke:url(#c);stroke-width:8px;}.n,.p{stroke-miterlimit:10;}.s{fill:url(#e);}.p{stroke:url(#b);stroke-width:9px;}</style><linearGradient id="b" x1="127.94" y1="16.26" x2="127.94" y2="81.35" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#d9d9d9"/><stop offset="1" stop-color="#a6a6a6"/></linearGradient><linearGradient id="c" x1="127.94" y1="16.76" x2="127.94" y2="80.85" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#ededed"/></linearGradient><clipPath id="d"><path class="o" d="m18.3,76.77c-2.29.27-4.17-.16-5.63-1.28-1.47-1.12-2.2-2.74-2.2-4.88,0-1.7.57-3.6,1.72-5.67,1.15-2.08,2.62-4.29,4.44-6.63-1.76-2.08-3.21-4.08-4.35-5.99-1.15-1.92-1.72-3.81-1.72-5.67,0-2.34.61-4.16,1.84-5.43,1.23-1.28,2.9-1.92,5.03-1.92,1.6,0,3.3.59,5.11,1.76,1.81,1.17,3.68,2.69,5.59,4.56,1.97-1.92,3.93-3.48,5.87-4.67,1.94-1.2,3.88-1.8,5.79-1.8,2.02,0,3.64.64,4.83,1.92,1.2,1.28,1.72,2.96,1.56,5.03-.16,1.87-.83,3.82-2,5.87-1.17,2.05-2.64,4.17-4.4,6.35,1.86,2.29,3.38,4.45,4.56,6.47,1.17,2.03,1.76,3.81,1.76,5.35,0,2.03-.63,3.64-1.88,4.83-1.25,1.2-2.97,1.8-5.15,1.8-1.44,0-3.09-.56-4.95-1.68-1.87-1.12-3.81-2.58-5.83-4.39-1.81,1.71-3.56,3.09-5.23,4.16-1.68,1.07-3.26,1.71-4.75,1.92Zm51.22-.16c-2.03,0-4.12-.19-6.27-.56-2.16-.37-4.18-.93-6.07-1.68-1.89-.75-3.46-1.7-4.71-2.88-1.25-1.17-1.99-2.56-2.2-4.16-.27-2.02.19-3.58,1.36-4.67,1.17-1.09,2.72-1.64,4.64-1.64,1.33,0,2.42.27,3.28.8.85.53,1.73,1.07,2.64,1.6.91.53,2.08.8,3.52.8,3.73,0,5.59-1.41,5.59-4.24,0-1.23-.48-2.24-1.44-3.04-.96-.8-2.48-1.2-4.55-1.2-.96,0-1.96-.15-3-.44-1.04-.29-1.93-.83-2.68-1.6-.75-.77-1.12-1.85-1.12-3.24s.37-2.44,1.12-3.16c.75-.72,1.65-1.21,2.72-1.48,1.06-.27,2.1-.4,3.12-.4,1.44,0,2.77-.35,4-1.04,1.23-.69,1.84-1.7,1.84-3.04,0-1.23-.48-2.26-1.44-3.12-.96-.85-2.21-1.28-3.76-1.28-1.39,0-2.46.13-3.24.4-.77.27-1.44.57-2,.92-.56.35-1.16.65-1.8.92-.64.27-1.52.4-2.64.4-1.92,0-3.41-.55-4.48-1.64-1.07-1.09-1.6-2.73-1.6-4.91,0-1.86.73-3.74,2.2-5.63,1.46-1.89,3.6-3.48,6.39-4.75,2.8-1.28,6.17-1.92,10.11-1.92s7.11.81,9.99,2.44c2.88,1.63,5.13,3.72,6.75,6.27,1.62,2.56,2.44,5.22,2.44,7.99,0,1.92-.43,4.05-1.28,6.39-.85,2.35-2.24,4.37-4.16,6.07.85.69,1.68,1.51,2.48,2.44.8.93,1.48,2.13,2.04,3.6.56,1.47.84,3.34.84,5.63,0,2.67-.81,5.14-2.44,7.43-1.63,2.29-3.84,4.13-6.63,5.51-2.8,1.39-5.98,2.08-9.55,2.08Zm50.1-.08c-5.06,0-9.67-1.02-13.82-3.08-4.16-2.05-7.46-5.15-9.91-9.31-2.45-4.16-3.68-9.35-3.68-15.58,0-3.68.64-7.18,1.92-10.51,1.28-3.33,3.08-6.3,5.39-8.91,2.32-2.61,5.05-4.66,8.19-6.15,3.14-1.49,6.61-2.24,10.39-2.24,4.74,0,8.9.87,12.47,2.6,3.57,1.73,6.35,4.09,8.35,7.07,2,2.98,3,6.31,3,9.99,0,1.44-.28,2.81-.84,4.12-.56,1.31-1.41,2.39-2.56,3.24-1.15.85-2.62,1.28-4.44,1.28-1.71,0-3.05-.27-4.04-.8-.99-.53-1.81-1.19-2.48-1.96-.67-.77-1.35-1.56-2.04-2.36-.69-.8-1.55-1.46-2.56-2-1.01-.53-2.4-.8-4.16-.8-1.65,0-3.17.43-4.56,1.28-1.39.85-2.49,2.01-3.32,3.48-.83,1.47-1.24,3.13-1.24,4.99,0,2.77.73,5.19,2.2,7.27,1.46,2.08,3.56,3.12,6.27,3.12,2.13,0,3.82-.32,5.07-.96,1.25-.64,2.32-1.37,3.2-2.2.88-.83,1.84-1.56,2.88-2.2,1.04-.64,2.38-.96,4.04-.96,2.34,0,4.12.77,5.31,2.32,1.2,1.55,1.69,3.44,1.48,5.67-.21,2.29-1.21,4.48-3,6.55-1.79,2.08-4.18,3.77-7.19,5.08s-6.46,1.96-10.35,1.96Zm51.86,0c-2.67,0-4.69-.88-6.07-2.64-1.39-1.76-2.33-4.38-2.84-7.87-.51-3.49-.76-7.82-.76-12.99,0-1.86.03-3.62.08-5.27.05-1.65.11-3.2.16-4.64-6.39-.32-11.08-1.22-14.06-2.72-2.98-1.49-4.47-4.08-4.47-7.75,0-4.58,2.33-7.67,6.99-9.27,4.66-1.6,11.68-2.4,21.06-2.4s16.53.8,21.3,2.4c4.77,1.6,7.15,4.69,7.15,9.27,0,3.62-1.51,6.19-4.51,7.71-3.01,1.52-7.69,2.44-14.02,2.76.11,1.44.19,2.98.24,4.64.05,1.65.08,3.41.08,5.27,0,8.15-.72,14.1-2.16,17.86-1.44,3.76-4.16,5.63-8.15,5.63Zm40.99.08c-2.45,0-4.62-.89-6.51-2.68-1.89-1.78-3.36-4.65-4.4-8.59-1.04-3.94-1.56-9.08-1.56-15.42,0-4.31.69-8.26,2.08-11.83,1.38-3.57,3.3-6.65,5.75-9.23,2.45-2.58,5.3-4.58,8.55-5.99,3.25-1.41,6.71-2.12,10.39-2.12,6.18,0,10.83,1.05,13.94,3.16,3.12,2.1,4.67,4.99,4.67,8.67,0,2.77-.65,4.81-1.96,6.11-1.31,1.31-3.14,2.17-5.51,2.6-2.37.43-5.15.64-8.35.64-1.81,0-3.54.25-5.19.76-1.65.51-3,1.25-4.04,2.24-1.04.99-1.64,2.2-1.8,3.64,0,.27-.03.51-.08.72.96-.05,1.92-.08,2.88-.08h2.88c2.34,0,4.65.01,6.91.04,2.26.03,4.33.21,6.19.56,1.86.35,3.36,1,4.47,1.96,1.12.96,1.68,2.37,1.68,4.24,0,2.03-.56,3.53-1.68,4.52-1.12.99-2.61,1.64-4.47,1.96-1.87.32-3.93.47-6.19.44-2.26-.03-4.57-.04-6.91-.04-.85,0-1.69.01-2.52.04-.83.03-1.67.04-2.52.04.11.75.19,1.52.24,2.32.05.8.08,1.63.08,2.48,0,1.49-.2,2.92-.6,4.28-.4,1.36-1.11,2.46-2.12,3.32-1.01.85-2.45,1.28-4.32,1.28"/></clipPath><linearGradient id="e" x1="130.22" y1="-8.44" x2="130.22" y2="102.67" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#000437"/><stop offset=".21" stop-color="#44045b"/><stop offset=".39" stop-color="#81047c"/><stop offset=".53" stop-color="#c5429c"/><stop offset=".64" stop-color="#ff77b8"/><stop offset="1" stop-color="#f4ffff"/></linearGradient><pattern id="f" x="0" y="0" width="72" height="72" patternTransform="translate(3474.44 -7932.19) rotate(-45)" patternUnits="userSpaceOnUse" viewBox="0 0 72 72"><g><rect class="o" width="72" height="72"/><g><line class="m" x1="71.75" y1="68.4" x2="144.25" y2="68.4"/><line class="m" x1="71.75" y1="54" x2="144.25" y2="54"/><line class="m" x1="71.75" y1="39.6" x2="144.25" y2="39.6"/><line class="m" x1="71.75" y1="25.2" x2="144.25" y2="25.2"/><line class="m" x1="71.75" y1="10.8" x2="144.25" y2="10.8"/><line class="m" x1="71.75" y1="61.2" x2="144.25" y2="61.2"/><line class="m" x1="71.75" y1="46.8" x2="144.25" y2="46.8"/><line class="m" x1="71.75" y1="32.4" x2="144.25" y2="32.4"/><line class="m" x1="71.75" y1="18" x2="144.25" y2="18"/><line class="m" x1="71.75" y1="3.6" x2="144.25" y2="3.6"/></g><g><line class="m" x1="-.25" y1="68.4" x2="72.25" y2="68.4"/><line class="m" x1="-.25" y1="54" x2="72.25" y2="54"/><line class="m" x1="-.25" y1="39.6" x2="72.25" y2="39.6"/><line class="m" x1="-.25" y1="25.2" x2="72.25" y2="25.2"/><line class="m" x1="-.25" y1="10.8" x2="72.25" y2="10.8"/><line class="m" x1="-.25" y1="61.2" x2="72.25" y2="61.2"/><line class="m" x1="-.25" y1="46.8" x2="72.25" y2="46.8"/><line class="m" x1="-.25" y1="32.4" x2="72.25" y2="32.4"/><line class="m" x1="-.25" y1="18" x2="72.25" y2="18"/><line class="m" x1="-.25" y1="3.6" x2="72.25" y2="3.6"/></g><g><line class="m" x1="-72.25" y1="68.4" x2=".25" y2="68.4"/><line class="m" x1="-72.25" y1="54" x2=".25" y2="54"/><line class="m" x1="-72.25" y1="39.6" x2=".25" y2="39.6"/><line class="m" x1="-72.25" y1="25.2" x2=".25" y2="25.2"/><line class="m" x1="-72.25" y1="10.8" x2=".25" y2="10.8"/><line class="m" x1="-72.25" y1="61.2" x2=".25" y2="61.2"/><line class="m" x1="-72.25" y1="46.8" x2=".25" y2="46.8"/><line class="m" x1="-72.25" y1="32.4" x2=".25" y2="32.4"/><line class="m" x1="-72.25" y1="18" x2=".25" y2="18"/><line class="m" x1="-72.25" y1="3.6" x2=".25" y2="3.6"/></g></g></pattern><filter id="g" filterUnits="userSpaceOnUse"><feOffset dx="0" dy="0"/><feGaussianBlur result="h" stdDeviation="2"/><feFlood flood-color="#000" flood-opacity=".25"/><feComposite in2="h" operator="in"/><feComposite in="SourceGraphic"/></filter><radialGradient id="i" cx="121.78" cy="23.17" fx="121.78" fy="1.05" r="195.46" gradientTransform="translate(0 6.8) scale(1 .22)" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset=".46" stop-color="#faffff" stop-opacity=".53"/><stop offset="1" stop-color="#f4ffff" stop-opacity=".2"/></radialGradient></defs><g class="l"><g id="a"><path class="p" d="m18.3,76.77c-2.29.27-4.17-.16-5.63-1.28-1.47-1.12-2.2-2.74-2.2-4.88,0-1.7.57-3.6,1.72-5.67,1.15-2.08,2.62-4.29,4.44-6.63-1.76-2.08-3.21-4.08-4.35-5.99-1.15-1.92-1.72-3.81-1.72-5.67,0-2.34.61-4.16,1.84-5.43,1.23-1.28,2.9-1.92,5.03-1.92,1.6,0,3.3.59,5.11,1.76,1.81,1.17,3.68,2.69,5.59,4.56,1.97-1.92,3.93-3.48,5.87-4.67,1.94-1.2,3.88-1.8,5.79-1.8,2.02,0,3.64.64,4.83,1.92,1.2,1.28,1.72,2.96,1.56,5.03-.16,1.87-.83,3.82-2,5.87-1.17,2.05-2.64,4.17-4.4,6.35,1.86,2.29,3.38,4.45,4.56,6.47,1.17,2.03,1.76,3.81,1.76,5.35,0,2.03-.63,3.64-1.88,4.83-1.25,1.2-2.97,1.8-5.15,1.8-1.44,0-3.09-.56-4.95-1.68-1.87-1.12-3.81-2.58-5.83-4.39-1.81,1.71-3.56,3.09-5.23,4.16-1.68,1.07-3.26,1.71-4.75,1.92Zm51.22-.16c-2.03,0-4.12-.19-6.27-.56-2.16-.37-4.18-.93-6.07-1.68-1.89-.75-3.46-1.7-4.71-2.88-1.25-1.17-1.99-2.56-2.2-4.16-.27-2.02.19-3.58,1.36-4.67,1.17-1.09,2.72-1.64,4.64-1.64,1.33,0,2.42.27,3.28.8.85.53,1.73,1.07,2.64,1.6.91.53,2.08.8,3.52.8,3.73,0,5.59-1.41,5.59-4.24,0-1.23-.48-2.24-1.44-3.04-.96-.8-2.48-1.2-4.55-1.2-.96,0-1.96-.15-3-.44-1.04-.29-1.93-.83-2.68-1.6-.75-.77-1.12-1.85-1.12-3.24s.37-2.44,1.12-3.16c.75-.72,1.65-1.21,2.72-1.48,1.06-.27,2.1-.4,3.12-.4,1.44,0,2.77-.35,4-1.04,1.23-.69,1.84-1.7,1.84-3.04,0-1.23-.48-2.26-1.44-3.12-.96-.85-2.21-1.28-3.76-1.28-1.39,0-2.46.13-3.24.4-.77.27-1.44.57-2,.92-.56.35-1.16.65-1.8.92-.64.27-1.52.4-2.64.4-1.92,0-3.41-.55-4.48-1.64-1.07-1.09-1.6-2.73-1.6-4.91,0-1.86.73-3.74,2.2-5.63,1.46-1.89,3.6-3.48,6.39-4.75,2.8-1.28,6.17-1.92,10.11-1.92s7.11.81,9.99,2.44c2.88,1.63,5.13,3.72,6.75,6.27,1.62,2.56,2.44,5.22,2.44,7.99,0,1.92-.43,4.05-1.28,6.39-.85,2.35-2.24,4.37-4.16,6.07.85.69,1.68,1.51,2.48,2.44.8.93,1.48,2.13,2.04,3.6.56,1.47.84,3.34.84,5.63,0,2.67-.81,5.14-2.44,7.43-1.63,2.29-3.84,4.13-6.63,5.51-2.8,1.39-5.98,2.08-9.55,2.08Zm50.1-.08c-5.06,0-9.67-1.02-13.82-3.08-4.16-2.05-7.46-5.15-9.91-9.31-2.45-4.16-3.68-9.35-3.68-15.58,0-3.68.64-7.18,1.92-10.51,1.28-3.33,3.08-6.3,5.39-8.91,2.32-2.61,5.05-4.66,8.19-6.15,3.14-1.49,6.61-2.24,10.39-2.24,4.74,0,8.9.87,12.47,2.6,3.57,1.73,6.35,4.09,8.35,7.07,2,2.98,3,6.31,3,9.99,0,1.44-.28,2.81-.84,4.12-.56,1.31-1.41,2.39-2.56,3.24-1.15.85-2.62,1.28-4.44,1.28-1.71,0-3.05-.27-4.04-.8-.99-.53-1.81-1.19-2.48-1.96-.67-.77-1.35-1.56-2.04-2.36-.69-.8-1.55-1.46-2.56-2-1.01-.53-2.4-.8-4.16-.8-1.65,0-3.17.43-4.56,1.28-1.39.85-2.49,2.01-3.32,3.48-.83,1.47-1.24,3.13-1.24,4.99,0,2.77.73,5.19,2.2,7.27,1.46,2.08,3.56,3.12,6.27,3.12,2.13,0,3.82-.32,5.07-.96,1.25-.64,2.32-1.37,3.2-2.2.88-.83,1.84-1.56,2.88-2.2,1.04-.64,2.38-.96,4.04-.96,2.34,0,4.12.77,5.31,2.32,1.2,1.55,1.69,3.44,1.48,5.67-.21,2.29-1.21,4.48-3,6.55-1.79,2.08-4.18,3.77-7.19,5.08s-6.46,1.96-10.35,1.96Zm51.86,0c-2.67,0-4.69-.88-6.07-2.64-1.39-1.76-2.33-4.38-2.84-7.87-.51-3.49-.76-7.82-.76-12.99,0-1.86.03-3.62.08-5.27.05-1.65.11-3.2.16-4.64-6.39-.32-11.08-1.22-14.06-2.72-2.98-1.49-4.47-4.08-4.47-7.75,0-4.58,2.33-7.67,6.99-9.27,4.66-1.6,11.68-2.4,21.06-2.4s16.53.8,21.3,2.4c4.77,1.6,7.15,4.69,7.15,9.27,0,3.62-1.51,6.19-4.51,7.71-3.01,1.52-7.69,2.44-14.02,2.76.11,1.44.19,2.98.24,4.64.05,1.65.08,3.41.08,5.27,0,8.15-.72,14.1-2.16,17.86-1.44,3.76-4.16,5.63-8.15,5.63Zm40.99.08c-2.45,0-4.62-.89-6.51-2.68-1.89-1.78-3.36-4.65-4.4-8.59-1.04-3.94-1.56-9.08-1.56-15.42,0-4.31.69-8.26,2.08-11.83,1.38-3.57,3.3-6.65,5.75-9.23,2.45-2.58,5.3-4.58,8.55-5.99,3.25-1.41,6.71-2.12,10.39-2.12,6.18,0,10.83,1.05,13.94,3.16,3.12,2.1,4.67,4.99,4.67,8.67,0,2.77-.65,4.81-1.96,6.11-1.31,1.31-3.14,2.17-5.51,2.6-2.37.43-5.15.64-8.35.64-1.81,0-3.54.25-5.19.76-1.65.51-3,1.25-4.04,2.24-1.04.99-1.64,2.2-1.8,3.64,0,.27-.03.51-.08.72.96-.05,1.92-.08,2.88-.08h2.88c2.34,0,4.65.01,6.91.04,2.26.03,4.33.21,6.19.56,1.86.35,3.36,1,4.47,1.96,1.12.96,1.68,2.37,1.68,4.24,0,2.03-.56,3.53-1.68,4.52-1.12.99-2.61,1.64-4.47,1.96-1.87.32-3.93.47-6.19.44-2.26-.03-4.57-.04-6.91-.04-.85,0-1.69.01-2.52.04-.83.03-1.67.04-2.52.04.11.75.19,1.52.24,2.32.05.8.08,1.63.08,2.48,0,1.49-.2,2.92-.6,4.28-.4,1.36-1.11,2.46-2.12,3.32-1.01.85-2.45,1.28-4.32,1.28"/><path class="n" d="m18.3,76.77c-2.29.27-4.17-.16-5.63-1.28-1.47-1.12-2.2-2.74-2.2-4.88,0-1.7.57-3.6,1.72-5.67,1.15-2.08,2.62-4.29,4.44-6.63-1.76-2.08-3.21-4.08-4.35-5.99-1.15-1.92-1.72-3.81-1.72-5.67,0-2.34.61-4.16,1.84-5.43,1.23-1.28,2.9-1.92,5.03-1.92,1.6,0,3.3.59,5.11,1.76,1.81,1.17,3.68,2.69,5.59,4.56,1.97-1.92,3.93-3.48,5.87-4.67,1.94-1.2,3.88-1.8,5.79-1.8,2.02,0,3.64.64,4.83,1.92,1.2,1.28,1.72,2.96,1.56,5.03-.16,1.87-.83,3.82-2,5.87-1.17,2.05-2.64,4.17-4.4,6.35,1.86,2.29,3.38,4.45,4.56,6.47,1.17,2.03,1.76,3.81,1.76,5.35,0,2.03-.63,3.64-1.88,4.83-1.25,1.2-2.97,1.8-5.15,1.8-1.44,0-3.09-.56-4.95-1.68-1.87-1.12-3.81-2.58-5.83-4.39-1.81,1.71-3.56,3.09-5.23,4.16-1.68,1.07-3.26,1.71-4.75,1.92Zm51.22-.16c-2.03,0-4.12-.19-6.27-.56-2.16-.37-4.18-.93-6.07-1.68-1.89-.75-3.46-1.7-4.71-2.88-1.25-1.17-1.99-2.56-2.2-4.16-.27-2.02.19-3.58,1.36-4.67,1.17-1.09,2.72-1.64,4.64-1.64,1.33,0,2.42.27,3.28.8.85.53,1.73,1.07,2.64,1.6.91.53,2.08.8,3.52.8,3.73,0,5.59-1.41,5.59-4.24,0-1.23-.48-2.24-1.44-3.04-.96-.8-2.48-1.2-4.55-1.2-.96,0-1.96-.15-3-.44-1.04-.29-1.93-.83-2.68-1.6-.75-.77-1.12-1.85-1.12-3.24s.37-2.44,1.12-3.16c.75-.72,1.65-1.21,2.72-1.48,1.06-.27,2.1-.4,3.12-.4,1.44,0,2.77-.35,4-1.04,1.23-.69,1.84-1.7,1.84-3.04,0-1.23-.48-2.26-1.44-3.12-.96-.85-2.21-1.28-3.76-1.28-1.39,0-2.46.13-3.24.4-.77.27-1.44.57-2,.92-.56.35-1.16.65-1.8.92-.64.27-1.52.4-2.64.4-1.92,0-3.41-.55-4.48-1.64-1.07-1.09-1.6-2.73-1.6-4.91,0-1.86.73-3.74,2.2-5.63,1.46-1.89,3.6-3.48,6.39-4.75,2.8-1.28,6.17-1.92,10.11-1.92s7.11.81,9.99,2.44c2.88,1.63,5.13,3.72,6.75,6.27,1.62,2.56,2.44,5.22,2.44,7.99,0,1.92-.43,4.05-1.28,6.39-.85,2.35-2.24,4.37-4.16,6.07.85.69,1.68,1.51,2.48,2.44.8.93,1.48,2.13,2.04,3.6.56,1.47.84,3.34.84,5.63,0,2.67-.81,5.14-2.44,7.43-1.63,2.29-3.84,4.13-6.63,5.51-2.8,1.39-5.98,2.08-9.55,2.08Zm50.1-.08c-5.06,0-9.67-1.02-13.82-3.08-4.16-2.05-7.46-5.15-9.91-9.31-2.45-4.16-3.68-9.35-3.68-15.58,0-3.68.64-7.18,1.92-10.51,1.28-3.33,3.08-6.3,5.39-8.91,2.32-2.61,5.05-4.66,8.19-6.15,3.14-1.49,6.61-2.24,10.39-2.24,4.74,0,8.9.87,12.47,2.6,3.57,1.73,6.35,4.09,8.35,7.07,2,2.98,3,6.31,3,9.99,0,1.44-.28,2.81-.84,4.12-.56,1.31-1.41,2.39-2.56,3.24-1.15.85-2.62,1.28-4.44,1.28-1.71,0-3.05-.27-4.04-.8-.99-.53-1.81-1.19-2.48-1.96-.67-.77-1.35-1.56-2.04-2.36-.69-.8-1.55-1.46-2.56-2-1.01-.53-2.4-.8-4.16-.8-1.65,0-3.17.43-4.56,1.28-1.39.85-2.49,2.01-3.32,3.48-.83,1.47-1.24,3.13-1.24,4.99,0,2.77.73,5.19,2.2,7.27,1.46,2.08,3.56,3.12,6.27,3.12,2.13,0,3.82-.32,5.07-.96,1.25-.64,2.32-1.37,3.2-2.2.88-.83,1.84-1.56,2.88-2.2,1.04-.64,2.38-.96,4.04-.96,2.34,0,4.12.77,5.31,2.32,1.2,1.55,1.69,3.44,1.48,5.67-.21,2.29-1.21,4.48-3,6.55-1.79,2.08-4.18,3.77-7.19,5.08s-6.46,1.96-10.35,1.96Zm51.86,0c-2.67,0-4.69-.88-6.07-2.64-1.39-1.76-2.33-4.38-2.84-7.87-.51-3.49-.76-7.82-.76-12.99,0-1.86.03-3.62.08-5.27.05-1.65.11-3.2.16-4.64-6.39-.32-11.08-1.22-14.06-2.72-2.98-1.49-4.47-4.08-4.47-7.75,0-4.58,2.33-7.67,6.99-9.27,4.66-1.6,11.68-2.4,21.06-2.4s16.53.8,21.3,2.4c4.77,1.6,7.15,4.69,7.15,9.27,0,3.62-1.51,6.19-4.51,7.71-3.01,1.52-7.69,2.44-14.02,2.76.11,1.44.19,2.98.24,4.64.05,1.65.08,3.41.08,5.27,0,8.15-.72,14.1-2.16,17.86-1.44,3.76-4.16,5.63-8.15,5.63Zm40.99.08c-2.45,0-4.62-.89-6.51-2.68-1.89-1.78-3.36-4.65-4.4-8.59-1.04-3.94-1.56-9.08-1.56-15.42,0-4.31.69-8.26,2.08-11.83,1.38-3.57,3.3-6.65,5.75-9.23,2.45-2.58,5.3-4.58,8.55-5.99,3.25-1.41,6.71-2.12,10.39-2.12,6.18,0,10.83,1.05,13.94,3.16,3.12,2.1,4.67,4.99,4.67,8.67,0,2.77-.65,4.81-1.96,6.11-1.31,1.31-3.14,2.17-5.51,2.6-2.37.43-5.15.64-8.35.64-1.81,0-3.54.25-5.19.76-1.65.51-3,1.25-4.04,2.24-1.04.99-1.64,2.2-1.8,3.64,0,.27-.03.51-.08.72.96-.05,1.92-.08,2.88-.08h2.88c2.34,0,4.65.01,6.91.04,2.26.03,4.33.21,6.19.56,1.86.35,3.36,1,4.47,1.96,1.12.96,1.68,2.37,1.68,4.24,0,2.03-.56,3.53-1.68,4.52-1.12.99-2.61,1.64-4.47,1.96-1.87.32-3.93.47-6.19.44-2.26-.03-4.57-.04-6.91-.04-.85,0-1.69.01-2.52.04-.83.03-1.67.04-2.52.04.11.75.19,1.52.24,2.32.05.8.08,1.63.08,2.48,0,1.49-.2,2.92-.6,4.28-.4,1.36-1.11,2.46-2.12,3.32-1.01.85-2.45,1.28-4.32,1.28"/><g class="q"><rect class="s" x="-7.11" y="-8.44" width="274.67" height="111.11"/><polygon class="r" points="331.19 56 120 267.19 -91.19 56 120 -155.19 331.19 56"/><path class="k" d="m0,0v96h256V0H0Zm46.19,46.09c-.16,1.87-.83,3.82-2,5.87-1.17,2.05-2.64,4.17-4.4,6.35,1.86,2.29,3.38,4.45,4.56,6.47,1.17,2.03,1.76,3.81,1.76,5.35,0,2.03-.63,3.64-1.88,4.83-1.25,1.2-2.97,1.8-5.15,1.8-1.44,0-3.09-.56-4.95-1.68-1.87-1.12-3.81-2.58-5.83-4.39-1.81,1.71-3.56,3.09-5.23,4.16-1.68,1.07-3.26,1.71-4.75,1.92-2.29.27-4.17-.16-5.63-1.28-1.47-1.12-2.2-2.74-2.2-4.88,0-1.7.57-3.6,1.72-5.67,1.15-2.08,2.62-4.29,4.44-6.63-1.76-2.08-3.21-4.08-4.35-5.99-1.15-1.92-1.72-3.81-1.72-5.67,0-2.34.61-4.16,1.84-5.43,1.23-1.28,2.9-1.92,5.03-1.92,1.6,0,3.3.59,5.11,1.76,1.81,1.17,3.68,2.69,5.59,4.56,1.97-1.92,3.93-3.48,5.87-4.67,1.94-1.2,3.88-1.8,5.79-1.8,2.02,0,3.64.64,4.83,1.92,1.2,1.28,1.72,2.96,1.56,5.03Zm39.08,6.27c.8.93,1.48,2.13,2.04,3.6.56,1.47.84,3.34.84,5.63,0,2.67-.81,5.14-2.44,7.43-1.63,2.29-3.84,4.13-6.63,5.51-2.8,1.39-5.98,2.08-9.55,2.08-2.03,0-4.12-.19-6.27-.56-2.16-.37-4.18-.93-6.07-1.68-1.89-.75-3.46-1.7-4.71-2.88-1.25-1.17-1.99-2.56-2.2-4.16-.27-2.02.19-3.58,1.36-4.67,1.17-1.09,2.72-1.64,4.64-1.64,1.33,0,2.42.27,3.28.8.85.53,1.73,1.07,2.64,1.6.91.53,2.08.8,3.52.8,3.73,0,5.59-1.41,5.59-4.24,0-1.23-.48-2.24-1.44-3.04-.96-.8-2.48-1.2-4.55-1.2-.96,0-1.96-.15-3-.44-1.04-.29-1.93-.83-2.68-1.6-.75-.77-1.12-1.85-1.12-3.24s.37-2.44,1.12-3.16c.75-.72,1.65-1.21,2.72-1.48,1.06-.27,2.1-.4,3.12-.4,1.44,0,2.77-.35,4-1.04,1.23-.69,1.84-1.7,1.84-3.04,0-1.23-.48-2.26-1.44-3.12-.96-.85-2.21-1.28-3.76-1.28-1.39,0-2.46.13-3.24.4-.77.27-1.44.57-2,.92-.56.35-1.16.65-1.8.92-.64.27-1.52.4-2.64.4-1.92,0-3.41-.55-4.48-1.64-1.07-1.09-1.6-2.73-1.6-4.91,0-1.86.73-3.74,2.2-5.63,1.46-1.89,3.6-3.48,6.39-4.75,2.8-1.28,6.17-1.92,10.11-1.92s7.11.81,9.99,2.44c2.88,1.63,5.13,3.72,6.75,6.27,1.62,2.56,2.44,5.22,2.44,7.99,0,1.92-.43,4.05-1.28,6.39-.85,2.35-2.24,4.37-4.16,6.07.85.69,1.68,1.51,2.48,2.44Zm55.82-7.83c-.56,1.31-1.41,2.39-2.56,3.24-1.15.85-2.62,1.28-4.44,1.28-1.71,0-3.05-.27-4.04-.8-.99-.53-1.81-1.19-2.48-1.96-.67-.77-1.35-1.56-2.04-2.36-.69-.8-1.55-1.46-2.56-2-1.01-.53-2.4-.8-4.16-.8-1.65,0-3.17.43-4.56,1.28-1.39.85-2.49,2.01-3.32,3.48-.83,1.47-1.24,3.13-1.24,4.99,0,2.77.73,5.19,2.2,7.27,1.46,2.08,3.56,3.12,6.27,3.12,2.13,0,3.82-.32,5.07-.96,1.25-.64,2.32-1.37,3.2-2.2.88-.83,1.84-1.56,2.88-2.2,1.04-.64,2.38-.96,4.04-.96,2.34,0,4.12.77,5.31,2.32,1.2,1.55,1.69,3.44,1.48,5.67-.21,2.29-1.21,4.48-3,6.55-1.79,2.08-4.18,3.77-7.19,5.08s-6.46,1.96-10.35,1.96c-5.06,0-9.67-1.02-13.82-3.08-4.16-2.05-7.46-5.15-9.91-9.31-2.45-4.16-3.68-9.35-3.68-15.58,0-3.68.64-7.18,1.92-10.51,1.28-3.33,3.08-6.3,5.39-8.91,2.32-2.61,5.05-4.66,8.19-6.15,3.14-1.49,6.61-2.24,10.39-2.24,4.74,0,8.9.87,12.47,2.6,3.57,1.73,6.35,4.09,8.35,7.07,2,2.98,3,6.31,3,9.99,0,1.44-.28,2.81-.84,4.12Zm54.42-4.16c-3.01,1.52-7.69,2.44-14.02,2.76.11,1.44.19,2.98.24,4.64.05,1.65.08,3.41.08,5.27,0,8.15-.72,14.1-2.16,17.86-1.44,3.76-4.16,5.63-8.15,5.63-2.67,0-4.69-.88-6.07-2.64-1.39-1.76-2.33-4.38-2.84-7.87-.51-3.49-.76-7.82-.76-12.99,0-1.86.03-3.62.08-5.27.05-1.65.11-3.2.16-4.64-6.39-.32-11.08-1.22-14.06-2.72-2.98-1.49-4.47-4.08-4.47-7.75,0-4.58,2.33-7.67,6.99-9.27,4.66-1.6,11.68-2.4,21.06-2.4s16.53.8,21.3,2.4c4.77,1.6,7.15,4.69,7.15,9.27,0,3.62-1.51,6.19-4.51,7.71Zm25.85,8.83h2.88c2.34,0,4.65.01,6.91.04,2.26.03,4.33.21,6.19.56,1.86.35,3.36,1,4.47,1.96,1.12.96,1.68,2.37,1.68,4.24,0,2.03-.56,3.53-1.68,4.52-1.12.99-2.61,1.64-4.47,1.96-1.87.32-3.93.47-6.19.44-2.26-.03-4.57-.04-6.91-.04-.85,0-1.69.01-2.52.04-.83.03-1.67.04-2.52.04.11.75.19,1.52.24,2.32.05.8.08,1.63.08,2.48,0,1.49-.2,2.92-.6,4.28-.4,1.36-1.11,2.46-2.12,3.32-1.01.85-2.45,1.28-4.32,1.28-2.45,0-4.62-.89-6.51-2.68-1.89-1.78-3.36-4.65-4.4-8.59-1.04-3.94-1.56-9.08-1.56-15.42,0-4.31.69-8.26,2.08-11.83,1.38-3.57,3.3-6.65,5.75-9.23,2.45-2.58,5.3-4.58,8.55-5.99,3.25-1.41,6.71-2.12,10.39-2.12,6.18,0,10.83,1.05,13.94,3.16,3.12,2.1,4.67,4.99,4.67,8.67,0,2.77-.65,4.81-1.96,6.11-1.31,1.31-3.14,2.17-5.51,2.6-2.37.43-5.15.64-8.35.64-1.81,0-3.54.25-5.19.76-1.65.51-3,1.25-4.04,2.24-1.04.99-1.64,2.2-1.8,3.64,0,.27-.03.51-.08.72.96-.05,1.92-.08,2.88-.08Z"/><ellipse class="j" cx="121.78" cy="11.8" rx="176.3" ry="42.2"/></g></g></g></svg>
+</div>
+<super-filter inert></super-filter>
+<div id="scrub" style="display:none"><div>
+<script>
+var IS_ARCHIVE = true;
+// ARCHIVE LOGIN UTILS
+if (IS_ARCHIVE) {
+    window.xD = (() => {
+        async function login() {
+            document.location.href = "archive-login.html#intro.html";
+        }
+        async function logout() {
+            document.location.href = "archive-logout.html#intro.html";
+        }
+        async function getAccessToken() {
+            return "";
+        }
+        async function getHeader() {
+            return {};
+        }
+        async function init() {
+            return {};
+        }
+        return {login, logout, getAccessToken, getHeader, init};
+    })();
+}
+
+let time_offset = null;
+function setTimeOffset(time) {
+	time_offset = Date.now() - time;
+}	
+function getOffsetTime(canFallback = false) {
+	canFallback = true;
+	if (time_offset === null) return canFallback ? Date.now() : 0;
+	return Date.now() - time_offset;
+}
+
+const glowMsgs = document.querySelector("#glowMsgs");
+function addLineToScreen(txt) {
+	const lines = [...glowMsgs.textContent.split("\n"),txt.slice(0,64)];
+	glowMsgs.textContent = lines.slice(-128).join("\n");
+	chatStuff3.textContent = lines.slice(-128).join("\n");
+}
+function newDcMsg(msg,timeOff=0) {
+	const txt = msg.split(" ").slice(2).join(" ");
+	if (txt.length)
+		addLineToScreen(txt);
+}
+
+</script>
+<script>
+/* UTIL */
+let prefers_reduced = getPrefersReducedMotion();
+function getPrefersReducedMotion() {
+	const mediaQuery = window?.matchMedia?.('(prefers-reduced-motion: reduce)');
+	mediaQuery?.addEventListener?.('change', () => {
+	  prefers_reduced = mediaQuery.matches;
+	});
+	return mediaQuery?.matches;
+}
+
+window.introAudio = new Audio('x26introset.mp3');
+introAudio.preservesPitch = false;
+introAudio.volume = 0.7;
+
+/* TRANSITION */
+//https://stackoverflow.com/a/69190644
+function executeScriptElements(containerElement) {
+  const scriptElements = containerElement.querySelectorAll("script");
+
+  Array.from(scriptElements).forEach((scriptElement) => {
+    const clonedElement = document.createElement("script");
+
+    Array.from(scriptElement.attributes).forEach((attribute) => {
+      clonedElement.setAttribute(attribute.name, attribute.value);
+    });
+    
+    clonedElement.text = scriptElement.text;
+
+    scriptElement.parentNode.replaceChild(clonedElement, scriptElement);
+  });
+}
+
+window.nextSiteHtml = null;
+function loadNextPage() {
+	if (!window.nextSiteHtml) {
+		document.location.reload();
+	}
+	document.documentElement.innerHTML = nextSiteHtml.replace("not-intro", "intro");
+	executeScriptElements(document.documentElement);
+}
+
+/* SYNC STUFF */
+let SONG_BPM = 150;
+const LOVE_OFFSET = (0.050+0.958-(0.0166666*4)) + (9*60+24.027);
+
+function beat2time(beat, bpm=SONG_BPM) {
+    return beat*4/(bpm/60.);
+}
+
+function time2beat(t, bpm=SONG_BPM) {
+    return (t)*(bpm/60.)/4;
+}
+
+/* ANIMATION STUFF */
+const countdownTime = document.querySelector("#countdown");
+function updateCountdowner(){
+const timeLeft = (TARGET_TIME-getOffsetTime(true))/1000;
+	const timeSplit = [Math.floor(timeLeft/24/60/60), (timeLeft/60/60)%24, (timeLeft/60)%60, timeLeft%60, timeLeft%1];
+	const timeText = 
+		(timeSplit[0] ? (`${timeSplit[0]}:`) : ``) +
+		timeSplit.slice(1,4).map(t => String(Math.floor(t)).padStart(2,"0")).join(":") +
+		(timeSplit[0] ? "" : ("." + String(timeSplit[4]).slice(2,5).padEnd(3,"0")));
+	countdownTime.textContent = timeText;//.replace(/1/g,"I");
+}
+function animate() {
+	try {
+		if (IS_ARCHIVE) {
+			replay_ws();
+			updateScrub();
+		}
+	} catch (e) {
+		console.error(e)
+	}
+	const timeLeft = (TARGET_TIME-getOffsetTime(true))/1000;
+	try {
+		if (countdownIsRunning) {
+			if (animateCool()) return animateCool2();
+		} else {
+			if (timeLeft < 15*60) countdownContainer.classList.add("active");
+			updateCountdowner();
+		}
+	} catch (e) {
+		console.error(e);
+	}
+	requestAnimationFrame(animate);
+}
+
+function animateCool2() {
+	const loveTime = introAudio.currentTime - LOVE_OFFSET;
+	const currentBeat = time2beat(loveTime>299?loveTime+1:loveTime, SONG_BPM);
+
+	if (once(currentBeat, 217+12/16))
+		document.querySelector("intro-bg-text").setAttribute("style",`--at:0s;--bg2:#7D00FF;--bg1:linear-gradient(#FF0039, #FF006E)`);
+	if (once(currentBeat, 217+13/16))
+		document.querySelector("intro-bg-text").setAttribute("style",`--at:0s;--bg2:#49FFFF;--bg1:linear-gradient(#FFFF00, #FFDE00)`);
+	if (once(currentBeat, 217+14/16))
+		document.querySelector("intro-bg-text").setAttribute("style",`--at:0s;--bg2:#FFE3FF;--bg1:linear-gradient(#4CFF00, #7FFF00)`);
+	if (once(currentBeat, 217+15/16))
+		document.querySelector("intro-bg-text").setAttribute("style",`--at:0s;--bg2:#FFF492;--bg1:linear-gradient(#00D8FF, #00FFFF)`);
+	if (once(currentBeat, 217+16/16))
+		document.querySelector("intro-bg-text").setAttribute("style",``);
+
+	requestAnimationFrame(animateCool2);
+}
+
+function s(t) { // saturate
+	return Math.max(0,Math.min(1,t));
+}
+function textt(txt,t) {
+	return txt.slice(0,Math.round(t*txt.length))
+}
+
+let lastOnce = -1;
+function once(currentBeat, beat) {
+	if (lastOnce > currentBeat) lastOnce = -1;
+	if (lastOnce < beat && currentBeat >= beat) {
+		lastOnce = beat;
+		return true;
+	}
+}
+
+const parts = [
+			{
+				name: "",
+				link: "",
+				start: 0,
+				bpm: 160,
+				beatOff: 0,
+				colors: ["#f7f7e4", "#444"],
+				ratio: -1,
+			},
+			{
+				name: "Swr.ratGRL - And To Everyone I've Ever Loved",
+				link: "https://tami-tomi.bandcamp.com/album/and-to-everyone-ive-ever-loved-s4y",
+				start: 15.55,
+				bpm: 92.5*2,
+				beatOff: -0.25,
+				colors: ["#9FDAB4", "#52157C"],
+				ratio: 16,
+			},
+			{
+				name: "xaev, Alyx Trick - After you ~sync！ MIX~",
+				link: "https://soundcloud.com/xaev/get-to-you",
+				start: 2*60+20.68,
+				bpm: 175,
+				beatOff: 0,
+				colors: ["#17003b", "#ff00d2"],
+				ratio: 8,
+			},
+			{
+				name: "Glacier - enfold",
+				link: "https://glacier.bandcamp.com/album/here-not-rly-there",
+				start: 6*60+0.21,
+				bpm: 167,
+				beatOff: 0,
+				colors: ["#D7C37A", "#46804D"],
+				ratio: 16,
+			},
+			{
+				name: "Vylet Pony - Love & Ponystep",
+				link: "https://vyletpony.bandcamp.com/album/love-ponystep",
+				start: 9*60+25,
+				bpm: SONG_BPM, // 150
+				beatOff: 0,
+				colors: ["#5E1545", "#ffd840"],
+				ratio: -1,
+			},
+		];
+function animateHappy() {
+	const currentPartIdx = parts.findLastIndex(e => e.start <= introAudio.currentTime) ?? 0;
+	const currentPart = parts[currentPartIdx];
+	if (nowplaying.querySelector("a").innerText != currentPart.name) {
+		document.body.classList[(currentPart.name === "")?"remove":"add"]("countdowning2");
+		nowplaying.style.display = (currentPart.name === "")?"none":"";
+		nowplaying.querySelector("a").innerText = currentPart.name;
+		nowplaying.querySelector("a").href = currentPart.link;
+		document.querySelectorAll("html,body").forEach(e=>{
+			e.setAttribute("style",`--bg:${currentPart.colors[0]};--fg:${currentPart.colors[1]}`);
+			e.style.background = currentPart.colors[0];
+			e.style.color = currentPart.colors[1];
+		});
+	}
+
+	const currentBeat = time2beat(introAudio.currentTime-currentPart.start, currentPart.bpm) - currentPart.beatOff;
+	const ctTarget = Math.floor(currentBeat*currentPart.ratio);
+	if (lastCTupdate != ctTarget || currentPart.ratio == -1) {
+		updateCountdowner();
+		lastCTupdate = ctTarget;
+	}
+	//countdownTime.textContent = currentBeat.toFixed(2);
+}
+let lastCTupdate = -1;
+
+function animateCool() {
+	const timeLeft = (TARGET_TIME-getOffsetTime(true))/1000;
+	if (timeLeft > 5) {
+	const targetAudioTime = ((beat2time(210)-1)+LOVE_OFFSET) - timeLeft;
+		if (Math.abs(introAudio.currentTime-targetAudioTime) > 0.1 && introAudio.currentTime < 10 || Math.abs(introAudio.currentTime-targetAudioTime) > 2)
+			introAudio.currentTime = targetAudioTime;
+	}
+
+	if (introAudio.currentTime - LOVE_OFFSET >= 10)
+		return animateLove();
+	else
+		animateHappy();
+}
+
+const introOverlay = document.getElementById`introOverlay`;
+const iveWasted = document.getElementById`iveWasted`;
+const x3clogo = document.getElementById`x3clogo`;
+const ipod = document.querySelector`ipod-shell`;
+const superFilter = document.querySelector`super-filter`;
+const cmdPrompt = document.querySelector`#cmdPrompt`;
+const cmdContent = document.querySelector`#cmdContent`;
+const glow1 = document.getElementById`glow1`;
+const glow2 = document.getElementById`glow2`;
+const credits1 = document.getElementById`credits1`;
+const credits2 = document.getElementById`credits2`;
+let lastLineAdd = 0;
+function animateLove() {
+	//const currentBeat = time2beat(audio.currentTime-currentPart.start, currentPart.bpm) - currentPart.beatOff;
+	const loveTime = introAudio.currentTime - LOVE_OFFSET;
+	const currentBeat = time2beat(loveTime>299?loveTime+1:loveTime, SONG_BPM);
+	//debugText.innerText = "\n" + Math.floor(currentBeat*4) + "\n" + Math.floor(currentBeat) + "\n" + Math.floor(currentBeat/4);
+	//debugText.style.backgroundColor = (Math.floor(currentBeat)%2)?"red":"green";
+
+	if (currentBeat < 156)
+		updateCountdowner();
+
+	if (once(currentBeat, 1)) {
+		x3clogo.style.display = "none";
+		x3cnew.style.display = "none";
+		x3cnew2.style.display = "none";
+		ipod.style.display = "none";
+		glow1.style.display = "none";
+		glow2.style.display = "none";
+		credits1.style.display = "none";
+		credits2.style.display = "none";
+		superFilter.style.backdropFilter = "none";
+		superFilter.style.transition = "none";
+		superFilter.style.display = "none";
+		introOverlay.style.background = "#0000";
+		document.body.classList.remove("countdowning3");
+		iveWasted.innerText = "";
+		nowplaying.style.display = "";
+		const currentPart = parts.at(-1);
+		document.querySelectorAll("html,body").forEach(e=>{
+		e.setAttribute("style",`--bg:${currentPart.colors[0]};--fg:${currentPart.colors[1]}`);
+		e.style.background = currentPart.colors[0];
+		e.style.color = currentPart.colors[1];
+		});
+		document.body.classList[(currentPart.name === "")?"remove":"add"]("countdowning2");
+		nowplaying.style.display = (currentPart.name === "")?"none":"";
+		nowplaying.querySelector("a").innerText = currentPart.name;
+		nowplaying.querySelector("a").href = currentPart.link;
+		sltxt.setAttribute("style","--t:0");
+	}
+
+	if (once(currentBeat, 148)) {
+		const currentPart = parts.at(0);
+		document.querySelectorAll("html,body").forEach(e=>{
+		e.setAttribute("style",`--bg:${currentPart.colors[0]};--fg:${currentPart.colors[1]}`);
+		e.style.background = currentPart.colors[0];
+		e.style.color = currentPart.colors[1];
+		});
+	}
+
+	if (currentBeat >= 151 && currentBeat < 156-4/16) {
+		const localBeat = currentBeat - 151;
+		iveWasted.innerText = 
+			textt("i've wasted ", s(localBeat/(9/16))) +
+			textt("so many opportunities ", s((localBeat-(1+1/16))/(11/16))) +
+			textt("to do cool stuff like that, ", s((localBeat-(2))/(10/16))) +
+			textt("just because\n", s((localBeat-(2+12/16))/(7/16))) +
+			textt("i was...\n", s((localBeat-(3+7/16))/(5/16))) +
+			textt("i was too scared\n", s((localBeat-(4+4/16))/(6/16)));
+		const bgT = (localBeat - 2)/(3-4/16);
+		introOverlay.style.background = `rgb(255 255 255 / ${bgT})`;
+	}
+	if (once(currentBeat, 155+12/16)) {
+		iveWasted.innerText = "";
+		nowplaying.style.display = "none";
+		introOverlay.style.background = "#000";
+		x3clogo.style.display = "block";
+		x3clogo.style.color = '#7D00FF';
+		x3clogo.style.background = 'linear-gradient(#FF0039, #FF006E)';
+	}
+	if (once(currentBeat, 155+13/16)) {
+		x3clogo.style.color = '#49FFFF';
+		x3clogo.style.background = 'linear-gradient(#FFFF00, #FFDE00)';
+	}
+	if (once(currentBeat, 155+14/16)) {
+		x3clogo.style.color = '#FFE3FF';
+		x3clogo.style.background = 'linear-gradient(#4CFF00, #7FFF00)';
+	}
+	if (once(currentBeat, 155+15/16)) {
+		x3clogo.style.color = '#FFF492';
+		x3clogo.style.background = 'linear-gradient(#00D8FF, #00FFFF)';
+	}
+	const BG_GRAD_1 = 'linear-gradient(#ff369a , #77003b)';
+	if (once(currentBeat, 156)) {
+		introOverlay.style.background = BG_GRAD_1;
+		document.body.classList.add("countdowning3");
+		x3clogo.style.display = "none";
+		credits1.style.translate = "";
+		credits1.style.transition = "";
+		credits2.style.transition = "";
+		credits2.style.display = "none";
+		credits1.style.display = "";
+		superFilter.style.display = "";
+		superFilter.style.backdropFilter = "brightness(2) contrast(0.5) saturate(0) brightness(3)";
+		superFilter.style.transition = "none";
+		requestAnimationFrame(()=>(superFilter.style.backdropFilter = "brightness(1) contrast(1) saturate(1) brightness(1)",superFilter.style.transition="backdrop-filter 5s cubic-bezier(0,1,0.5,1)"));
+	}
+
+	let credTransTime = 3;
+	if (once(currentBeat, 160-(time2beat(credTransTime/2)))) {
+		superFilter.style.backdropFilter = "none";
+		superFilter.style.transition = "none";
+		credits2.style.scale = 1;
+		credits1.style.transition = `translate ${credTransTime}s cubic-bezier(0.75,0,0.25,1)`;
+		credits2.style.transition = `translate ${credTransTime}s cubic-bezier(0.75,0,0.25,1),scale 0.4s cubic-bezier(1,0,1,0)`;
+		credits2.style.translate = "100vw 0";
+		credits2.style.display = "";
+		requestAnimationFrame(()=>(credits2.style.translate = "0 0",credits1.style.translate = "-100vw 0"));
+	}
+
+	//if (currentBeat >= 155+12/16 && currentBeat < 156) {}
+	//if (currentBeat >= 156 && currentBeat < 172) {}
+
+	if (once(currentBeat, 163+10/16)) {
+		credits2.style.scale = "0";
+	}
+
+	if (once(currentBeat, 163+14/16)) {
+		introOverlay.style.background = "#000";
+		credits1.style.display = "none";
+		credits2.style.display = "none";
+	}
+	if (once(currentBeat, 164)) {
+		introOverlay.style.background = BG_GRAD_1;
+		x3cnew.style.display = "block";
+		x3cnew2.style.display = "";
+	}
+
+	if (once(currentBeat, 171+14/16)) {
+		superFilter.style.backdropFilter = "brightness(1) contrast(1)";
+		superFilter.style.transition = "none";
+		requestAnimationFrame(()=>(superFilter.style.backdropFilter = "brightness(0) contrast(2)",superFilter.style.transition="backdrop-filter 0.2s cubic-bezier(1,0,1,1)"));
+	}
+
+	if (once(currentBeat, 172)) {
+		superFilter.style.transition = "none";
+		superFilter.style.backdropFilter = "none";
+		/*superFilter.style.backdropFilter = "brightness(0) contrast(2)";
+		requestAnimationFrame(()=>(
+		superFilter.style.transition = "1.5s 0.5s",
+		superFilter.style.backdropFilter = "brightness(1) contrast(1)"
+		));*/
+		introOverlay.style.background = "#000";
+		x3cnew.style.display = "none";
+		x3cnew2.style.display = "none";
+		glow1.style.display = "";
+	}
+
+	if (once(currentBeat, 173)) {
+		superFilter.style.display = "none";
+	}
+
+	let linesToAdd = `[ * ] running exploit...
+[ * ] leaking x3
+[ * ] x3_main: 0x2026
+[ * ] mvm_main: 0xAAAA
+[ * ] ctf_base: 0x7fa2e000
+[ * ] kernel_base: 0x81a01000
+[ * ] v8_mapping_base: 0x88ae8000
+[ * ] exploiting ctf ruleset
+[ * ] leaking challenges early
+[ * ] spraying flags`.split("\n");
+	linesToAdd.forEach((l,i)=>{
+		if (once(currentBeat, 179+14/16 + (2/16)*(i/linesToAdd.length)))
+			addLineToScreen(l);
+	});
+
+	if (currentBeat >= 180 && currentBeat < 186-4/16) {
+		if (Math.abs(lastLineAdd - Date.now()) > 1000/60) {
+			lastLineAdd = Date.now();
+			const t = (currentBeat-180)/6;
+			if (Math.random()<(t))
+				addLineToScreen(`[ * ] ${[...Array(48)].map(e=>String.fromCodePoint(Math.floor(Math.random()*0x100+20))).join("")}`);
+			else
+				addLineToScreen(`[ * ] spraying 0x${Math.floor(Math.random()*0x100000000).toString(16)}`);
+		}
+	}
+
+
+	let cmdBeat = 184;
+	if (once(currentBeat, cmdBeat)) {
+	  //https://stackoverflow.com/a/68552197
+	  const userAgent = window.navigator.userAgent.toLowerCase();
+	  const browser =
+	    userAgent.indexOf('edg') > -1 ? 'Edge'
+	      : userAgent.indexOf('opr') > -1 && !!window.opr ? 'Opera'
+	      : userAgent.indexOf('chrome') > -1 && !!window.chrome ? 'Chrome'
+	      : userAgent.indexOf('trident') > -1 ? 'IE'
+	      : userAgent.indexOf('firefox') > -1 ? 'Firefox'
+	      : userAgent.indexOf('safari') > -1 ? 'Safari'
+	      : 'other';
+		cmdContent.innerText = `Hello from ${browser} :3`;
+		cmdPrompt.style.display = "";
+		cmdPrompt.classList.remove("hidn");
+	}
+	if (once(currentBeat, cmdBeat + .1)) {
+		cmdPrompt.classList.add("hidn");
+	}
+	if (once(currentBeat, cmdBeat + 1)) {
+		cmdPrompt.classList.add("hidn");
+		cmdPrompt.style.display = "none";
+	}
+
+	if (once(currentBeat, 186-4/16)) {
+`[ * ] running exploit...
+[ * ] leaking x3
+[ * ] x3_main: 0x2026
+[ * ] mvm_main: 0xAAAA
+[ * ] ctf_base: 0x7fa2e000
+[ * ] kernel_base: 0x81a01000
+[ * ] v8_mapping_base: 0x88ae8000
+[ * ] exploiting ctf ruleset
+[ * ] leaking challenges early
+[ * ] spraying flags
+[ * ] spraying 0x13333337
+[ * ] found flag leak
+[ * ] exploit successful
+[ * ] rebooting...
+===== x3ctf 2026 =====`.split("\n").forEach(addLineToScreen);
+	}
+
+	if (once(currentBeat, 186)) {
+		glow1.style.display = "none";
+		preloadAssets();
+	}
+
+
+
+	if (once(currentBeat, 188+7/16)) {
+		glow2.style.display = "";
+		glow2.classList.add("empy");
+	}
+	if (once(currentBeat, 189+2/16)) {
+		glow2.style.display = "";
+		glow2.classList.remove("empy");
+	}
+	if (once(currentBeat, 200)) {
+		glow2.style.display = "none";
+	}
+
+
+	if (once(currentBeat, 203+12/16)) {
+		introOverlay.style.background = "#000";
+		x3clogo.style.display = "block";
+		x3clogo.style.color = '#7D00FF';
+		x3clogo.style.background = 'linear-gradient(#FF0039, #FF006E)';
+	}
+	if (once(currentBeat, 203+13/16)) {
+		x3clogo.style.color = '#49FFFF';
+		x3clogo.style.background = 'linear-gradient(#FFFF00, #FFDE00)';
+	}
+	if (once(currentBeat, 203+14/16)) {
+		x3clogo.style.color = '#FFE3FF';
+		x3clogo.style.background = 'linear-gradient(#4CFF00, #7FFF00)';
+	}
+	if (once(currentBeat, 203+15/16)) {
+		x3clogo.style.color = '#FFF492';
+		x3clogo.style.background = 'linear-gradient(#00D8FF, #00FFFF)';
+	}
+	if (once(currentBeat, 204)) {
+		introOverlay.style.background = "#000";
+		x3clogo.style.display = "none";
+	}
+
+	if (once(currentBeat, 204+0.01)) {
+		ipod.style.display = "";
+		ipod.style.transition = "none";
+		ipod.style.transform = "scale(3) translate(-110%, -35%)";
+		requestAnimationFrame(()=>(ipod.style.transition="transform 3.2s cubic-bezier(0,1,1,1)",ipod.style.transform = "scale(3) translate(-30%, -35%)"));
+	}
+	if (once(currentBeat, 204.25))
+		sltxt.setAttribute("style","--t:1");
+	if (once(currentBeat, 206)) {
+		ipod.style.transition = "none";
+		ipod.style.transform = "scale(3) translate(110%, 35%)";
+		requestAnimationFrame(()=>(ipod.style.transition="transform 3.2s cubic-bezier(0,1,1,1)",ipod.style.transform = "scale(3) translate(30%, 35%)"));
+	}
+	if (once(currentBeat, 208)) {
+		ipod.style.transition = "none";
+		ipod.style.transform = "scale(4)";
+		requestAnimationFrame(()=>(ipod.style.transition="transform 3.2s cubic-bezier(0,1,0,1)",ipod.style.transform = "scale(0.5)"));
+	}
+
+	if (once(currentBeat, 208+8/16)) {
+		slthumb.style.transition = "translate 1s cubic-bezier(1,0,1,1)";
+		slthumb.style.translate = "206px";
+		sltxt.style.transition = "opacity 1s cubic-bezier(1,0,1,1)";
+		sltxt.style.opacity = "0";
+	}
+
+
+	if (once(currentBeat, 209+8/16)) {
+		//ipod.style.transition="transform 0.8s cubic-bezier(0,1.25,1,-0.25)";
+		ipod.style.transition="transform 2s cubic-bezier(0,1,1,1)";
+		ipod.style.transform = "scale(8)";
+		//x3wp.style.transition="scale 2s cubic-bezier(0,1,1,1)";
+		//x3wp.style.transform = "scale(8)";
+	}
+
+	if (once(currentBeat, 209+12/16)) {
+		introOverlay.style.background = "#000";
+		x3clogo.style.display = "block";
+		x3clogo.style.color = '#7D00FF';
+		x3clogo.style.background = 'linear-gradient(#FF0039, #FF006E)';
+	}
+	if (once(currentBeat, 209+13/16)) {
+		x3clogo.style.color = '#49FFFF';
+		x3clogo.style.background = 'linear-gradient(#FFFF00, #FFDE00)';
+	}
+	if (once(currentBeat, 209+14/16)) {
+		x3clogo.style.color = '#FFE3FF';
+		x3clogo.style.background = 'linear-gradient(#4CFF00, #7FFF00)';
+	}
+	if (once(currentBeat, 209+15/16)) {
+		x3clogo.style.color = '#FFF492';
+		x3clogo.style.background = 'linear-gradient(#00D8FF, #00FFFF)';
+	}
+
+	try{
+	if (currentBeat >= 204)
+		secondsUtilI.innerText = beat2time(Math.max(0,209-currentBeat)).toFixed(1)
+	}catch{}
+
+	if (currentBeat >= 210) {
+		loadNextPage();
+		//document.querySelector("ipod-shell").classList.add("dropped");
+		document.querySelector("ipod-shell").classList.add("intro");
+		return true;
+	}
+}
+
+function createVolumeControl(opacity) {
+	const volumeControl = document.createElement("input");
+	volumeControl.type = "range";
+	volumeControl.min = "0";
+	volumeControl.step = "0.01";
+	volumeControl.max = "1";
+	volumeControl.value = introAudio.volume;
+	volumeControl.id = "volumeControl";
+	volumeControl.classList.add("tutorial");
+	volumeControl.setAttribute("style",`--t:${introAudio.volume};opacity:1`);
+	volumeControl.oninput = () => {
+        volumeControl.setAttribute("style",`--t:${volumeControl.value}`);
+		introAudio.volume = volumeControl.value;
+	}
+	volumeControl.onchange = () => {
+        volumeControl.setAttribute("style",`--t:${volumeControl.value}`);
+		introAudio.volume = volumeControl.value;
+	}
+	setTimeout(()=>(volumeControl.style.opacity="",volumeControl.classList.remove("tutorial")),4000);
+	document.body.appendChild(volumeControl);
+	return volumeControl;
+}
+
+window.countdownIsRunning = false
+function startCountdown() {
+	if (countdownIsRunning) return;
+	countdownIsRunning = true;
+	document.querySelector("body").classList.add("countdowning");
+	window.scrollTo(0, 0);
+	createVolumeControl(1);
+	introAudio.play();
+	introAudio.volume = 0;
+	for (let i = 0; i<=70; i++) {
+		setTimeout(() => {introAudio.volume = i/100}, i*10)	
+	}
+	// ARCHIVE - SCRUBBING INDICATOR
+	if (IS_ARCHIVE) {
+		document.querySelector("#scrub").style.display = "";
+		setTimeout(() => document.querySelector("#scrub").style.opacity = 1, 2000);
+		setTimeout(() => document.querySelector("#scrub").style.opacity = "", 4500);
+	}
+}
+
+let dataPreloadStarted = false;
+async function preloadCtfData(mvm) {
+	if (dataPreloadStarted) return;
+	dataPreloadStarted = true;
+	fetch(`${mvm}/index.html`).then(e=>e.text()).then(e=>nextSiteHtml=e).catch(setTimeout(() => preloadCtfData(mvm), Math.random()*10000));
+	window.preCtfData = await (await fetch(`${mvm}/swag.json`)).json();
+}
+
+let preloadDone = false;
+async function preloadAssets() {
+	if (preloadDone) return;
+	preloadDone = true;
+	["design/cloud.svg",
+	"design/music.svg",
+	"design/stocks.svg",
+	"design/settings.svg",
+	"design/camera.svg",
+	"design/cydia.svg",
+	"design/kittidev.svg",
+	"design/x3app.svg",
+	"design/getrotatedidiot.svg",
+	"design/envelope2.svg",
+	"design/x3_26_logo_wide_v3.svg",
+	"favicon-32x32.png",
+	"apple-touch-icon.png"].forEach(e=>{
+		const link = document.createElement("link");
+		link.setAttribute("rel","prefetch");
+		link.setAttribute("href",e);
+		document.head.appendChild(link);
+	});
+}
+</script>
+<script type="text/javascript">
+const PRE_SITE_VER = 4;
+//const PRE_WS_ENDPOINT = "ws://127.0.0.1:8899";
+const PRE_WS_ENDPOINT = "wss://x3c.tf/irc";
+let TARGET_TIME = IS_ARCHIVE ? Date.now() + 15*60_000 + 1500 : (new Date("2026-12-04T18:15:00Z")).getTime();
+
+
+// rebane epic oidc
+if (!IS_ARCHIVE && !window?.xD)
+    window.xD = (() => {
+        const REDIRECT_URI = document.domain.includes("test") ? `https://${document.domain}/frontend/oidc-callback` : "https://x3c.tf/";
+        const LOGOUT_URI = "https://idp.x3c.tf/if/flow/default-invalidation-flow/";
+        const CLIENT_ID = "berg-client";
+        const PRE = "x26";
+        let refreshTimeout;
+
+        async function bufferToBase64(buffer) {
+          const base64url = await new Promise(r => {
+            const reader = new FileReader()
+            reader.onload = () => r(reader.result)
+            reader.readAsDataURL(new Blob([buffer]))
+          });
+          return base64url.slice(base64url.indexOf(',') + 1);
+        }
+    
+        function cryptoHex(bytes) {
+            return Array.from(crypto.getRandomValues(new Uint8Array(bytes)))
+                .map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+    
+        async function login() {
+            const state = cryptoHex(16);
+            const code_verifier = cryptoHex(32);
+            const code_verifier_enc = new TextEncoder().encode(code_verifier);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', code_verifier_enc);
+            const code_challenge = (await bufferToBase64(new Uint8Array(hashBuffer))).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
+    
+            localStorage.setItem(`${PRE}-state`, state);
+            localStorage.setItem(`${PRE}-verifier`, code_verifier);
+    
+            const params = {
+                "client_id": CLIENT_ID,
+                "redirect_uri": REDIRECT_URI,
+                "response_type": "code",
+                "scope": "openid offline_access",
+                "state": state,
+                "code_challenge": code_challenge,
+                "code_challenge_method": "S256",
+                "response_mode": "query",
+            };
+            document.location = `/api/openid/authorize?${new URLSearchParams(params)}`;
+        }
+    
+        async function logout() {
+            localStorage.removeItem(`${PRE}-refresh`);
+            await fetch("/api/openid/end-session");
+            document.location.href = LOGOUT_URI;
+        }
+    
+        async function fetchAccessToken(code = null) {
+            const params = code ? {
+                "client_id": CLIENT_ID,
+                "code": code,
+                "redirect_uri": REDIRECT_URI,
+                "code_verifier": localStorage.getItem(`${PRE}-verifier`),
+                "grant_type": "authorization_code",
+            } : {
+                "client_id": CLIENT_ID,
+                "refresh_token": localStorage.getItem(`${PRE}-refresh`),
+                "grant_type": "refresh_token",
+            };
+            try {
+                const resp = await fetch("/api/openid/token", {
+                      "headers": { "content-type": "application/x-www-form-urlencoded" },
+                      "body": new URLSearchParams(params),
+                      "method": "POST",
+                    });
+                const {access_token, refresh_token, expires_in} = await resp.json();
+                if (refreshTimeout)
+                    clearTimeout(refreshTimeout);
+                refreshTimeout = setTimeout(() => fetchAccessToken(), expires_in*1000);
+                localStorage.setItem(`${PRE}-refresh`, refresh_token);
+                localStorage.setItem(`${PRE}-access`, access_token);
+                localStorage.setItem(`${PRE}-expires`, Math.floor(Date.now()/1000 + expires_in));
+                return access_token;
+            } catch (e) {
+                // idk some error, token probably expired
+                console.error(e);
+                localStorage.removeItem(`${PRE}-refresh`);
+            }
+        }
+
+        async function getAccessToken() {
+            const refresh_token = localStorage.getItem(`${PRE}-refresh`);
+            if (!refresh_token || refresh_token === "undefined") return localStorage.removeItem(`${PRE}-refresh`);
+            const expires_at = parseInt(localStorage.getItem(`${PRE}-expires`, 0));
+            if (!isNaN(expires_at) && Date.now()/1000 < expires_at) return localStorage.getItem(`${PRE}-access`);
+            return await fetchAccessToken();
+        }
+
+        async function getHeader() {
+            const access_token = await getAccessToken();
+            return access_token ? {"Authorization": `Bearer ${access_token}`} : {};
+        }
+        
+        async function init() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const state = localStorage.getItem(`${PRE}-state`);
+            if (state && urlParams.get("state") === state) {
+                const code = urlParams.get("code");
+                if (code) {
+                    history.pushState({}, "", "?");
+                    localStorage.removeItem(`${PRE}-state`);
+                    await fetchAccessToken(code);
+                }
+            }
+        }
+
+        return {init, login, logout, getHeader, getAccessToken};
+    })();
+
+async function checkLogin() {
+	try {
+		let playerData;
+		if (IS_ARCHIVE) {
+			const username = localStorage.getItem("x26-username");
+			if (!username || username == "undefined")
+				return;
+			playerData = {name: localStorage.getItem("x26-username"), id: localStorage.getItem("x26-userid")};
+		} else {
+			playerData = (await (await fetch("./api/players/current", {"headers": await xD.getHeader()})).json());
+		}
+		document.querySelector("#username").innerText = playerData.name;
+		document.querySelectorAll(".loggedOut").forEach(e => e.style.display = "none");
+		document.querySelectorAll(".loggedIn").forEach(e => e.style.display = "");
+		localStorage.setItem("x26-username", playerData?.name);
+		localStorage.setItem("x26-userid", playerData?.id);
+	} catch {}
+}
+
+// ARCHIVE - CONTROLS
+const SCRUB_MAX_TIME = 15*60_000;
+function updateScrub() {
+	document.querySelector("#scrub>div").style.width = `${(Date.now()+15*60_000-TARGET_TIME)/SCRUB_MAX_TIME*100}%`;
+}
+function scrubScrub(t) {
+	if (t < 0 || t >= 1) return;
+	const currentT = (Date.now()+15*60_000-TARGET_TIME)/SCRUB_MAX_TIME;
+	const newTime = (TARGET_TIME-SCRUB_MAX_TIME*(1-currentT)+SCRUB_MAX_TIME*(1-t));
+	const delta = newTime - TARGET_TIME;
+	introAudio.currentTime -= delta/1000;
+	// introAudio.play();
+	TARGET_TIME = newTime;
+	updateScrub();
+}
+document.querySelector("#scrub").onmousemove = (e) => (e.buttons == 1) && scrubScrub(e.pageX/e.currentTarget.offsetWidth);
+document.querySelector("#scrub").onmousedown = (e) => scrubScrub(e.pageX/e.currentTarget.offsetWidth);
+window.onkeydown = ({code}) => {
+	switch(code) {
+		case "ArrowLeft":
+			TARGET_TIME+=10000;
+			break;
+		case "ArrowRight":
+			TARGET_TIME-=10000;
+			break;
+		default:
+			break;
+	}
+}
+
+let wsLog = [];
+let wsLogIdx = 0;
+
+fetch("ws_log_1796406866544.jsonl").then(r=>r.text()).then(r=>wsLog=r.split("\n").filter(e=>e.length).map(e=>JSON.parse(e)));
+function replay_ws() {
+	if (!wsLog.length) return;
+	const currentWsTime = getOffsetTime(true) - TARGET_TIME + (new Date("2026-12-04T18:15:00Z")).getTime();
+	// note to self: the following line offers better performance cuz we aren't replaying everything every time
+	//while (wsLogIdx && wsLog[wsLogIdx-1]["time"] > currentWsTime) wsLogIdx--;
+	// but for the intro the performance isn't rly an issue and this looks a lot cooler!
+	if (wsLogIdx && wsLog[wsLogIdx-1]["time"] > currentWsTime) wsLogIdx = 0;
+	while (wsLog.length > wsLogIdx && wsLog[wsLogIdx]["time"] < currentWsTime) {
+		const e = wsLog[wsLogIdx];
+		wsLogIdx++;
+		// note to self: same performance stuff as above
+		// if (!e.data.startsWith("uwui") && wsLog[wsLogIdx]["time"] < currentWsTime - 10000) continue;
+		process_ws_message(e.data);
+	}
+}
+
+function process_ws_message(data, ws) {
+  	if (data.startsWith("uwu")) {
+  		newDcMsg(data.slice(4));
+  	} else {
+  		const [_w1, site_ver, _w2, current_time, mvm] = data.split(" ");
+  		if (parseInt(site_ver) > PRE_SITE_VER) {
+  			document.location.reload();
+  		}
+  		if (mvm !== "mvm") {
+  			preloadCtfData(mvm);
+  		}
+  		if (!IS_ARCHIVE) {
+  			setTimeOffset(parseInt(current_time));
+			setTimeout(() => ws.send("meow"), 10000);
+		}
+  	}
+}
+
+function ws_connect() {
+  const ws = new WebSocket(PRE_WS_ENDPOINT);
+  ws.onopen = () => ws.send("nya~");
+
+  ws.onmessage = function(e) {
+  	process_ws_message(e.data, ws);
+  };
+
+  ws.onclose = function(e) {
+    console.log('Socket closed, reconnecting... ', e.reason);
+    setTimeout(() => ws_connect(), 1000);
+  };
+
+  ws.onerror = function(err) {
+    console.error('Socket error: ', err.message, 'Closing socket');
+    ws.close();
+  };
+};
+
+window.onload = async () => {
+	animate();
+	if (!IS_ARCHIVE)
+		ws_connect();
+	await xD.init();
+	checkLogin();
+}
+</script>
+</body>
+</html>

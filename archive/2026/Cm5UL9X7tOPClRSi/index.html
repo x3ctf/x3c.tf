@@ -1,0 +1,4685 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>x3CTF 2026</title>
+    <style>/* BASE */
+ipod-screen {
+    display: flex;
+    flex-direction: column;
+    container-type: inline-size;
+    width: 320px;
+    height: 480px;
+    contain: strict;
+    position: relative;
+    /*border: 2px solid black;*/
+    box-shadow: 0 0 0 2px #151515CC, 0 0 8px inset #15151588;
+    border-radius:1px;
+    top: 108px;
+    left: 33px;
+    pointer-events: auto;
+    font-family: Arimo, Helvetica, sans-serif;
+}
+body:has(#loggedIn:checked) .logoutOnly {display:none!important}
+body:has(#loggedIn:not(:checked)) .loginOnly {display:none!important}
+html,body{width:100svw;height:100svh;max-width:100svw;max-height:100svh;margin:0;background:linear-gradient(#283560 40%, #141b35),linear-gradient(#712e5f, #283560 40%, #141b35),#283560}
+html:has(ipod-shell.intro) {
+    html,body{background:linear-gradient(#ff008d, #36054b)}
+    intro-bg-text {
+        --bg1:#0000;
+        --bg2:#FFF2;
+        --at:3s;
+        background: var(--bg1);
+        contain:strict;
+        position:absolute;
+        inset:0;
+        &::after{
+            content:"";
+            position:absolute;
+            --b: 25vw;
+            inset:calc(-1 * var(--b));
+            --txt:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 464.06 122.59"><path d="m35.2,26.88v4.47h44.1v16.54h-44.1v11.02H.19V5.72h81.86v21.15h-46.85Zm140.11,32.03h-41.71l-5.88-7.23-5.88,7.23h-41.79l23.31-21.15-20.34-19.52h39.03l5.66,6.63,5.59-6.63h39.18l-20.48,19.52,23.31,21.15Zm91.06-23.84c2.36,1.79,3.54,4.84,3.54,9.16s-1.37,7.56-4.1,10.02c-2.73,2.46-7.51,4.28-14.34,5.48-6.83,1.19-16.45,1.79-28.86,1.79s-22.45-.66-29.05-1.97c-6.61-1.32-11.16-3.38-13.67-6.18-2.51-2.81-3.89-6.74-4.13-11.81h38.14c.35,1.09,1.2,1.94,2.57,2.53,1.37.6,3.46.89,6.29.89,3.08,0,5.3-.24,6.67-.71,1.37-.47,2.05-1.23,2.05-2.27s-.68-1.8-2.05-2.27c-1.37-.47-3.59-.71-6.67-.71h-9.91v-13.04h9.91c2.93,0,5.07-.24,6.41-.71,1.34-.47,2.01-1.18,2.01-2.12s-.67-1.65-2.01-2.12c-1.34-.47-3.48-.71-6.41-.71-5.12,0-8.02,1.04-8.72,3.13h-35.38c.15-4.82,1.51-8.64,4.1-11.47,2.58-2.83,7.01-4.9,13.3-6.22,6.28-1.32,15.13-1.97,26.56-1.97s19.55.52,26.03,1.56,11.2,2.69,14.15,4.95c2.95,2.26,4.43,5.28,4.43,9.05,0,3.48-1.02,6.11-3.05,7.9-2.04,1.79-4.47,3.03-7.3,3.72v.74c3.97.45,7.14,1.56,9.5,3.35Zm60.26-8.27c-1.71-.89-3.94-1.34-6.67-1.34-3.08,0-5.55.6-7.41,1.79-1.86,1.19-2.79,2.88-2.79,5.07s.93,3.87,2.79,5.06c1.86,1.19,4.33,1.79,7.41,1.79,2.73,0,4.99-.52,6.78-1.56s2.9-2.41,3.35-4.1h41.34c-.15,6.65-1.91,12.02-5.29,16.09-3.38,4.07-8.71,7.06-16.02,8.98-7.3,1.91-16.93,2.87-28.9,2.87s-21.81-1.03-29.09-3.09c-7.28-2.06-12.55-5.21-15.83-9.46-3.28-4.25-4.92-9.77-4.92-16.57s1.64-12.33,4.92-16.57c3.28-4.25,8.55-7.4,15.83-9.46,7.27-2.06,16.97-3.09,29.09-3.09s21.59.94,28.86,2.83c7.28,1.89,12.6,4.8,15.98,8.75,3.38,3.95,5.11,9.08,5.21,15.38h-41.42c-.45-1.34-1.53-2.46-3.24-3.35Zm135.75,4.02h-27.11v28.08h-35.01v-28.08h-27.11V5.72h89.24v25.1Z"/></svg>');
+            background: var(--bg2);
+            mask: var(--txt), var(--txt);
+            mask-size: var(--b), var(--b);
+            mask-position: calc(var(--b) / 2) 0, 0 calc((122.59 / 464.06 / 2) * var(--b));
+            animation: introtext var(--at) infinite linear;
+            rotate:-15deg;
+        }
+    }
+}
+@keyframes introtext {
+    from {
+        mask-position: 0 0, 0 calc((122.59 / 464.06 / 2) * var(--b));
+    }
+    to {
+        mask-position: var(--b) 0, calc(-1 * var(--b)) calc((122.59 / 464.06 / 2) * var(--b));
+    }
+}
+body{background: /*center / cover url(pexels-ian-panelo-8877613-q30-sharpyuv420-sharp7-noise35-effort4.avif);*/overflow:clip;contain:strict}
+ipod-shell {
+    position:absolute;
+    top:0;
+    left:0;
+    translate: round(down, 50svw - 50%, 1px) round(down, 50svh - 50%, 1px);
+    --scale:max(0.5,round(down, min(99svh / 699px, 99svw / 320px) * 4) / 4);
+    @media (height < 716px) {
+        --scale:max(0.5,round(down, min(99svh / 650px, 99svw / 320px) * 4) / 4);
+    }
+    scale:var(--scale);
+    transition: transform 0.4s, rotate 0.4s, filter 0.4s;
+}
+ipod-shell.dropped {
+    transform: scale(0.3);
+    rotate: 20deg;
+    filter: brightness(0.6)/*) hue-rotate(190deg) sepia(0.8) hue-rotate(-190deg) contrast(1.2)*/;
+    ipod-shell-outer { box-shadow: 0 0 2px inset #FFF, 0 0 2px inset #000, 2px 2px 5px #0004, 2px 2px 32px #1107 }
+    &:hover {
+        ipod-shell-outer { box-shadow: 0 0 2px inset #FFF, 0 0 2px inset #000, 0px 0px 5px #0004, 2px 2px 48px #1104 }
+        transform: scale(0.35);
+        filter: brightness(0.8);
+    }
+    & > * { pointer-events:none!important }
+    & > ipod-shell-outer { pointer-events:auto!important;cursor:pointer }
+}
+ipod-shell.intro {
+/*    transition: transform 1s cubic-bezier(0,1.4,0,1);*/
+    transition: transform 1.5s cubic-bezier(0,1.4,0,0.99);
+    @starting-style {
+        transform: scale(3);
+    }
+    home-screen {
+        home-apps > app-icon {
+            --y: calc(round(down, (sibling-index() - 1) / 4) - 3.5);
+        }
+        home-dock > app-icon {
+            --y: 3;
+        }
+        & > * > app-icon {
+            --x: calc(mod(sibling-index() - 1,4) - 1.5);
+            --epic-ratio: max(0,max(abs(var(--x)), abs(var(--y))) - 2 );
+            transition: translate 0.3s, opacity 0.3s, transform calc(0.6s - var(--epic-ratio) * 0.05s) calc(var(--epic-ratio) * 0.1s) cubic-bezier(0,0,0,1);
+            @starting-style {
+                transform: scale(calc(1.5 + var(--epic-ratio))) translate(calc(var(--x) * 200px), calc(var(--y) * 200px));
+            }
+        }
+    }
+}
+#pwr-btn, #vol-mute, #vol-up, #vol-down, #home-button, app-icon, label, input, button, #scPlay, music-nowplay>:last-child {
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+.runnable,ipod-shell.ready home-screen>*>app-icon,open-folder {
+    will-change: transform;
+}
+chall-main,home-screen {overscroll-behavior:contain}
+home-screen {overflow-x: scroll;scrollbar-width:none;overflow-y:clip;&:not(:has(open-folder.open))::before{content:"";height:1px;margin-bottom: -1px;width:calc(100% + 1px)}}
+ipod-shell {
+    display: block;
+    position: absolute;
+    width: 385px;
+    height: 699px;
+    /*background: url("shell.png");*/
+    background-size: 100% 100%;
+    pointer-events: none;
+    /* kill subpixel anti-aliasing */
+    transform: translate3d(0, 0, 0);
+}
+ipod-shell-outer {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 385px;
+    height: 699px;
+    background: radial-gradient(circle at 5% 100%, #000, #0002 8%, #0000 20%),
+                radial-gradient(circle at 92% 100%,  #000, #0002 7%, #0000 20%),
+                radial-gradient(circle at 0% 3%, #000, #0002 5%, #0000 20%),
+                radial-gradient(circle at 100% 4%,  #000, #0002 4%, #0000 20%),
+                linear-gradient(#C0C1C3, #C1C2C4, #4D4E50);
+    transition: box-shadow 0.4s;
+    box-shadow: 0 0 2px inset #FFF, 0 0 2px inset #000, 0 0 5px #0004, 2px 2px 32px #1100;
+    border-radius: 51px;
+    @supports (corner-shape:superellipse(1.3)) {
+        corner-shape: superellipse(1.3);
+        border-radius: 57px;
+    }
+}
+ipod-shell-inner {
+    display: block;
+    position: absolute;
+    top: 12px;
+    left: 13px;
+    width: 360px;
+    height: 674px;
+    background: radial-gradient(100% 100% at 100% -20%, #202224, #101114 30%, transparent 55%),radial-gradient(at 100% 0%, #323334, transparent), #090909;
+    background-blend-mode: screen, screen, normal;
+    border-radius: 39px;
+    box-shadow: 0 0 3px 4px #111,
+                0 0 5px 4px #FFF,
+                0 0 3px 7px #FFF8,
+                0 0 2px inset #111;
+    @supports (corner-shape:superellipse(1.3)) {
+        corner-shape: superellipse(1.3);
+        border-radius: 45px;
+    }
+    &::after {
+        content:"";
+        position: absolute;
+        left: 148px;
+        right: 148px;
+        border-radius:99Q;
+        top: 44px;
+        height:10px;
+        background:radial-gradient(circle at 50% 75%, #000 10%, #0000 30%),radial-gradient(circle at 50% 25%, #000 10%, #0000 30%),#222;
+        background-size: 2px 4px, 2px 4px;
+        background-position: 1px 0, 0 0;
+        box-shadow: 0 2px 1px inset #0004, 0 -2px 1px inset #FFF4;
+        box-shadow: 0 2px 1px inset #000E, 0 -2px 1px inset #5C5C5CEE;
+    }
+}
+#home-button {
+    display: flex;
+    pointer-events: auto;
+    cursor: pointer;
+    position: absolute;
+    width: 66px;
+    height: 66px;
+    top: 608px;
+    left: 160px;
+    font-size:0;
+    border:none;
+    background: linear-gradient(14deg, #75797e, #3c3e3f 16%, #101010 45%, #0c0c0c 50%, #050505);
+    /*outline:2px solid #010101;*/
+    border-radius:99Q;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 1px -1px 1px #FFF2 inset, 0 0 1px 1px #010101;
+    transition: 0.2s filter, 0.2s box-shadow, 0.2s translate;
+    &:hover, &:focus-visible {
+        filter: brightness(1.05);
+        translate: 0 -0.25px;
+    }
+    &:focus-visible {
+        outline: 2px solid #FFFA;
+        transition: 0.2s filter, 0.2s box-shadow, 0.2s translate, 0.2s outline-color;
+    }
+    &:active:focus-visible {
+        outline-color: #FFFF;
+    }
+    &:active {
+        filter: brightness(0.95);
+        box-shadow: 1px -1px 1px #0002 inset, 0 0 1px 1px #010101;
+        translate: 0 0.5px;
+    }
+    &::after {
+        content: "";
+        padding: 11px;
+        outline-offset: -1px;
+        outline: #777777 2px solid;
+        border-radius: 6px;
+        background: #0004;
+        box-shadow: 0 0 2px 1px #777, 0 0 2px 0px inset #777;
+    }
+}
+#pwr-btn, #vol-mute, #vol-up, #vol-down {
+    display: flex;
+    pointer-events: auto;
+    cursor: pointer;
+    position: absolute;
+    font-size:0;
+    border:none;
+    border-left:20px solid #0000;
+    border-right:10px solid #0000;
+    background:linear-gradient(#000 -2px, #666, #000 7px);
+    background-repeat: no-repeat;
+    box-sizing: content-box;
+    padding:0;
+    transform-origin: calc(100% - 10px) 50%;
+    transition: scale 0.2s;
+    scale: 1.05 1;
+    &:hover, &:focus-visible {
+        scale: 1.2 1;
+        &::before { scale: calc(1 / 1.2) 1; opacity: 1; }
+    }
+    &:focus-visible {
+        outline: none;
+        &::after {
+            content:"";
+            position: absolute;
+            inset: 0;
+            border-radius: 2px;
+            outline: 2px solid #00F;
+            outline-offset: 2px;
+        }
+        &::before { opacity: 1; }
+    }
+    &:active {
+        scale: 0.5 1;
+        &::before { scale: calc(1 / 0.5) 1; translate: -50% -50%; opacity: 1; }
+    }
+    &::before {
+        transition: translate 0.2s, scale 0.2s, opacity 0.2s;
+        position: absolute;
+        font-size: 14px;
+        right: 5px;
+        content: attr(title);
+        width: max-content;
+        color:#EEF;
+        top: calc(50%);
+        translate: 0 -50%;
+        opacity: 0;
+    }
+}
+#vol-mute {
+    top: 86px;
+    left: -22px;
+    width: 3px;
+    height: 24px;
+}
+#vol-up {
+    top: 130px;
+    left: -22px;
+    width: 3px;
+    height: 35px;
+}
+#vol-down {
+    top: 177px;
+    left: -22px;
+    width: 3px;
+    height: 35px;
+}
+#pwr-btn {
+    top: -24px;
+    left: 282px;
+    width: 3px;
+    height: 49px;
+    rotate: 90deg;
+    &::before { content: initial; }
+    &:hover, &:focus-visible { scale: 1.3 1; }
+    &:active { scale: 0.5 1; }
+}
+@property --sb1 {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: #000C;
+}
+@property --sb2 {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: #000C;
+}
+@property --c1 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #000;
+}
+@property --c2 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #000;
+}
+@property --c3 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #000;
+}
+@property --c4 {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #000;
+}
+volume-overlay {
+    --v:0.5;
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    top: calc(50% - 80px);
+    left: calc(50% - 80px);
+    width:160px;
+    height:160px;
+    background: #0008;
+    border-radius:8px;
+    box-sizing: border-box;
+    padding: 15px 8px;
+    opacity:0;
+    visibility: hidden;
+    &:not(.mute) svg line {display:none}
+    &.mute volume-bar {--w:#FFF8}
+    svg {
+        margin: auto;
+        path {
+            --v2: calc(min(1,max(0,var(--v) * 2.5 - (sibling-index() - 1)) * 100) * 100%);
+            stroke: color-mix(#0008,#FFF var(--v2));
+        }
+    }
+    volume-bar {
+        --w:#FFF;
+        display: flex;
+        height:6px;
+        background:linear-gradient(90deg, var(--w) calc(var(--v) * 100%), #0000 calc(var(--v) * 100%)),#0008;
+        mask-image: linear-gradient(90deg, #000 6px, #0000 6px);
+        mask-size: 8.1px;
+    }
+}
+@keyframes volume-fade {
+    from, 70% {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+status-bar {
+    transition: --sb1 0.2s, --sb2 0.2s, color 0.2s, text-shadow 0.2s, font-weight 0.2s;
+    pointer-events: none;
+    -webkit-user-select: none;
+    user-select: none;
+    display: flex;
+    justify-content: space-between;
+    color: #FFF;
+    width: 100%;
+    height: 20px;
+    font-size: 0.8em;
+    font-weight: 600;
+    --sb1: #000C;
+    --sb2: #000C;
+    background: linear-gradient(var(--sb1), var(--sb2));
+    box-shadow: 0 -2px 0 2px var(--sb1), 0 -2px 0 2px var(--sb1);
+    position:absolute;
+    top:0;
+    z-index: 100;
+    box-sizing: border-box;
+    padding: 1px;
+    & > span:nth-child(1) {
+        font-size: 0.95em;
+        margin-left: 3px;
+        margin-top: 2px;
+        flex: 1
+    }
+    & > span:nth-child(2) {
+        font-size: 0.95em;
+        /*display: inline flex;*/
+        justify-content: center;
+        margin-top: 2px;
+        max-width:180px;
+        overflow:clip;
+        text-overflow:ellipsis;
+        white-space: pre;
+    }
+    & > span:nth-child(3) {
+        display: inline flex;
+        justify-content: flex-end;
+        flex: 1
+    }
+    battery-indicator {
+        position: relative;
+        width:15px;
+        height:6px;
+        --batt: attr(battery type(<number>));
+        --color: #FFF;
+        @supports(color:if(else:red)){
+            --color: if(style(--batt < 21):red;else:#FFF);
+            &.charging {
+                --color: if(style(--batt < 100):#FC0;else:#FFF);
+            }
+        }
+        background:linear-gradient(90deg, var(--color, red) calc(var(--batt) * 1%), #0000 max(1px, var(--batt) * 1%));
+        outline: 1px solid #FFF;
+        outline-offset: 0px;
+        margin:4px;
+        margin-right: 5px;
+        margin-top: 5px;
+        padding:1px;
+        display: block;
+        background-clip: content-box;
+        &::before {
+            font-size: 0.95em;
+            position: absolute;
+            content: attr(battery) "%";
+            top: -3px;
+            right: 22px;
+        }
+        &::after {
+            content: "";
+            position: absolute;
+            outline: 1px solid #FFF;
+            top:3px;
+            bottom:3px;
+            left: calc(100% + 0.9px);
+            width: 1px;
+        }
+    }
+}
+ipod-screen:has(home-screen[inert]):has(stocks-app[inert], stocks-app [data-tab=activity].active) status-bar {
+    --sb1: #EEF5F8;
+    --sb2: #BFC7CB;
+    box-shadow: 0 -1px 0 0 inset #5C6368;
+    color: #1A1A1A;
+    text-shadow: 0px 0.75px 0px #FFFA;
+    font-weight: 700;
+    battery-indicator {
+        --color: #2A8C08;
+        @supports(color:if(else:red)){
+            --color: if(style(--batt < 21):red;else:#2A8C08);
+            &.charging { --color:#2A8C08 }
+        }
+        background:linear-gradient(#FFC3,#FFCB,#FFC0 70%),linear-gradient(var(--color),var(--color));
+        outline-color: #5a6065;
+        background-size:max(1px, var(--batt) * 1%) 100%, max(1px, var(--batt) * 1%) 100%;
+        background-repeat: no-repeat, no-repeat;
+        background-blend-mode: screen, normal;
+        border-radius:0.125px;
+        &::after {outline-color:#5a6065;background:linear-gradient(#EEE,#5a6065);border-radius:0.25px}
+    }
+}
+
+/* HOME SCREEN */
+app-icon {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    p {
+        margin: 0;
+        font-weight: 600;
+        color: #FFF;
+        text-align: center;
+        font-size: 0.68em;
+        text-shadow: 0 2px 1px #0008;
+    }
+}
+app-icon[data-badge] {
+    &::after {
+        content: attr(data-badge);
+        position: absolute;
+        display: block;
+        border-radius: 999px;
+        font-weight: 600;
+        color: #FFF;
+        padding: 1px 4px;
+        font-size: 0.8em;
+        top: 0;
+        right: 0;
+        border: 2px solid #FFF;
+        box-sizing: border-box;
+        background: radial-gradient(circle at 50% -80%, #FFFD, #0000 140%), linear-gradient(#FC0511, #E2040F, #C50103);
+        translate: 40% -40%;
+        box-shadow: 0px 3px 5px #0003;
+    }
+}
+:root {
+    --folder-height: 299px;
+}
+home-screen {
+    display: flex;
+    --offset: 0px;
+    flex-direction: column;
+    & > * {
+        flex-shrink: 0;
+    }
+    home-apps, home-dock {
+        display: flex;
+        flex-wrap: wrap;
+        margin: 13px 15px;
+        gap: 28px 18px;
+    }
+    home-dock {
+        transition: translate 0.3s;
+        justify-content: center;
+    }
+    home-nav {
+        display: flex;
+        height: 18px;
+    }
+    home-apps {
+        align-content: flex-start;
+        min-width:290px;
+        min-height:324px;
+        transition: translate 0.3s;
+        translate: 0 calc(-1 * var(--offset));
+    }
+    &:has(open-folder.open) {
+        home-dock { translate: 0 calc(-1 * var(--offset) + var(--folder-height)) }
+        home-dock,home-apps {
+            & > app-icon:not(:has(open-folder.open)) {
+                opacity: 0.5;
+                pointer-events: none;
+            }
+        }
+    }
+    app-icon:nth-child(4n + 1):has(open-folder.open) + app-icon + app-icon + app-icon ~ app-icon,
+    app-icon:nth-child(4n + 2):has(open-folder.open) + app-icon + app-icon ~ app-icon,
+    app-icon:nth-child(4n + 3):has(open-folder.open) + app-icon ~ app-icon,
+    app-icon:nth-child(4n + 4):has(open-folder.open) ~ app-icon {
+        translate: 0 var(--folder-height);
+    }
+    app-icon:nth-child(4n + 1) open-folder { --left: -15px; left: var(--left) }
+    app-icon:nth-child(4n + 2) open-folder { --left: -92px; left: var(--left) }
+    app-icon:nth-child(4n + 3) open-folder { --left: -169px; left: var(--left) }
+    app-icon:nth-child(4n + 4) open-folder { --left: -246px; left: var(--left) }
+    home-apps, home-dock {
+        app-icon {
+            &:focus-visible {
+                &,* {outline:none}
+                &>img,&>app-folder {
+                    outline: 2px solid #F0F;
+                    outline-offset: 2px;
+                }
+            }
+            cursor: pointer;
+            &:not(:has(app-folder)) {
+                &:hover img {
+                    filter: brightness(1.1);
+                }
+                &:active img {
+                    filter: brightness(0.8);
+                }
+            }
+            app-folder {
+                &:hover {
+                    filter: brightness(1.1);
+                }
+                &:active {
+                    filter: brightness(0.8);
+                }
+            }
+            transition: translate 0.3s, opacity 0.3s;
+            width: 59px;
+            height: 60px;
+            img, app-folder {
+                margin: 1px 1px 3px;
+                width: 57px;
+                height: 57px;
+                border-radius:11px;
+                overflow:clip;
+            }
+            img {
+                box-shadow: 0 1px 1px 0 #0008;
+            }
+            --folderbg: linear-gradient(3.4533deg,#0000 10.0584%,#CCCCFF04,#0000 36.2066%,#CCCCFF03,#0000 91.3160%),linear-gradient(90.0204deg,#0000 11.5558%,#CCCCFF04,#0000 69.2700%,#CCCCFF03,#0000 90.7322%),linear-gradient(1.4494deg,#0000 11.4527%,#CCCCFF02,#0000 32.3564%,#CCCCFF04,#0000 92.2323%),linear-gradient(86.5393deg,#0000 2.7011%,#CCCCFF03,#0000 33.2447%,#CCCCFF03,#0000 92.7727%),linear-gradient(-2.7515deg,#0000 0.9977%,#CCCCFF04,#0000 34.4552%,#CCCCFF04,#0000 94.6274%),linear-gradient(86.5523deg,#0000 10.1488%,#CCCCFF03,#0000 46.0384%,#CCCCFF04,#0000 95.7451%),linear-gradient(3.8255deg,#0000 0.5920%,#CCCCFF04,#0000 41.0859%,#CCCCFF04,#0000 98.2420%),linear-gradient(87.7273deg,#0000 5.9217%,#CCCCFF02,#0000 33.3328%,#CCCCFF02,#0000 86.3509%),linear-gradient(2.0053deg,#0000 4.8355%,#CCCCFF03,#0000 49.6325%,#CCCCFF04,#0000 99.2729%),linear-gradient(93.6816deg,#0000 6.3535%,#CCCCFF04,#0000 69.9898%,#CCCCFF04,#0000 95.3098%),linear-gradient(1.0069deg,#0000 0.7094%,#CCCCFF04,#0000 51.0048%,#CCCCFF02,#0000 95.2579%),linear-gradient(87.5268deg,#0000 9.1908%,#CCCCFF03,#0000 63.0600%,#CCCCFF03,#0000 90.0877%),linear-gradient(3.1733deg,#0000 7.2187%,#CCCCFF02,#0000 38.8550%,#CCCCFF04,#0000 85.7323%),linear-gradient(94.7208deg,#0000 4.0347%,#CCCCFF03,#0000 60.6095%,#CCCCFF04,#0000 85.4632%),linear-gradient(-1.2725deg,#0000 0.2343%,#CCCCFF04,#0000 41.0255%,#CCCCFF04,#0000 86.4060%),linear-gradient(93.9859deg,#0000 14.3576%,#CCCCFF02,#0000 63.3628%,#CCCCFF04,#0000 89.9462%),linear-gradient(-3.2151deg,#0000 6.8703%,#CCCCFF03,#0000 48.0125%,#CCCCFF02,#0000 90.3499%),linear-gradient(88.6585deg,#0000 11.9305%,#CCCCFF02,#0000 35.2024%,#CCCCFF02,#0000 94.9717%),linear-gradient(-3.5827deg,#0000 3.1836%,#CCCCFF04,#0000 33.1349%,#CCCCFF03,#0000 96.0057%),linear-gradient(92.2950deg,#0000 4.2212%,#CCCCFF02,#0000 37.6047%,#CCCCFF04,#0000 90.2847%),#2A2D36;
+            --folderbs: 100% 4.0192px,3.4591px 100%,100% 4.8983px,1.7113px 100%,100% 1.4629px,3.1647px 100%,100% 2.3445px,1.8477px 100%,100% 2.9913px,3.8000px 100%,100% 1.8478px,2.5723px 100%,100% 1.2865px,2.6913px 100%,100% 3.2728px,4.1059px 100%,100% 2.1680px,2.1083px 100%,100% 4.0125px,2.5722px 100%,100% 100%;
+            open-folder {
+                &::before {
+                    content:"";
+                    position:absolute;
+                    left: calc(-1 * var(--left) + 28px - 12px + 2px);
+                    width: 23px;
+                    height: 12px;
+                    bottom: 100%;
+                    box-shadow:0 36px 24px -24px inset #000A;
+                    clip-path: polygon(100% 100%,100% 110%, 0% 110%, 0% 100%, 50% 0%);
+                    background: var(--folderbg);
+                    background-size: var(--folderbs);
+                    --bp: calc(-1 * (-1 * var(--left) + 28px - 12px + 2px)), 12px;
+                    background-position: var(--bp),var(--bp),var(--bp),var(--bp),var(--bp),var(--bp),var(--bp),var(--bp),var(--bp),var(--bp),var(--bp),var(--bp),var(--bp),var(--bp),var(--bp),var(--bp),var(--bp),var(--bp),var(--bp),var(--bp);
+                }
+                &:not(.open) {translate:0 0;visibility:hidden;clip-path: rect(-12px 100% -12px 0%);/*clip-path: polygon(100% 0, 100% 0, calc(-1 * var(--left) + 28px - 12px) 0,calc(-1 * var(--left) + 28px) 0,calc(-1 * var(--left) + 28px + 12px) 0, 0% 0, 0% 0);*/transition:clip-path 0.3s, translate 0.3s,visibility 0s 0.3s allow-discrete,max-height 0s 0.3s allow-discrete;max-height:0;}
+                display: flex;
+                cursor: auto;
+                position: absolute;
+                display: flex;
+                flex-wrap: wrap;
+                padding: 13px 15px;
+                gap: 28px 18px;
+                box-sizing: border-box;
+                width: 320px;
+                top: calc(100% + 15px);
+                height:calc(var(--folder-height) - 0px);
+                z-index: 1;
+                background: var(--folderbg);
+                background-size: var(--folderbs);
+                /*overflow: clip;*/
+                clip-path: rect(-12px calc(100% + 1px) calc(100% + 1px) 0%);
+                /*clip-path: polygon(100% 100%, 100% 12px, calc(-1 * var(--left) + 28px - 12px) 12px,calc(-1 * var(--left) + 28px) 0,calc(-1 * var(--left) + 28px + 12px) 12px, 0% 12px, 0% 100%);*/
+                transition: clip-path 0.3s, translate 0.3s;
+                box-shadow:0 24px 24px -24px inset #000A,0 -24px 24px -24px inset #000A, 0 1px 0 0 #FFF4;
+                align-content: flex-start;
+                & > p {
+                    width: 100%;
+                    text-align: left;
+                    font-size:1.32rem;
+                    margin-top: -4px;
+                    height: 1px;
+                }
+            }
+            p {
+                transition: opacity 0.05s 0.25s;
+            }
+            app-folder {
+                display: flex;
+                flex-wrap: wrap;
+                align-content: flex-start;
+                gap: 2.90px;
+                position: relative;
+                min-width: 57px;
+                min-height: 57px;
+                padding: 7.4px;
+                box-sizing: border-box;
+                box-shadow: 0 0px 0px 0 #0000, 0 1px 1px 0 #0008, 0 0.4px 0 0 inset #FFF8;
+                background: linear-gradient(#CECECE, #949494);
+                contain: strict;
+                transition: box-shadow 0.1s;
+                app-icon {
+                    pointer-events: none;
+                    zoom: 0.205;
+                    &[data-badge]::after {
+                        content: "";
+                        padding:16px;
+                        scale: 0.5;
+                    }
+                    p {
+                        opacity: 0;
+                        margin-bottom: -100px;
+                    }
+                }
+                &::before {
+                    content:"";
+                    position: absolute;
+                    border-radius:9.5px;
+                    inset: 2px;
+                    box-shadow: 0 2px 2px inset #000A, 0 0 8px inset #0004, 0 0.4px 0 0 #FFF8;
+                    background: var(--folderbg);
+                    background-size: var(--folderbs);
+                }
+            }
+            &:has(open-folder.open) {
+                app-folder {
+                    box-shadow: 0 3px 8px 0 #0004, 0 1px 1px 0 #0008, 0 0.4px 0 0 inset #FFF8;
+                }
+                & > p {
+                    opacity:0;
+                    transition: opacity 0.05s;
+                }
+            }
+            & > p {
+                margin: 0 -5px;
+                text-wrap: balance;
+            }
+        }
+    }
+}
+ipod-screen {
+    position: relative;
+    home-screen, .runnable {
+        position: absolute;
+        inset: 20px 0 0;
+        display: flex;
+        flex-direction: column;
+    }
+    home-screen {
+        padding-top: 20px;
+        inset: 0;
+    };
+    .runnable {
+        &:not(.running) {
+            scale: 0;
+            visibility: hidden;
+            transition: scale 0.25s, visibility 0s 0.25s allow-discrete;
+        }
+        transition: scale 0.25s;
+        @starting-style { scale: 0 }
+    }
+}
+ipod-screen-border {
+    position: absolute;
+    pointer-events: none;
+    z-index:1;
+    box-shadow: 0 0 0 1px #1A1A1A;
+    top: 108px;
+    left: 33px;
+    width: 320px;
+    height: 480px;
+}
+chall-screen {
+    background: #C5CCD4;
+}
+/* rgb effect
+ipod-screen::after {
+    content:"";
+    inset: 0;
+    position: absolute;
+    background: linear-gradient(180deg, #0000 0.75px, #000 0.80px), linear-gradient(90deg, #f00 0.3px, #0f0 0.4px, #0f0 0.6px, #00f 0.7px);
+    background-size: 1.05px 1.05px, 1.05px 1.05px;
+    mix-blend-mode: multiply;
+    pointer-events: none;
+    z-index: 200;
+}
+*/
+/* DIALOGS */
+.iDialog {
+    @starting-style {
+        opacity: 0;
+        scale: 0.8;
+    }
+    transition: scale 0.2s cubic-bezier(.1,1.2,.8,1.05), opacity 0.2s;
+    position: absolute;
+    &:open {
+        display: flex;
+    }
+    flex-direction: column;
+    top: 5px;
+    left: 0;
+    translate: calc(320px / 2 - 50%) calc(480px / 2 - 50%);
+    margin:0;
+    text-align: center;
+    &::before {
+        position: absolute;
+        content: "";
+        background: radial-gradient(ellipse 150% 140px at 50% -80px, #FFFA 55%, #1A1915 80%, #0000 80.5%), linear-gradient(#0F1C42, #000F37);
+        background-blend-mode:  screen, normal;
+        /*filter: brightness(1.4) contrast(1.4);*/
+        inset: 0;
+        z-index: -1;
+        opacity: 0.80;
+    }
+    &::after {
+        content: "";
+        z-index: -2;
+        position: absolute;
+        inset: -500px;
+        background: #0004;
+    }
+    box-shadow: 0 1px 1px #0004 inset, 1px 4px 4px #0005, 0 0 0 500px #0004;
+    width: 100%;
+    max-width: 276px;
+    box-sizing: border-box;
+    overflow: clip;
+    border: 2px solid #FFFB;
+    border-radius: 12px;
+    background: none;
+
+    padding: 1em 3px 5px;
+
+    color: #EEE;
+    
+    p:first-child {
+        margin-top: -4px;
+        margin-bottom: 0;
+        font-weight: 600;
+        text-shadow: 0px -1px 1px #0008, -0.5px 0px 2px #0004;
+        font-size: 1.15em;
+        color: #FFF;
+    }
+    p:nth-child(2) {
+        max-height: 260px;
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #FFF #0000;
+        overflow-wrap: anywhere;
+    }
+    p {
+        margin: 4px 4px;
+        text-wrap: pretty;
+        line-height: 1.3;
+    }
+
+    input {
+        margin: 5px 4px;
+        background: #CACDD8;
+        background: #D4D7DF;
+        font: inherit;
+        font-size: 0.8em;
+        border: none;
+        border-radius: 5px;
+        padding: 6px;
+        box-shadow: 0px 1px 3px -1px hsl(from #000F37 h s calc(l / 2)) inset, 0px -1px 1px hsl(from #000F37 h s calc(l / 2) / 25%);
+        caret-color: #0C4D93;
+        color: color-mix(#358, #000);
+        outline: none;
+    }
+
+    & > div {
+        display: flex;
+        gap: 10px;
+        margin: 3px 3px;
+    }
+
+    button {
+        background: linear-gradient(#D1D4DC 1px, #C2C6D0 1px, #9098AC 50%, #6D7792 50%, #7D869F);
+        --alpha: 66.6%;
+        &:first-child {
+            background: linear-gradient(hsl(from #d8dce5 h s l / calc(var(--alpha) + 10%)) 1px, hsl(from #d8dce5 h s l / var(--alpha)) 1px, hsl(from #8691ad h s l / var(--alpha)) 50%, hsl(from #526393 h s l / var(--alpha)) 50%, hsl(from #7f8bab h s l / var(--alpha)));
+            background: linear-gradient(hsl(from #d8dce5 h s l / calc(var(--alpha) + 10%)) 1px, hsl(from #d8dce5 h s l / var(--alpha)) 1px, hsl(from #8691ad h s l / var(--alpha)) 50%, hsl(from #526393 h s l / var(--alpha)) 50%, hsl(from #7f8bab h s l / var(--alpha)));
+            background-size: 100% 105%;
+            background-position: 0% 50%;
+        }
+        background: linear-gradient(hsl(from #ffffff h s l / calc(var(--alpha) + 10%)) 1px, hsl(from #ffffff h s l / var(--alpha)) 1px, hsl(from #b1bcd7 h s l / var(--alpha)) 50%, hsl(from #a0a9c1 h s l / var(--alpha)) 50%, hsl(from #b6bbc9 h s l / var(--alpha)));
+        background-size: 100% 105%;
+        background-position: 0% 50%;
+        margin-bottom: 2px;
+        &:hover, &:focus-visible {
+            --alpha: 75%;
+        }
+        &:active {
+            --alpha: 50%;
+            box-shadow: 0 -1px 0 1px #0003, 0 0px 0 1px #0003;
+            translate: 0 1px;
+        }
+        box-shadow: 0 1px #535D7A, 0 0 0 1px #0003, 0 1px 0 1px #0003;
+        border: 1px solid #0000;
+        border-radius: 4px;
+        flex: 1;
+        padding: 8px;
+        font: inherit;
+        font-size: 1.15em;
+        font-weight: 600;
+        color: #FFF;
+        text-shadow: 0px -1px 1px #0008, 0px -1.5px 1px #0002, -0.5px 0px 2px #0004;
+        cursor: pointer;
+    }
+}
+/* CHALL SCREEN */
+app-icon[data-badge] {
+    &::after {
+        content: attr(data-badge);
+        position: absolute;
+        display: block;
+        border-radius: 999px;
+        font-weight: 600;
+        color: #FFF;
+        padding: 1px 4px;
+        font-size: 0.8em;
+        top: 0;
+        right: 0;
+        border: 2px solid #FFF;
+        box-sizing: border-box;
+        background: radial-gradient(circle at 50% -80%, #FFFD, #0000 140%), linear-gradient(#FC0511, #E2040F, #C50103);
+        translate: 40% -40%;
+        box-shadow: 0px 3px 5px #0003;
+    }
+    &.solved::after {
+        background: radial-gradient(circle at 50% -80%, #FFFD, #0000 140%), linear-gradient(#39ff43, #14951a, #0b610c);
+    }
+}
+app-header {
+    display: flex;
+    align-items: center;
+    height: 44px;
+    background: linear-gradient(180deg in oklch, #E6E6E6 0px, #E6E6E6 0.5px, #CCD2DA 0.5px, #CCD2DA 1px, #B5C0CE 1px, #9FAEC1 10px, #889BB3 22px, #7F94B0 22px, #758BA8 33px, #6D83A1 43px, #2D3033 43px);
+    user-select: none;
+    flex-shrink: 0;
+    justify-content: center;
+    p {
+        margin: 0;
+        color: #FFF;
+        font-weight: 600;
+        font-size: 1.2em;
+        text-shadow: 0px -1px 1px #0008, -0.5px -1px 0.5px #0008;
+        pointer-events: none;
+    }
+}
+:root {
+    --stripeBg: linear-gradient(90deg, #C5CCD4 2.5px, #C6CDD3 3px, #C7CED4 3.5px, #CAD1D7 4px, #CBD2D8 4.5px, #CBD2D8 5px, #CAD1D7 5.5px, #C7CED4 6px, #C6CDD3);
+}
+.iosMain {
+    display: block;
+    width: 100%;
+    flex: 1;
+    background: var(--stripeBg);
+    background-size: 7px 7px;
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #666 #0000;
+    &>p.label {
+        font-weight: 600;
+        margin: 12px 0 -6px 21px;
+        color: #505767;
+        text-shadow: 0 1px #FFF;
+    }
+    &>div.box,&>section {
+        display: flex;
+        flex-direction: column;
+        margin: 10px 8px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        border: 1px solid #AAA;
+        box-shadow: 0 1px 0 #FFF8;
+        background: #FFF;
+        overflow: clip;
+        button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            margin: -8px -12px -10px;
+            padding: 9px 12px;
+            &:hover {
+                background: #EEE;
+            }
+            &:active {
+                background: #AAA;
+            }
+            color: inherit;
+            text-decoration: none;
+            text-align: left;
+            font-family: inherit;
+            font-size: inherit;
+            font-weight: 600;
+        }
+        hr {width: calc(100% + 24px);
+            margin-left: -12px;
+            border: none;
+            height: 1px;
+            background: #AAAA;
+            pointer-events: none;}
+        label:has(input/*[type=checkbox]*/) {
+            font-weight: 600;
+            display: flex;
+            cursor: pointer;
+            margin: 1px 0 -1px;
+            -webkit-user-select: none;
+            user-select: none;
+            input {
+                position: relative;
+                margin: -3px 0 -1px;
+                margin-left: auto;
+                appearance: none;
+                height: 22px;
+                width: 60px;
+                --c1: #FEFEFE;
+                --c2: #FEFEFE;
+                --c3: #EFEFEF;
+                background: linear-gradient(var(--c1) 50%, var(--c2)), var(--c3);
+                box-shadow: 2px 2px 3px inset #0005, 0 7px 0 2px inset var(--c3);
+                box-sizing: border-box;
+                outline: 1px solid #666;
+                outline-offset: -1px;
+                border-radius: 99Q;
+                cursor: inherit;
+                overflow: clip;
+                scale: 0.99;
+                font:inherit;
+                &:focus-visible {
+                    outline: 2px solid orangered;
+                    outline-offset: 2px;
+                }
+                &::after {
+                    content: "";
+                    position: absolute;
+                    left: 0;
+                    top: 0;
+                    translate: 0;
+                    background: linear-gradient(#C9CBCA, #FCFCFD);
+                    height: 22px;
+                    width: 22px;
+                    box-sizing: border-box;
+                    border: 1px solid #666;
+                    box-shadow: 0 0 3px #0008;
+                    border-radius: 99Q;
+                    transition: 0.2s translate;
+                }
+                &::before {
+                    content: "OFF";
+                    position: absolute;
+                    top: 4px;
+                    left: 0;
+                    font-size: 0.86rem;
+                    translate: 25px;
+                    font-weight: 700;
+                    color: #0007;
+                    transition: color 0.2s, content 0s 0.05s allow-discrete, translate 0.2s;
+                }
+                transition: 0.2s --c1, 0.2s --c2, 0.2s --c3;
+                &:checked {
+                    --c1: #0E7FEE88;
+                    --c2: #5299F2;
+                    --c3: #0B67DE;
+                    &::after {
+                        translate: 38px;
+                    }
+                    &::before {
+                        content: "ON";
+                        translate: 11px;
+                        color: #FFFE;
+                    }
+                }
+            }
+        }
+    }
+}
+settings-app {
+    background: #C5CCD4;
+    app-main {
+        
+    }
+}
+account-app {
+    hr:has(+ #rolesDiv > :nth-child(2):empty), #rolesDiv:has(:nth-child(2):empty) {
+        display:none!important;
+    }
+}
+stocks-app {
+    background: #000;
+    box-shadow: 0 -20px #000;
+    stocks-screen {
+        display: flex;
+        flex-direction: column;
+        position: relative;
+        width: 100%;
+        flex: 1;
+        contain: strict;
+        &:not(.active) {
+            display:none;
+        }
+    }
+    stocks-nav {
+        display: flex;
+        height: 48px;
+        background:linear-gradient(#4B5254,#172021 50%, #000102 50%, #000);
+        justify-content: space-evenly;
+        padding: 0 3px;
+        gap: 3px;
+        button {
+            display: flex;
+            flex-direction: column;
+            margin: 3px 0;
+            padding: 2px;
+            /*width:128px;*/
+            flex: 1;
+            border: none;
+            color: #888;
+            background: none;
+            cursor: pointer;
+            border-radius: 3px;
+            font-size: 0.65em;
+            font-weight: 600;
+            align-items: center;
+            & > div:first-child {
+                flex:1;
+                aspect-ratio:1;
+                background:currentColor;
+                mask: var(--mask);
+                mask-size: 85%;
+                mask-position: 50%;
+                mask-repeat: no-repeat;
+            }
+            &:not(.active):hover {
+                background: #FFFFFF10;
+                color: #AAA;
+            }
+            &:not(.active):active {
+                background: #00000020;
+                color: #888;
+            }
+            &.active {
+                & > div:first-child {
+                    background: linear-gradient(160deg, #EEF, #81C5E9 50%, #1F97CF 56%, #24B2DD);
+                }
+                color: #EEE;
+                box-shadow: 0 0 2px #fff1, 2px 2px 4px inset #0004;
+                background: linear-gradient(#4D5254, #3F4748 52%, #252E2F 54%, #151E1F);
+            }
+        }
+    }
+    #activityLog {
+        border-collapse: collapse;
+        font-size:0.8em;
+        tr { border-bottom: 1px solid #C6C6C6 }
+        tr > * { white-space:pre;padding:2px 0 }
+        tr > :nth-child(3) { width:50px;max-width:50px;font-size:0.8em;text-align:right;padding-right:10px }
+        tr > :nth-child(2) { max-width:170px;overflow:clip;text-overflow:ellipsis;text-align:center }
+        tr > :nth-child(1) { width:50px;max-width:50px;font-size:0.8em;overflow:visible;text-align:left;text-overflow:ellipsis;padding-left:10px }
+        thead tr > th { white-space:pre;padding:2px 0 6px }
+        tr.self, tr.self :nth-child(2) { background: yellow;color:#000 }
+        tr.blood { background: darkred;color:#FFF }
+    }
+    #scoreboardGraph {
+        flex-shrink: 0;
+        anchor-name: --sbg;
+        margin: 4px 8px 8px;
+        border-radius: 10px;
+        box-shadow: 1px 1px 1px 0 inset #FFF1;
+        background: linear-gradient(#21547F,#113660 50%,#0F2C54 50%,#071F43);
+        & > :not(foreignObject) { pointer-events: none }
+        .timeMarker {
+            text { font-size: 1.6rem }        
+            line { stroke-width: 2px; }
+        }
+        path.ghost {
+            stroke: #FFF;
+        }
+        path.score, path.ghost {
+            fill: none;
+            stroke-width: 5px;
+            stroke-linecap: round;
+            transition: opacity 1s;
+            @starting-style {
+                opacity: 0;
+            }
+        }
+        path.score:not(.self)/*:not(.ghost)*/ {
+            transition-delay: calc(0.1s * sibling-index());
+        }
+        path.score.self {
+            transition: opacity 2s;
+        }
+        mask path.self {
+            stroke: none;
+        }
+        circle.solve {
+            transition: opacity 1s;
+            @starting-style {
+                opacity: 0;
+            }
+        }
+        .effectDiv {
+            background:linear-gradient(#AAF,#000,#AAF);
+            opacity:0.5;
+            background-size:100% 12px;
+            width: 100%;
+            height: 100%;
+            transition: opacity 2s, translate 2s;
+            @starting-style {
+                opacity: 0;
+                translate: 0 -32px;
+            }
+        }
+        /* CSS-only Safari Detection (stackoverflow.com/a/74381245/2251833/) */
+        @supports (font: -apple-system-body) and (-webkit-appearance: none) {
+            foreignObject {display:none!important}
+        }
+    }
+
+    #scoreboardGraph:not(:has(.effectDiv)) + #scoreboardTooltip {
+        display: none;
+    }
+    #scoreboardGraph:not(:hover) + #scoreboardTooltip {
+        opacity:0;
+    }
+
+    #scoreboardTooltip {
+        position: absolute;
+        top: calc(anchor(--sbg top) + (anchor-size(--sbg height) / 720 * 64));
+        left: calc(anchor(--sbg left) + (anchor-size(--sbg width) / 1280 * (64 + var(--t)*(1280 - 64 * 2))));
+        bottom: calc(anchor(--sbg bottom) + (anchor-size(--sbg height) / 720 * 64));
+        --t:0;
+        pointer-events: none;
+        &::after {
+            position: absolute;
+            content:"";
+            top:0;
+            bottom:0;
+            left:0;
+            width:1px;
+            background: linear-gradient(#CCF,#CCF0);
+        }
+        &.flip {
+            text-align: right;
+            &::after {
+                left: initial;
+                right: 0;
+            }
+            left: initial;
+            right: calc(anchor(--sbg right) + (anchor-size(--sbg width) / 1280 * (64 + (1 - var(--t))*(1280 - 64 * 2))));
+        }
+        padding: 0 3px;
+        font-size: 0.5em;
+        color: #EEF;
+        transition: opacity 0.4s;
+        @starting-style {
+            opacity:0;
+        }
+    }
+
+    #scoreboardTable {
+        border-collapse: collapse;
+        background: beige;
+        color: darkblue;
+        background: var(--stripeBg);
+        & > * > tr {
+            &>* {
+                font-weight: 600;
+                color:#FFF;
+                filter: drop-shadow(0 -1px #0005) drop-shadow(-1px 0 0.25px #0003);
+/*                text-shadow: 0px 0 8px #0002, 0px -1px 1px #0008, -0.5px -1px 0.5px #0008;*/
+/*                font-size: 1.1rem;*/
+            }
+            &>:nth-child(1) { font-size:0.6em;text-align:right;padding-right:4px;padding-left:4px;translate: 0 -1px }
+            &>:nth-child(2) { white-space:pre;overflow:clip;max-width:160px;text-overflow: ellipsis }
+            &>:nth-child(3) { text-align:right;padding-right:2px  }
+            &>td:nth-child(4) {
+                & > :first-child {
+                    background: #FFF;
+                    width: 8px;
+                    height: 8px;
+                    &[data-change=\-] { clip-path: polygon(0% 15%, 100% 15%, 50% 85%);translate:0 -0.5px }
+                    &[data-change=\~] { border-radius:9Q;scale:0.6;translate:0 -0.5px }
+                    &[data-change=\+] { clip-path: polygon(0% 80%, 100% 80%, 50% 10%);translate:0 -0.2px }
+                }
+                -webkit-user-select: none;
+                user-select: none;
+                --base:red;
+                background:linear-gradient(hsl(from var(--base) h calc(s - 30) calc(l + 30)),var(--base) 30%, hsl(from var(--base) h calc(s - 50) calc(l - 20)));
+                box-shadow: 0 0 0.25px 2px inset hsl(from var(--base) h s calc(l - 25));
+                padding:6px 5px 4px;
+                margin:3px;
+                margin-bottom:0;
+                display:flex;
+                filter:none;
+                min-width:40px;
+                justify-content: space-between;
+                text-align:center;
+                align-items: center;
+                border-radius:6px;
+            }
+        }
+        tr:not(.noSolves:has(button)) {
+            cursor:pointer;
+            &:hover {
+                background: linear-gradient(#405A73,#1F4E6C,#073455 50%, #001E3F 50%, #000B26), #001E3F;
+            }
+        }
+        .noSolves:has(button) {
+            td:not(:nth-child(2)) {opacity:0}
+            td:nth-child(2) {
+                display: flex;
+                justify-content: flex-end;
+                filter: none;
+                button {}
+            }
+        }
+        .noSolves {
+            td:nth-child(1) {opacity:0}
+        }
+        thead {display:none}
+        tbody > tr {
+            td {padding: 9px 0 7px;}
+            &:nth-child(2n + 1) { background: #00002204 }
+            &:nth-child(2n) { background: #4c84c94a }
+        }
+        background-size: 7px 7px;
+        th {text-align:left}
+    }
+}
+camera-app {
+    canvas {
+        flex:1;
+        background:#000;
+    }
+    nav {
+        display: flex;
+        box-sizing: border-box;
+        padding: 8px 10px;
+        justify-content: space-between;
+        height: 54px;
+        background: linear-gradient(#888 1%,#3A3939 2%, #1B1B1B 50%, #000 50%, #020202);
+        box-shadow: 0 3px 3px 3px #000;
+        #takePhoto {
+            border-radius: 99Q;
+            border: none;
+/*            font-size:0;*/
+            background:linear-gradient(#FDFEFA,#8A8B8F);
+            width: 98px;
+            cursor: pointer;
+            &:hover {
+                background: linear-gradient(#FFF,#AAA);
+            }
+            &:active {
+                box-shadow: -1px 2px 8px inset #0008;
+                background: linear-gradient(#666,#888);
+            }
+        }
+        & > :not(#takePhoto) {
+            width: 80px;
+        }
+        #nextFilter, #flipCam {
+            border-radius: 99Q;
+            border: none;
+/*            font-size:0;*/
+            background:linear-gradient(#FDFEFA,#8A8B8F);
+            cursor: pointer;
+            &:hover {
+                background: linear-gradient(#FFF,#AAA);
+            }
+            &:active {
+                box-shadow: -1px 2px 8px inset #0008;
+                background: linear-gradient(#666,#888);
+            }
+        }
+    }
+}
+.toast {
+    /*&::before {
+        content:"";
+        margin-right: 2px;
+        width: 36px;
+        min-width: 36px;
+        background: url(favicon-32x32.png) 50%;
+        box-sizing: border-box;
+        flex-shrink: 0;
+    }*/
+    & > div:first-child {
+        width: 27px;
+        display: flex;
+        box-sizing: border-box;
+        align-items: center;
+        flex-shrink: 0;
+        img {
+            width:23px;
+            height:23px;
+            border-radius: 4px;
+            box-shadow: 0 1px 1.5px #0004;
+        }
+    }
+    & > div:last-child {
+        margin: -4px 0;
+        padding: 4px;
+        border-left: 1px solid #888;
+        box-sizing: border-box;
+        flex: 1;
+        white-space: pre;
+        contain: strict;
+        overflow: clip;
+        text-overflow: ellipsis;
+    }
+    display: flex;
+    position:absolute;
+    z-index:105;
+    top: 22px;
+    left: 2px;
+    right: 2px;
+    height: 39px;
+    text-align: left;
+    border-radius: 6px;
+    transition: 0.2s translate cubic-bezier(0,0,0,1);
+    background: linear-gradient(#FFF, #DEDFE2);
+    box-sizing: border-box;
+    box-shadow: 1px 1px 4px #0005, 0 0 6px inset #0002;
+    padding: 4px;
+    p {
+        margin: 0;
+        max-width: 100%;
+        overflow: clip;
+        text-overflow: ellipsis;
+    }
+    .title {
+        font-weight: 600;
+        margin: 0;
+        font-size:0.9rem;
+    }
+    font-size:0.8rem;
+    @starting-style {
+        translate: 0 calc(-100% - 28px);
+    }
+}
+chall-main {
+    a.attachment {
+        display: flex;
+        flex-direction: column;
+        margin: -8px -12px -10px;
+        padding: 9px 12px;
+        &:hover {
+            background: #EEE;
+        }
+        &:active {
+            background: #AAA;
+        }
+        color: inherit;
+        text-decoration: none;
+        font-weight: 600;
+        &#submitFlagBtn {
+            padding: 11px 12px 9px;
+            margin: -10px -12px -10px;
+            &[inert] {
+                background: linear-gradient(#b9ffad, #46a745 50%, #399f38 50%, #114911);
+                color:#FFF;
+                text-shadow: -0.5px -1px 1px #000;
+            }
+        }
+    }
+    hr:has(+ chall-attachments:empty) {
+        display:none;
+    }
+    chall-attachments a.attachment {
+        display: block;
+        white-space: pre;
+        overflow: clip;
+        text-overflow: ellipsis;
+    }
+    chall-banner, chall-description {
+        display: flex;
+        margin: 10px 8px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        border: 1px solid #AAA;
+        box-shadow: 0 1px 0 #FFF8;
+        background: #FFF;
+        overflow: clip;
+        overflow-wrap: anywhere;
+        hr {
+            width: calc(100% + 24px);
+            margin-left: -12px;
+            border: none;
+            height: 1px;
+            background: #AAAA;
+            pointer-events: none;
+        }
+    }
+    chall-description {
+        &, &>* {text-wrap: pretty}
+        flex-direction: column;
+        p {
+            margin: 0;
+        }
+        table {
+            font-size: 0.9em;
+            td:first-child {
+                text-align: right;
+                font-weight: 600;
+                color: #555;
+            }
+            td:last-child {
+                text-align: left;
+            }
+        }
+    }
+    chall-banner {
+        gap: 8px;
+        align-items: center;
+        app-icon {
+            flex-shrink: 0;
+            width: 58px;
+            height: 58px;
+            padding: 1px;
+            box-sizing:border-box;
+            pointer-events: none;
+            user-select: none;
+            img {
+                width: 100%;
+                height: 100%;
+                border-radius: 11px;
+                box-shadow: 0 0 0 1px #888C;
+            }
+        }
+        & > div {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            max-width: 125px;
+            p {
+                margin: 0;
+            }
+            p:first-child {
+                font-weight: 600;
+                font-size: 1.2em;
+                overflow-wrap: anywhere;
+            }
+            p:last-child {
+                font-size: 0.9em;
+            };
+        }
+        button { /* #launchChallBtn  */
+            margin-left: auto;
+            user-select: none;
+            border: none;
+            border-radius: 3px;
+            background: linear-gradient(#60749B, #2E5194);
+            text-shadow: 1px 1px 1px #0004;
+            overflow: clip;
+            overflow-wrap: normal;
+            &:hover {
+                background: linear-gradient(hsl(from #60749B h s calc(l + 5)), hsl(from #2E5194 h s calc(l + 5)));
+            }
+            &:active {
+                background: linear-gradient(#4A5774, #233D70);
+            }
+            &.loading {
+                width: 23px;
+                color: #0000;
+                background: linear-gradient(#A0A9B8, #7988A3);
+                background: url(spinner.gif), linear-gradient(hsl(from #A0A9B8 h s calc(l - 40)), hsl(from #7988A3 h s calc(l - 40)));
+                background-repeat: no-repeat;
+                background-position: 50% 50%;
+                background-blend-mode: multiply;
+                pointer-events: none;
+                text-shadow: none;
+            }
+            &.ready {
+                background: linear-gradient(#90BC7F, #6CBF47);
+                &:hover {
+                    background: linear-gradient(hsl(from #90BC7F h s calc(l + 5)), hsl(from #6CBF47 h s calc(l + 5)));
+                }
+                &:active {
+                    background: linear-gradient(#74A361, #51AB29);
+                }
+            }
+            width: calc-size(fit-content, size);
+            transition: width 0.25s, color 0.25s;
+            box-shadow: 0 0.5px 2px #0005, 0 0.5px 2px #0005 inset;
+            font-family: inherit;
+            color: #FFF;
+            font-weight: 600;
+            padding: 4px 6px;
+            cursor: pointer;
+            margin-right: 2px;
+        }
+    }
+}
+    #challStatus,.smolText {
+        text-align: center;
+        font-weight: 600;
+        font-size: 0.8em;
+        color: #666;
+        text-shadow: 1px 1px #FFF8;
+        overflow-wrap: anywhere;
+        text-wrap: balance;
+        a {
+            color: inherit;
+            text-decoration: underline;
+        }
+        #instanceLinks {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+    }
+music-app {
+    background: #FFF;
+    music-list {
+        scrollbar-width: thin;
+        display: block;
+        flex: 1;
+        overflow: auto;
+        button {
+            font: inherit;
+            border: none;
+            background: #FFF;
+            width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: pre;
+            text-align: left;
+            padding: 8px;
+            cursor: pointer;
+            &:not(:last-child) {
+                border-bottom: 1px solid #AAAA; 
+            }
+            &:hover {
+                background: #EEE;
+            }
+            &:active {
+                background: #AAA;
+            }
+        }
+    }
+    music-nowplay {
+        -webkit-user-select: none;
+        user-select: none;
+        background: linear-gradient(#444, #222);
+        border-top: 1px solid #000;
+        display: flex;
+        flex-direction: column;
+        padding: 8px;
+        color: #FFF;
+        gap: 11px;
+        #scPlay {
+            border: none;
+            background: #222;
+            box-shadow: 0 0 8px inset #0004;
+            border-radius: 4px;
+            position:relative;
+            cursor: pointer;
+            &::after {
+                content: "";
+                position: absolute;
+                inset:4px;
+                background: #FFFE;
+                clip-path: polygon(25% 0%,75% 50%,25% 100%);
+                scale: 0.8 0.7;
+            }
+            &.playing::after {
+                clip-path: polygon(20% 0%, 40% 0%, 40% 100%, 20% 100%, 20% 0%, 60% 0%, 80% 0%, 80% 100%, 60% 100%, 60% 0%);
+            }
+        }
+        & > div:last-child {
+            cursor: pointer;
+            display: flex;
+            gap: 8px;
+            flex: 1;
+            & > img {
+                width: 32px;
+                height: 32px;
+                border-radius: 1px;
+                outline: 1px solid black;
+            }
+            & > div {
+                flex: 1;
+                contain: strict;
+                margin-bottom: -4px;
+                p {
+                    width: 100%;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    white-space: pre;
+                    font-size: 0.8em;
+                    margin:0;
+                }
+                p:first-child {
+                    font-weight: 600;
+                    font-size: 1em;
+                }
+            }
+            & > button {
+                width: 32px;
+            }
+        }
+        input[type=range] {
+          -webkit-appearance: none;
+          --t: 0;
+          width: 100%;
+          height: 8px;
+          border-radius: 99Q;
+          background: linear-gradient(#8194A3,#BEE6FF,#86C5F8,#439ADF,#025FAC,#1A71B8,#3F85C1,#15456D), linear-gradient(#959595,#959595,#C2C2C2,#EFEFEF,#EFEFEF);
+          background-size: calc(var(--t) * 100%) 100%, 100% 100%;
+          background-repeat: no-repeat;
+          @supports selector(::-moz-range-progress) { 
+            background: linear-gradient(#959595,#959595,#C2C2C2,#EFEFEF,#EFEFEF);
+            background-size: 100% 100%;
+          }
+          box-shadow: 0 0 2px #000;
+          &::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 5px;
+            height: 5px;
+            scale:3;
+            border-radius: 9Q;
+            background: linear-gradient(-150deg, #818284 10%, #E9E8E6);
+            box-shadow: 2px 2px 0 -1px inset #FFFB, 0 0 3px #0004, 0 0 3px inset #0001;
+            cursor: pointer;
+          }
+          &::-moz-range-thumb {
+            width: 5px;
+            height: 5px;
+            scale:3;
+            border: none;
+            border-radius: 9Q;
+            background: linear-gradient(-150deg, #818284 10%, #E9E8E6);
+            box-shadow: 2px 2px 0 -1px inset #FFFB, 0 0 3px #0004, 0 0 3px inset #0001;
+            cursor: pointer;
+          }
+          
+          &::-moz-range-progress {
+            height: 8px;
+            background: linear-gradient(#8194A3,#BEE6FF,#86C5F8,#439ADF,#025FAC,#1A71B8,#3F85C1,#15456D);
+            border-radius: 99Q;
+          }
+        }
+    }
+}
+about-app {
+    section {
+        font-size: 0.8em;
+        h2 { margin: 0 }
+        ol,ul {padding-left: 2ch}
+        p {margin:0.5lh 0}
+        ecsc-rules {
+            display: block;
+            background: #000518;
+            color: #FFF;
+            font-family: sans-serif;
+            padding: 4px 16px;
+            margin: 8px 0 8px -29px;
+            border-radius: 8px;
+            p:has(i) {
+                text-wrap: pretty;
+            }
+            i {
+                color: #57C1FF;
+            }
+            a[href] {
+                color: inherit;
+            }
+        }
+    }
+}
+.no-js {
+    display: flex!important;
+    transition: opacity 0.2s 2s, visibility 0.2s 2s allow-discrete!important;
+    @starting-style { opacity:0;visibility:hidden }
+}
+body:has(#animations:not(:checked)) {
+    .runnable,status-bar,ipod-shell,app-icon,open-folder,home-screen,home-apps,home-dock,.iDialog,#launchChallBtn,#scoreboardGraph * {transition:none}
+    #scoreboardGraph:not(:has(.effectDiv)) * {opacity:0}
+    intro-bg-text::after{animation:none};
+}
+</style>
+    <link href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=Doto:wght@100..900&family=Geo:ital@0;1&family=Patrick+Hand&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=UnifrakturCook:wght@700&display=block" rel="stylesheet">
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
+</head>
+<body>
+<svg inert id=scsvg style="position:absolute;top:calc(50% - 100px);transition:opacity 0.5s;opacity:0;/*mask:linear-gradient(90deg, #000 50%, #0008 50%)*/" width="1800" height="200" xmlns="http://www.w3.org/2000/svg">
+  <path fill=#FFA1C3 />
+</svg>
+<intro-bg-text inert></intro-bg-text>
+<input type=checkbox style=display:none id=loggedIn>
+<ipod-shell class="not-dropped not-intro">
+    <ipod-shell-outer></ipod-shell-outer>
+    <ipod-shell-inner></ipod-shell-inner>
+    <button id="pwr-btn" title="Power button">Power button</button>
+    <button id="vol-mute" onclick="changeVolume(0,1)" title="Mute/unmute">Mute/unmute</button>
+    <button id="vol-up" onclick="changeVolume(1/18,1)" title="Volume up">Volume up</button>
+    <button id="vol-down" onclick="changeVolume(-1/18,1)" title="Volume down">Volume down</button>
+    <ipod-screen style="background: linear-gradient(#15545d, #8b8fa9 30%),linear-gradient(#419CA8,#BEBEBF 30%)/*url(refs/IOS_5_home_screen.png)url(refs/100@2x~iphone.png)*/;background-size:100% 100%">
+        <status-bar><span>x3CTF</span><span id="clock"></span><span><battery-indicator battery=100></battery-indicator></span></status-bar>
+        <div style="margin-top:20px"></div>
+        <home-screen>
+            <home-apps></home-apps>
+            <home-nav></home-nav>
+            <home-dock>
+            </home-dock>
+        </home-screen>
+        <camera-app class="runnable" style="display:none">
+            <canvas width=640 height=812></canvas>
+            <nav>
+                <button id=nextFilter>Next filter</button>
+                <button id=takePhoto>Take picture</button>
+                <button id=flipCam>Flip camera</button>
+            </nav>
+        </camera-app>
+        <settings-app class="runnable" style="display:none">
+            <app-header><p>Settings</p></app-header>
+            <app-main class="iosMain">
+                <div class="box">
+                    <button onclick="launchApp(accountApp)" style="display:flex;flex-direction:row;margin-top:-10px;align-items: center;">
+                    <!--<div style="width:33px;height:33px;display:flex;align-items:center;justify-content:center;background:#888;color:#FFF;font-size:2em">K</div>-->
+                    <div>
+                        <p style="margin:0;font-weight:600" class="logoutOnly">Not logged in</p>
+                        <p style="margin:0;font-weight:600" class="usernameText loginOnly"></p>
+                        <p style="margin:0;font-weight:400;font-size:0.8em;opacity:0.6">Manage your x3 account</p>
+                    </div>
+                    <div style="margin-left: auto;opacity:0.6">❯</div>
+                    </button>
+                </div>
+                <p class="label">General</p>
+                <div class="box">
+                    <label>Solve notifications<input data-bool-setting=solvenotifs type=checkbox></label>
+                    <hr>
+                    <label>Animations<input id=animations data-bool-setting=animations type=checkbox></label>
+                    <hr>
+                    <label>Sound FX<input data-bool-setting=soundfx type=checkbox></label>
+                    <hr>
+                    <label>Vibrations<input data-bool-setting=vibration type=checkbox></label>
+                </div>
+                <p class="label">Music</p>
+                <div class="box">
+                    <label>SoundCloud<input data-bool-setting=soundcloud type=checkbox></label>
+                    <hr>
+                    <label>Music shake<input data-bool-setting=musicshake type=checkbox></label>
+                    <hr>
+                    <label>Waveform<input data-bool-setting=waveform type=checkbox></label>
+                    <hr>
+                    <label>SC offline emulator<input data-bool-setting=scemu type=checkbox></label>
+                </div>
+                <p class="label">About</p>
+                <div class="box">
+                    <!--<div style="display:flex"><span style="font-weight:500">Web</span><span id="siteVer" style="margin-left:auto">N/A</span></div>-->
+                    <button style="display:flex;flex-direction:row;background:#0000" onclick="ѕ()"><span style="font-weight:500">Web</span><span id="siteVer" style="margin-left:auto;font-weight:400">N/A</span></button>
+                    <hr>
+                    <div style="display:flex"><span style="font-weight:500">Platform</span><span style="margin-left:auto">Berg</span></div>
+                    <hr>
+                    <div style="display:flex"><span style="font-weight:500">Orga</span><span style="margin-left:auto;text-align:right">Coderion<br>DagurB<br>Raptor<br>rdx4.2<br>Rebane<br>ShadowCone</span></div>
+                </div>
+            </app-main>
+        </settings-app>
+        <music-app class="runnable" style="display:none">
+            <app-header><p>Music</p></app-header>
+            <music-list>
+                <div style="height:100%;display:flex;justify-content:center;align-items:center">Loading...</div>
+            </music-list>
+            <music-nowplay>
+                <div><input type="range" id="scSeek" value="0" min="0" max="100" /></div>
+                <div>
+                    <img id="scart2">
+                    <div><p id="sctitle"></p><p id="scartist"></p></div>
+                    <button id="scPlay"></button>
+                </div>
+            </music-nowplay>
+        </music-app>
+        <stocks-app class="runnable" style="display:none">
+
+<stocks-screen data-tab="scores" class="active">
+            <svg id="scoreboardGraph" viewBox="0 0 1280 720"></svg>
+            <div id="scoreboardTooltip" inert></div>
+            <div style="flex:1;border-radius:10px;margin:0 8px 8px;overflow:hidden;background:#CAD1D7">
+            <div style="overflow-y:scroll;scrollbar-width:thin;scrollbar-color: #666 #0000;width:100%;height:100%">
+                <table style="width:100%" id="scoreboardTable">
+                <thead>
+                    <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">Team</th>
+                    <th scope="col">Score</th>
+                    <th scope="col">Change</th>
+                    <!--<th scope="col">Solves</th>-->
+                    </tr>
+                </thead>
+                <tbody>
+                </tbody>
+                </table>
+            </div>
+            </div>
+</stocks-screen>
+
+<stocks-screen class="iosMain" style="scrollbar-gutter:stable both-edges" data-tab="activity">
+    <div class="box" style="margin: 8px 0;padding: 5px 0 0">
+<table id="activityLog">
+  <thead>
+    <tr>
+      <th scope="col">Chall</th>
+      <th scope="col">Team</th>
+      <th scope="col">Time</th>
+    </tr>
+  </thead>
+  <tbody>
+  </tbody>
+</table>
+</div>
+</stocks-screen>
+
+<stocks-nav><button data-tab="scores" class="active"><div style='--mask:url(&#39;data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 55.56 52.84"><polygon points="27.78 0 34.34 20.18 55.56 20.18 38.39 32.65 44.95 52.84 27.78 40.36 10.61 52.84 17.17 32.65 0 20.18 21.22 20.18 27.78 0"/></svg>&#39;)'></div>Scores</button><button data-tab="activity"><div style='--mask:url(&#39;data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 55.56 52.84"><path d="m26.28,2.13c.65-1.17,2.33-1.17,2.99,0,5.94,10.66,26.22,50.4-1.49,50.4s-7.43-39.74-1.49-50.4Z"/></svg>&#39;)'></div>Activity</button></stocks-nav>
+        </stocks-app>
+        <!-- <sample-app class="runnable" style="display:none"></sample-app> -->
+        <about-app class="runnable" style="display:none">
+            <app-header><p>About</p></app-header>
+            <app-main class="iosMain">
+                <img src="design/x3_26_logo_wide_v3.svg">
+<section>
+<h2>About</h2>
+
+<p>x3CTF is a cute little jeopardy-style CTF with web, pwn, rev, crypto, and misc challs!</p>
+
+<p>x3CTF 2026 will run from Dec 4th 18:00 UTC until Dec 6th 18:00 UTC (48h). Be here a few minutes early for a fun surprise ^_^.</p>
+
+<p>Check us out on <a href="https://ctftime.org/event/3450">CTFtime</a>, join our <a href="https://discord.gg/WpFHfD6nqH">Discord</a> server, and explore our <a href="/archive/">previous years' archives</a>.</p>
+<section>
+</section>
+<h2>Prizes</h2>
+
+<p>List of prizes:</p>
+
+...
+
+<p>We haven't figured them out yet, sorry :(.</p>
+
+<p>We reserve the right to not send out a physical prize if shipping it would be prohibitively difficult or expensive (<a href="https://www.omniva.ee/public/files/failid/hinnakiri-rv-pakiteenused-era-est-en-2024.pdf">shipping costs</a> over 50€ will be decided on a case-by-case basis).</p>
+</section>
+<section>
+<h2>Rules</h2>
+
+<ol>
+<li>You are allowed to play either individually or with a team. When playing with a team, register and use a single account for the entire team.  
+<ol> same as the other one
+<li>If playing on a team, you are allowed to also have 1 personal account, but you are not allowed to submit flags on the personal account.  </li>
+</ol></li>
+<li>There is no bruteforce or scanning of public infrastructure required to solve the challenges.  </li>
+<li>Attacking or abusing the organizers infrastructure is forbidden.<br />
+Valid challenge targets are located at:  
+<ol>
+<li>https://&lt;UUID>.x3c.tf&ZeroWidthSpace;:1337  </li>
+<li>https://&lt;UUID>.x3c.tf&ZeroWidthSpace;:31337  </li>
+<li>instances.x3c.tf:30000-65535 (tcp/udp)  </li>
+</ol></li>
+<li>Don't share flags or discuss challenges outside of your team while the CTF is running. <br>
+<ul>
+<li>You are, of course, allowed to discuss the challenges and share solutions once the CTF has ended.  </li>
+</ul></li>
+<li><b>No AI.</b> <br>
+<ul>
+<li><details><summary>(more details)</summary>
+<ecsc-rules>
+<p><b><i>We're stealing the <a href="https://handbook.ecsc2026.de/competition/#611-llm-usage-restrictions">ECSC no AI policy</a>, so essentially:</i></b></p>
+<p>The use of large language models (LLMs) is restricted during the competition. This section describes which kinds of LLM usage are allowed and which are prohibited.</p>
+<p>The term LLM is used here, but the same rules apply to other models that behave similarly to an LLM, even if they are not formally LLMs.</p>
+<p>It is not always clear whether a service uses an LLM, and the LLM features are not always easy to turn off. To leave participants as much freedom as possible within the spirit of the competition, below is a non-exhaustive list of cases where the organizers have a clear stance.</p>
+<p><b>Prohibited</b></p>
+<ul>
+<li>Agentic AI, such as Codex or Claude Code
+<li>LLM-based chats, such as ChatGPT
+<li>LLM-based code completion, such as Copilot
+<li>AI summaries in search engines such as Google
+<li>AI search, such as Google Search in AI mode
+<li>Locally run models
+</ul>
+<p><b>Allowed, for their intended purpose only</b></p>
+<ul>
+<li>Translation software, such as DeepL, for translating text
+<li>OCR software
+<li>Pregenerated content, such as LLM-generated blog posts or services like DeepWiki. The content must be pregenerated: using any interactive LLM features these services offer (e.g. DeepWiki's chat) is forbidden.
+</ul>
+<p>If you are unsure whether a service you want to use is allowed, ask the organizers.</p>
+</ecsc-rules>
+</details></li>
+</ul></li>
+<li>Have fun! <br>
+<ul>
+<li>Let others have fun too! We're an inclusive CTF and discrimination or harassment will not be tolerated.</li>
+</ul></li>
+</ol>
+</section>
+<section>
+<h2>Credits</h2>
+
+<p>The x3CTF team consists of <a href="https://blog.gk.wtf/">Coderion</a>, <a href="https://dagurb.com">DagurB</a>, Raptor, rdx4.2, <a href="https://lyra.horse">Rebane</a>, and ShadowCone.<br />
+We're using the Berg CTF Platform by <a href="https://norelect.ch/">NoRelect</a>, with a custom frontend by Rebane.<br />
+</p>
+<p>
+Music:
+<div><a href="https://tami-tomi.bandcamp.com/album/and-to-everyone-ive-ever-loved-s4y">Swr.ratGRL - And To Everyone I've Ever Loved</a></div>
+<div><a href="https://soundcloud.com/xaev/get-to-you">xaev, Alyx Trick - After you ~sync！ MIX~</a></div>
+<div><a href="https://glacier.bandcamp.com/album/here-not-rly-there">Glacier - enfold</a></div>
+<div><a href="https://vyletpony.bandcamp.com/album/love-ponystep">Vylet Pony - Love & Ponystep</a></div>
+<div><a href="https://soundcloud.com/rebane2001/sets/x3c26">Curated x3CTF 2026 SoundCloud playlist</a></div>
+</p>
+</section>
+            </app-main>
+        </about-app>
+        <account-app class="runnable" style="display:none">
+            <app-header><p>Account</p></app-header>
+            <app-main class="iosMain">
+                <img src="design/cloud.svg" style="height:132px;margin: 20px 0 6px 94px;box-shadow:2px 2px 8px #0004;border-radius: 24px">
+                <div class="box loginOnly">
+                    <div style="display:flex"><span style="font-weight:500">Name</span><span style="margin-left:auto" class="usernameText"></span></div>
+                    <hr>
+                    <div style="display:flex"><span style="font-weight:500">ID</span><span style="margin-left:auto;font-size: 0.8em;line-height: 1.4;" class="useridText"></span></div>
+                    <hr>
+                    <div id=rolesDiv style="display:flex"><span style="font-weight:500">Roles</span><span style="margin-left:auto"></span></div>
+                </div>
+                <div class="box loginOnly">                    
+                    <button style="margin: -10px -12px -8px;" onclick="IS_ARCHIVE?summonDialog('Feature unavailable','Site in archive mode',false,[{text:'Ok'}]):document.location.href='https://idp.x3c.tf/if/flow/default-password-change/'">Change password</button>
+                    <hr>
+                    <button onclick="IS_ARCHIVE?summonDialog('Feature unavailable','Site in archive mode',false,[{text:'Ok'}]):document.location.href='https://idp.x3c.tf/if/flow/settings/'">Account settings</button>
+                    <hr>
+                    <button onclick="xD.logout()" >Log out</button>
+                </div>
+                <div class="box logoutOnly">
+                    <div>You are logged out.</div>
+                    <hr>
+                    <button onclick="xD.login()">Log in</button>
+                    <hr>
+                    <button onclick="IS_ARCHIVE?xD.login():document.location.href='https://idp.x3c.tf/if/flow/berg-enrollment/'">Register</button>
+                </div>
+            </app-main>
+        </account-app>
+        <kittia-app class="runnable" style="display:none">
+            <app-header><p>Kittia</p></app-header>
+            <app-main class="iosMain" id="kittiaMain">
+            </app-main>
+        </kittia-app>
+        <chall-screen class="runnable" style="display:none">
+            <app-header>
+                <p id=bigtitle></p>
+            </app-header>
+            <chall-main class="iosMain">
+                <chall-banner>
+                    <app-icon id=icon data-badge=500><img src="design/x3app.svg"></app-icon>
+                    <div>
+                        <p id=title></p>
+                        <p id=author></p>
+                    </div>
+                    <button id="launchChallBtn">LAUNCH</button>
+                </chall-banner>
+                <!--<chall-description>
+                    <div class="description">Your challenge is running at:<br>https://xd.swag</div>
+                    <hr>
+                    <a href="#" class="attachment" id="stopChallBtn">
+                        Stop challenge
+                    </a>
+                </chall-description>-->
+                <chall-description>
+                    <!--<p>chat for kitties ^_^</p>-->
+                    <div class="description" id=description></div>
+                    <hr>
+                <table>
+            <tr><td width=50%>Tags</td><td id=tags></td></tr>
+            <tr><td width=50%>Difficulty</td><td id=difficulty></td></tr>
+            <tr><td width=50%>Solves</td><td id=solves></td></tr>
+        </tbody></table>
+                        <hr>
+                    <chall-attachments id=attachments></chall-attachments>
+                </chall-description>
+                <chall-description>
+                 <a href="#" class="attachment" id="submitFlagBtn">
+                         Submit flag
+                    </a>
+                    </chall-description>
+                <p id="challStatus">Instance status unknown</p>
+            </chall-main>
+        </chall-screen>
+        <volume-overlay inert>
+            <svg xmlns="http://www.w3.org/2000/svg" style="width:80px;height:80px;filter:drop-shadow(0px 2px 1px #0008);" stroke="#FFF" fill="#0000" stroke-linecap="round" stroke-width="5" viewBox="40 40 80 80">
+                <path d="m83.33,69.56c7.21,6.82,7.89,13.93,0,21.44"/>
+                <path d="m90.67,57.56c17.65,14.36,15.8,32.08,0,45.33"/>
+                <path d="m98.67,46.67c22.93,14.33,26.48,48.7,0,67.67"/>
+                <polygon stroke="#0000" fill="#FFF" points="41 71 55 71 74 53 74 108 55 90 41 90 41 71"/>
+                <line stroke="darkred" x1="50" y1="50" x2="110" y2="110"/>
+            </svg>
+            <volume-bar></volume-bar>
+        </volume-overlay>
+        <dialog class="iDialog no-js" style="display:none" open><p>JavaScript required</p><p>Enable JavaScript to use the CTF platform</p><div><button>Uhm</button></div></dialog>
+    </ipod-screen>
+    <button id="home-button" title="Home button">Home button</button>
+    <ipod-screen-border inert></ipod-screen-border>
+</ipod-shell>
+<script>
+    var IS_ARCHIVE = true;
+    // ARCHIVE LOGIN UTILS
+    if (IS_ARCHIVE) {
+        window.xD = (() => {
+            async function login() {
+                document.location.href = "archive-login.html#index.html";
+            }
+            async function logout() {
+                document.location.href = "archive-logout.html#index.html";
+            }
+            async function getAccessToken() {
+                return "";
+            }
+            async function getHeader() {
+                return {};
+            }
+            async function init() {
+                return {};
+            }
+            return {login, logout, getAccessToken, getHeader, init};
+        })();
+    }
+
+    // ARCHIVE CHALL EXTRA DATA
+    // for yaml in */challenge.yaml; do printf '        %s: {\n            "path": "%s",\n            "flag": %s\n        },\n' "$(yq -o json .metadata.name "${yaml}")" "${yaml%challenge.yaml}" "$(yq -o json .spec.flag "${yaml}")"; done
+    const archiveChallData = {
+        "avrtf": {
+            "path": "avrtf/",
+            "flag": "x3ctf{roses_are_red_violets_are_blue_the_flag_is_not_42}"
+        },
+        "bmp": {
+            "path": "bmp/",
+            "flag": "x3c{9778392782fd0a9534f4f19ab8c6e4b7}"
+        },
+        "cmsidh": {
+            "path": "cmsidh/",
+            "flag": "x3c{surely_next_time_it_will_be_an_isogeny_challenge}"
+        },
+        "cool-theory": {
+            "path": "cool-theory/",
+            "flag": "x3c{maybe_the_real_parameters_were_the_algorithms_we_made_along_the_way}"
+        },
+        "dkz": {
+            "path": "dkz/",
+            "flag": "x3c{quaternions_more_like_quaternigone_5a9bbae17f20f9ac64c6e6d6742c8d29}"
+        },
+        "drunk-exe": {
+            "path": "drunk-exe/",
+            "flag": "x3c{dont_drink_and_compile_folks}"
+        },
+        "envelope": {
+            "path": "envelope/",
+            "flag": "x3ctf{environments_are_the_recommended_way_to_pass_secrets}"
+        },
+        "get-rotated-idiot": {
+            "path": "get-rotated-idiot/",
+            "flag": "x3c{x y' z' y2 y' y' x' z z' z' y2 y2 z' x' x2 x y z2 x2 x2}"
+        },
+        "heapsorry": {
+            "path": "heapsorry/",
+            "flag": "x3ctf{leaklesshereleaklesstherebutofcourseweknowthereisonlyO(1)waystoexploit}"
+        },
+        "jaywalk": {
+            "path": "jaywalk/",
+            "flag": "x3c{j_walked_right_home}"
+        },
+        "kittidev": {
+            "path": "kittidev/",
+            "flag": "x3c{n1c3_j0b_n0w_g0_m4k3_s0m_c00l_tw3akz}"
+        },
+        "larplusplus": {
+            "path": "larplusplus/",
+            "flag": "x3c{ifthereisawaythereisalarpalitlleloreiwrotethisshitcodewheniwaslningcppwdymwas?}"
+        },
+        "lisp": {
+            "path": "lisp/",
+            "flag": "x3c{c0ngr4tzzz_y0u_h4ck3d_4_l1sp!_0n_7he_jVm_0fc!_18xuz1fezu73d}"
+        },
+        "lost": {
+            "path": "lost/",
+            "flag": "x3c{if_you_can_solve_this_then_you_too_might_be_ready_for_chinese_misc_challenges_good_luck_soldier o7}"
+        },
+        "lucky-primes": {
+            "path": "lucky-primes/",
+            "flag": "x3c{Easy_peasy_lemon_squeezy_rsa_breaky}"
+        },
+        "notification": {
+            "path": "notification/",
+            "flag": "x3c{652e1b734843222e4aaabf056924d980eacce1eac3412884a239f1af5c71526d}"
+        },
+        "nullcode": {
+            "path": "nullcode/",
+            "flag": "x3c{just_one_more_byte_bro_🥀🥀🥀}"
+        },
+        "one-line-trig": {
+            "path": "one-line-trig/",
+            "flag": "x3c{its_just_lll_ofcourse_its_just_lll_bro_it_is_always_just_lll}"
+        },
+        "polyd": {
+            "path": "polyd/",
+            "flag": "x3c{polynomials_here_polynomials_there_polynomials_everywhere!SXQncyBub3Qgc3RlZ28sIGp1c3Qgc3VibWl0IGl0}"
+        },
+        "protocols-revenge": {
+            "path": "protocols-revenge/",
+            "flag": "x3c{i_should_make_about_5_more_revenges_now}"
+        },
+        "protocols": {
+            "path": "protocols/",
+            "flag": "x3c{congratulations_master_of_proxies}"
+        },
+        "qflip": {
+            "path": "qflip/",
+            "flag": "x3c{Flipping_c0ins_lik3_4_qu4n7um_c0mput3r}"
+        },
+        "rose": {
+            "path": "rose/",
+            "flag": "x3ctf{leap_over_your_competition}"
+        },
+        "scrombler": {
+            "path": "scrombler/",
+            "flag": "x3c{why_would_arnold_do_this_to_my_little_baby_😭}"
+        },
+        "the-x3-daily": {
+            "path": "the-x3-daily/",
+            "flag": "x3c{p0Llut1Ng_S4N1T1Z3_4P1_1S_H4Rd_But_P0Ss1Bl3._Th3N_Cr34T1V3_R4Ng3_Ch41N}"
+        },
+        "tier-list": {
+            "path": "tier-list/",
+            "flag": "x3c{my_L1V3_Pr34Ct10N_T0_Th1S_:O}"
+        },
+        "tinkeratops": {
+            "path": "tinkeratops/",
+            "flag": "x3c{t1nk3ratops-1s_pr0uD-0f-y0u}"
+        },
+        "token": {
+            "path": "token/",
+            "flag": "x3c{why_do_people_still_do_this_in_the_big_26}"
+        },
+        "x3-renderer": {
+            "path": "x3-renderer/",
+            "flag": "x3c{s1xty_ch4r4ct3rs_0f_pur3_p41n}"
+        },
+        "x3-shop": {
+            "path": "x3-shop/",
+            "flag": "x3c{h4v3n_w4s_n3v3r_s4f3}"
+        },
+        "yay-stego": {
+            "path": "yay-stego/",
+            "flag": "x3c{norelect_did_it_first_but_i_also_had_the_idea_so_mum_said_its_my_turn_to_do_funny_png_stego}"
+        }
+    };
+    const archiveRepo = "github.com/x3ctf/challenges-2026/tree/main/";
+
+  /**********/
+ /* CONFIG */
+/**********/
+
+// ARCHIVE - use relative dir
+const API_URL = IS_ARCHIVE?"./Cm5UL9X7tOPClRSi/api":"/api";
+const WS_ENDPOINT = "wss://x3c.tf/irc/";
+const SITE_VER = 5;
+const funnyMappings = {
+    [`'"><h1>a/../b`]: `&#39;&quot;&gt;<h1>a/../b</h1>`,
+    ["CrOwOatia"]: `<span style="background:linear-gradient(0deg, #1E1E99, #FFF, #FF0808);">CrOwOatia</span>`,
+    ["pregnant maltese taxpayers"]: `<span style="background:linear-gradient(90deg, #FFF, #D00C27);">pregnant maltese taxpayers</span>`,
+    ["Slovak Cyber Team"]: `<span style="background:linear-gradient(0deg,#1354A5,#EF232C);">Slovak Cyber Team</span>`,
+    ["Latvian Lattice Lovers"]: `<span style="background:linear-gradient(0deg,#9E1C32,#9E1C32,#FFF,#9E1C32,#9E1C32);">Latvian Lattice Lovers</span>`,
+    ["ECSC Estonia"]: `<span style="background:linear-gradient(0deg,#FFF,#000,#006EC8);">ECSC Estonia</span>`,
+    ["HiDefinition"]: `<span style="filter: blur(0.5px)">HiDefinition</span>`,
+    ["PLAY FOR FUN"]: `<span style="font-family:var(--font-display-mvm)">PLAY FOR FUN</span>`,
+    ["YoloSw4g"]: `<span style="font-family:var(--font-display-mvm)">YoloSw4g</span>`,
+    ["Redteam-TG"]: `<span style="color:red">Redteam-TG</span>`,
+    ["Tech Strawberry"]: `<span style="color:red">Tech Strawberry</span>`,
+    ["Blue Lock Eleven"]: `<span style="color:blue">Blue Lock Eleven</span>`,
+    ["pinkpwnygirl"]: `<span style="color:pink">pinkpwnygirl</span>`,
+    ["blackmoon"]: `<span style="color:black">blackmoon</span>`,
+    ["mintcocs"]: `<span style="color:#8CFFDB">mintcocs</span>`,
+    ["Shadow"]: `<span style="text-shadow:1px 1px 2px black">Shadow</span>`,
+    ["Sh@dow"]: `<span style="text-shadow:1px 1px 2px black">Sh@dow</span>`,
+    ["ShadowCone"]: `<span style="text-shadow:1px 1px 2px black">ShadowCone</span>`,
+    ["CYBER_SHADOW"]: `<span style="text-shadow:1px 1px 2px black">CYBER_SHADOW</span>`,
+    ["small"]: `<span style="font-size:0.75em">small</span>`,
+    ["ImNotFanta"]: `<span style="text-shadow: 1px 1px orange">ImNotFanta</span>`,
+    ["red"]: `<span style="color:red">red</span>`,
+    ["dark"]: `<span style="font-weight:600">dark</span>`,
+    ["D4rkLa53r"]: `<span style="font-weight:600">D4rkLa53r</span>`,
+    ["Darkmaster_32"]: `<span style="font-weight:600">Darkmaster_32</span>`,
+    ["stardust"]: `<span style="text-shadow: 1px 1px 2px gold;color:rebeccapurple">stardust</span>`,
+    ["Lineblack"]: `<span style="text-decoration:underline;text-decoration-color:black">Lineblack</span>`,
+    ["suchblue"]: `<span style="color:royalblue">suchblue</span>`,
+    ["BlankAmber"]: `<span style="color:color-mix(in hsl, black, orange);text-shadow:1px 0 orange,0 1px orange,-1px 0 orange,0 -1px orange">BlankAmber</span>`,
+    ["manjaro"]: `<span style="color:#35BFA4">manjaro</span>`,
+    ["luna"]: `<span style="color:mediumpurple">luna</span>`,
+}
+const categories = [
+    "web",
+    "crypto",
+    //"forensics",
+    //"stego",
+    "rev",
+    "pwn",
+    "misc",
+]
+  /*************/
+ /* DATA VARS */
+/*************/
+
+let currentChallenge = null;
+let selfData = null;
+let playersData = null;
+let challengesData = null;
+let metadataData = null;
+let instanceData = null;
+let solvesData = [];
+let loggedIn = null;
+let selfPlayerId = null;
+let selfPlayerName = "";
+let runningInstance = null;
+let prefersReduced = getPrefersReducedMotion();
+
+  /********/
+ /* OIDC */
+/********/
+
+// DISABLED FOR ARCHIVE
+if (!IS_ARCHIVE && !window?.xD)
+    window.xD = (() => {
+        const REDIRECT_URI = document.domain.includes("test") ? `https://${document.domain}/frontend/oidc-callback` : "https://x3c.tf/";
+        const LOGOUT_URI = "https://idp.x3c.tf/if/flow/default-invalidation-flow/";
+        const CLIENT_ID = "berg-client";
+        const PRE = "x26";
+        let refreshTimeout;
+
+        async function bufferToBase64(buffer) {
+          const base64url = await new Promise(r => {
+            const reader = new FileReader()
+            reader.onload = () => r(reader.result)
+            reader.readAsDataURL(new Blob([buffer]))
+          });
+          return base64url.slice(base64url.indexOf(',') + 1);
+        }
+    
+        function cryptoHex(bytes) {
+            return Array.from(crypto.getRandomValues(new Uint8Array(bytes)))
+                .map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+    
+        async function login() {
+            const state = cryptoHex(16);
+            const code_verifier = cryptoHex(32);
+            const code_verifier_enc = new TextEncoder().encode(code_verifier);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', code_verifier_enc);
+            const code_challenge = (await bufferToBase64(new Uint8Array(hashBuffer))).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
+    
+            localStorage.setItem(`${PRE}-state`, state);
+            localStorage.setItem(`${PRE}-verifier`, code_verifier);
+    
+            const params = {
+                "client_id": CLIENT_ID,
+                "redirect_uri": REDIRECT_URI,
+                "response_type": "code",
+                "scope": "openid offline_access",
+                "state": state,
+                "code_challenge": code_challenge,
+                "code_challenge_method": "S256",
+                "response_mode": "query",
+            };
+            document.location = `/api/openid/authorize?${new URLSearchParams(params)}`;
+        }
+    
+        async function logout() {
+            localStorage.removeItem(`${PRE}-refresh`);
+            await fetch("/api/openid/end-session");
+            document.location.href = LOGOUT_URI;
+        }
+    
+        async function fetchAccessToken(code = null) {
+            const params = code ? {
+                "client_id": CLIENT_ID,
+                "code": code,
+                "redirect_uri": REDIRECT_URI,
+                "code_verifier": localStorage.getItem(`${PRE}-verifier`),
+                "grant_type": "authorization_code",
+            } : {
+                "client_id": CLIENT_ID,
+                "refresh_token": localStorage.getItem(`${PRE}-refresh`),
+                "grant_type": "refresh_token",
+            };
+            try {
+                const resp = await fetch("/api/openid/token", {
+                      "headers": { "content-type": "application/x-www-form-urlencoded" },
+                      "body": new URLSearchParams(params),
+                      "method": "POST",
+                    });
+                const {access_token, refresh_token, expires_in} = await resp.json();
+                if (refreshTimeout)
+                    clearTimeout(refreshTimeout);
+                refreshTimeout = setTimeout(() => fetchAccessToken(), expires_in*1000);
+                localStorage.setItem(`${PRE}-refresh`, refresh_token);
+                localStorage.setItem(`${PRE}-access`, access_token);
+                localStorage.setItem(`${PRE}-expires`, Math.floor(Date.now()/1000 + expires_in));
+                return access_token;
+            } catch (e) {
+                // idk some error, token probably expired
+                console.error(e);
+                localStorage.removeItem(`${PRE}-refresh`);
+            }
+        }
+
+        async function getAccessToken() {
+            const refresh_token = localStorage.getItem(`${PRE}-refresh`);
+            if (!refresh_token || refresh_token === "undefined") return localStorage.removeItem(`${PRE}-refresh`);
+            const expires_at = parseInt(localStorage.getItem(`${PRE}-expires`, 0));
+            if (!isNaN(expires_at) && Date.now()/1000 < expires_at) return localStorage.getItem(`${PRE}-access`);
+            return await fetchAccessToken();
+        }
+
+        async function getHeader() {
+            const access_token = await getAccessToken();
+            return access_token ? {"Authorization": `Bearer ${access_token}`} : {};
+        }
+        
+        async function init() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const state = localStorage.getItem(`${PRE}-state`);
+            if (state && urlParams.get("state") === state) {
+                const code = urlParams.get("code");
+                if (code) {
+                    history.pushState({}, "", "?");
+                    localStorage.removeItem(`${PRE}-state`);
+                    await fetchAccessToken(code);
+                }
+            }
+        }
+
+        return {init, login, logout, getHeader, getAccessToken};
+    })();
+
+function getPrefersReducedMotion() {
+    const mediaQuery = window?.matchMedia?.('(prefers-reduced-motion: reduce)');
+    mediaQuery?.addEventListener?.('change', () => {
+      prefersReduced = mediaQuery.matches;
+    });
+    return mediaQuery?.matches;
+}
+</script>
+<script>
+    const ipodShell = document.querySelector("ipod-shell");
+    const ipodScreen = document.querySelector("ipod-screen");
+    const homeScreen = document.querySelector("home-screen");
+    const homeApps = document.querySelector("home-apps");
+    const homeDock = document.querySelector("home-dock");
+    const challScreen = document.querySelector("chall-screen");
+    const kittychat = document.querySelector("#kittychat");
+    const volumeOverlay = document.querySelector("volume-overlay");
+
+    const settingsApp = document.querySelector("settings-app");
+    const cameraApp = document.querySelector("camera-app");
+    const stocksApp = document.querySelector("stocks-app");
+    const musicApp = document.querySelector("music-app");
+    const accountApp = document.querySelector("account-app");
+    const aboutApp = document.querySelector("about-app");
+    const kittiaApp = document.querySelector("kittia-app");
+
+    document.querySelectorAll(".no-js").forEach(e=>e.remove());
+
+    // todo: settings menu and saving
+    const settings = {
+        animations: !prefersReduced,
+        solvenotifs: true,
+        vibration: true,
+        soundfx: true,
+        musicshake: false,
+        waveform: false,
+        soundcloud: false,
+        volume: 0.5,
+        volumeunmute: 1,
+    };
+
+    const boolSettings = {};
+    function loadSettings() {
+        document.getElementById`siteVer`.innerText = `x3OS ${SITE_VER}`;
+        settingsApp.querySelectorAll("[data-bool-setting]").forEach(e=>boolSettings[e.dataset.boolSetting]=e);
+        Object.assign(settings,JSON.parse(localStorage.getItem("x26-settings")||"{}"));
+        Object.entries(boolSettings).forEach(([k,v])=>v.checked=settings[k]);
+        Object.values(boolSettings).forEach(v=>v.oninput=updateSettings);
+    }
+
+    function updateSettings() {
+        let oldSettings = {...settings};
+        Object.entries(boolSettings).forEach(([k,v])=>settings[k]=v.checked);
+        localStorage.setItem("x26-settings", JSON.stringify(settings));
+        if (oldSettings.scemu != settings.scemu) {
+            if (scFrame) {
+                const switchTime = Date.now();
+                const lastPos = sc.state.sound.duration*sc.getEstimatedPosition();
+                const sndIdx = sc.sounds.findIndex(e=>e.id==sc.state.soundId);
+                const playing = sc.state.playing;
+                scFrame.remove();
+                scFrame = null;
+                sc = null;
+                if (settings.soundcloud)
+                    (async () => {
+                        await startMusic();
+                        await sc.waitReady();
+                        const stateRestore = ()=>{
+                            sc.skip(sndIdx);
+                            sc.seekTo(lastPos + (Date.now()-switchTime));
+                            sc[playing?"play":"pause"]();
+                        };
+                        setTimeout(stateRestore,1);
+                        setTimeout(stateRestore,101);
+                        setTimeout(stateRestore,201);
+                        setTimeout(stateRestore,220);
+                    })();
+            }
+        }
+    }
+
+    function changeVolume(delta, showOverlay) {
+        settings.volume += delta;
+        settings.volume = isNaN(settings.volume)?0.5:Math.max(0,Math.min(1,settings.volume));
+        if (delta == 0)
+            settings.volumeunmute = 1-settings.volumeunmute;
+        volumeOverlay.setAttribute("style",`--v:${settings.volume}`);
+        volumeOverlay.classList[settings.volumeunmute?"remove":"add"]("mute");
+        if (sc)
+            sc.setVolume(settings.volume*100*settings.volumeunmute);
+        if (showOverlay)
+            requestAnimationFrame(()=>volumeOverlay.style.animation = "volume-fade 2.5s 1 linear");
+        if (window?.introAudio)
+            window.introAudio.volume = settings.volume*settings.volumeunmute;
+        updateSettings();
+    }
+
+    function vibrate(pattern) {
+        if ("vibrate" in navigator && settings.vibration)
+            try{navigator.vibrate(pattern)}catch{}
+    }
+
+    // For fun: update clock in the phone
+    const clock = document.querySelector("#clock");
+    let clockOverride = "";
+    function updateTime() {
+        if (!clockOverride.length) {
+            const d = new Date();
+            clock.innerText = `${d.getHours().toString().padStart(2,0)}:${d.getMinutes().toString().padStart(2,0)}`;
+        }
+        setTimeout(updateTime,60000-(Date.now()%60000));
+    }
+    updateTime();
+
+
+    // For fun: show your actual battery %
+    let lastBatteryPercentage = 100;
+    let lastBatteryCharging = true;
+    let realBattery = false;
+    const batteryIndicator = document.querySelector("battery-indicator");
+    function updateBattery(battery) {
+        if ((battery.level < 1 || !battery.charging) && !realBattery) {
+            realBattery = true;
+            extraFilters.push((ctx)=>{
+                ctx.font = "72px 'Cherry Bomb One'";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                ctx.fillStyle = "#FFA1C3";
+                ctx.strokeStyle = "#FFF";
+                ctx.lineWidth = 7;
+                ctx.strokeText("my battery is at", 640/2, 580);
+                ctx.fillText("my battery is at", 640/2, 580);
+                ctx.font = "192px 'Cherry Bomb One'";
+                ctx.lineWidth = 20;
+                ctx.fillStyle = "skyblue";
+                let hashtag = "#x3ctf";
+                if (lastBatteryPercentage >= 90) {
+                    ctx.fillStyle = "#5FAD56";
+                    hashtag = "#relax";
+                }
+                if (Math.round(lastBatteryPercentage) == 67)
+                    hashtag = "#funny";
+                if (lastBatteryPercentage < 20) {
+                    ctx.fillStyle = "orange";
+                    hashtag = "#powersaving";
+                }
+                if (lastBatteryPercentage < 10) {
+                    ctx.fillStyle = "red";
+                    hashtag = "#thissucks";
+                }
+                ctx.strokeText(`${Math.round(lastBatteryPercentage)}%`, 640/2, 700);
+                ctx.fillText(`${Math.round(lastBatteryPercentage)}%`, 640/2, 700);
+                ctx.save();
+                ctx.font = "64px 'Cherry Bomb One'";
+                ctx.lineWidth = 7;
+                ctx.translate(520,750);
+                ctx.rotate(-0.3);
+                ctx.fillStyle = "#FFA1C3";
+                ctx.strokeText(hashtag, 0, 0,220)
+                ctx.fillText(hashtag, 0, 0,220)
+                ctx.restore();
+            });
+        }
+        if (!lastBatteryCharging && battery.charging)
+            playAudio("charge");
+        lastBatteryCharging = battery.charging;
+        lastBatteryPercentage = battery.level*100;
+        batteryIndicator.setAttribute("battery",Math.floor(battery.level*100));
+        batteryIndicator.classList[battery.charging?"add":"remove"]("charging");
+    }
+    function setupBattery() {
+        if (!("getBattery" in navigator)) return;
+        try {
+            navigator.getBattery().then((battery) => {
+                updateBattery(battery);
+                battery.addEventListener("chargingchange", () => updateBattery(battery));
+                battery.addEventListener("levelchange", () => updateBattery(battery));
+            })  
+        } catch {}
+    }
+    setupBattery();
+
+    document.querySelector("ipod-shell-outer").onclick = () => ipodShell.classList.remove("dropped");
+
+    function closeAllFolders() {
+        document.querySelectorAll("open-folder.open").forEach(e=>e.classList.remove("open"));
+        document.querySelector("home-screen").setAttribute("style",``);
+    }
+
+    homeScreen.addEventListener("click", (e)=>{
+        let openAllow = true;
+        if (Date.now()-lastFolderOpen < 400) {
+            const oF = document.querySelector("open-folder.open");
+            if (oF) {
+                const {top,bottom,left,right} = oF.getBoundingClientRect();
+                openAllow = (e.clientX<left||e.clientX>right||e.clientY<top||e.clientY>bottom);
+            }
+        }
+        if ([homeScreen, homeApps].includes(e.srcElement) && openAllow)
+            closeAllFolders();
+    }, {passive:true});
+
+    let lastFolderOpen = 0;
+    function setupFolder(folderEl) {
+        assignAction(folderEl.querySelector("open-folder"), (e) => e.stopPropagation());
+        assignAction(folderEl, () => {
+            const oF = folderEl.querySelector("open-folder");
+            if (!oF.classList.contains("open")) {
+                closeAllFolders();
+                lastFolderOpen = Date.now();
+                oF.classList.add("open");
+                //const doScroll = ()=>folderEl.scrollIntoView({behavior: "smooth",block: "start", inline: "nearest"});
+                //setTimeout(doScroll,200);
+                //document.querySelector("home-dock").style.marginBottom = "400px";
+                const offset = Math.max(0,Math.floor(folderEl.offsetTop) - 23);
+                document.querySelector("home-screen").setAttribute("style",`--offset:${offset}px`)
+                /*homeScreen.scrollTo({
+                    top: Math.max(0,folderEl.offsetTop - 20),
+                    behavior: "smooth"
+                });*/
+                //setTimeout(()=>document.querySelector("home-dock").style.marginBottom = "0",300);
+            } else {
+                closeAllFolders();
+            }
+        }, true);
+    }
+
+    let currentFilterIdx = 0;
+    const extraFilters = [];
+    const cameraFilters = [];
+    function initCamFilters() {
+        ["design/filters/tutorial.png", "design/filters/scream.png", "design/filters/mvm.png", "design/filters/yeah.png"].forEach(path=>{
+            const img = new Image();
+            img.src = path;
+            cameraFilters.push((ctx)=>ctx.drawImage(img,0,0));
+        });
+        cameraFilters.push((ctx)=>{
+            const chall = challengesData.find(e=>e.name==lastChall);
+            if (!chall) {
+                ctx.fillStyle = "#000C";
+                ctx.fillRect(0,0,640,812);
+                ctx.font = "48px 'Cherry Bomb One'";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                ctx.fillStyle = "#FFF";
+                ctx.fillText("to use this filter,", 640/2, 812/2 - 48);
+                ctx.fillText("open any chall app", 640/2, 812/2 );
+                ctx.fillText("and return to camera", 640/2, 812/2 + 48);
+                return;
+            }
+            const challSolved = isChallSolved(lastChall);
+            if (challSolved) {
+                ctx.font = "96px 'Cherry Bomb One'";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                ctx.fillStyle = "#FFA1C3";
+                ctx.strokeStyle = "#FFF";
+                ctx.lineWidth = 13;
+                ctx.strokeText("i just solved", 640/2, 76);
+                ctx.fillText("i just solved", 640/2, 76);
+                ctx.font = "80px 'Cherry Bomb One'";
+                ctx.lineWidth = 10;
+                ctx.fillStyle = "#5FAD56";
+                ctx.strokeText(chall.displayName, 640/2, 180, 600);
+                ctx.fillText(chall.displayName, 640/2, 180, 600);
+                ctx.save();
+                ctx.font = "64px 'Cherry Bomb One'";
+                ctx.lineWidth = 7;
+                ctx.translate(410,710);
+                ctx.rotate(-0.23);
+                ctx.fillStyle = "#FFA1C3";
+                ctx.strokeText("#wearesoback", 0, 0)
+                ctx.fillText("#wearesoback", 0, 0)
+                ctx.restore();
+            } else {
+                ctx.font = "96px 'Cherry Bomb One'";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                ctx.fillStyle = "#FFA1C3";
+                ctx.strokeStyle = "#FFF";
+                ctx.lineWidth = 13;
+                ctx.strokeText("i'm stuck on", 640/2, 76);
+                ctx.fillText("i'm stuck on", 640/2, 76);
+                ctx.font = "80px 'Cherry Bomb One'";
+                ctx.lineWidth = 10;
+                ctx.fillStyle = 'darkred';
+                ctx.strokeText(chall.displayName, 640/2, 180, 600);
+                ctx.fillText(chall.displayName, 640/2, 180, 600);
+                ctx.save();
+                ctx.font = "64px 'Cherry Bomb One'";
+                ctx.lineWidth = 7;
+                ctx.translate(410,710);
+                ctx.rotate(-0.23);
+                ctx.fillStyle = "#FFA1C3";
+                ctx.strokeText("#fuckthischall", 0, 0)
+                ctx.fillText("#fuckthischall", 0, 0)
+                ctx.restore();
+            }
+        });
+        cameraFilters.push((ctx)=>{
+            ctx.font = "96px 'Cherry Bomb One'";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillStyle = "#FFA1C3";
+            ctx.strokeStyle = "#FFF";
+            ctx.lineWidth = 13;
+            ctx.strokeText("#girldinner", 640/2, 700);
+            ctx.fillText("#girldinner", 640/2, 700);
+        });
+        cameraFilters.push((ctx)=>{
+            ctx.font = "64px Arial, sans-serif";
+            ctx.textAlign = "left";
+            ctx.textBaseline = "middle";
+            ctx.fillStyle = "#FFF";
+            let text = `guys i think my session token is ${btoa(JSON.stringify({"alg":"HS256","typ":"JWT"}))}.${btoa(JSON.stringify({"sub":parseInt(cameraStream.id.slice(0,8),16).toString().slice(0,10),"name":selfPlayerName,"id":selfPlayerId,"iat":Math.floor(Date.now()/1000)})).replace(/=/g,'')}.${btoa(cameraStream.id).replace(/=/g,'')}`;
+            let y = 32;
+            while (text.length) {
+                const line = text.slice(0,20);
+                ctx.fillText(line, 8, y, 640-16);
+                text = text.slice(20);
+                y+=63;
+            }
+        });
+    }
+    function renderCamera() {
+        const inW = cameraVid.videoWidth;
+        const inH = cameraVid.videoHeight;
+        const requiredAspect = 640/812;
+        const newHeight = inW/inH > requiredAspect ? 812 : 812/(inW/640);
+        const newWidth = (inW/inH)*newHeight;
+        cameraCtx.drawImage(cameraVid,(640-newWidth)/2,(812-newHeight)/2,newWidth,newHeight);
+        cameraFilters[currentFilterIdx](cameraCtx);
+    }
+
+    let cameraStream = 0;
+    let cameraInterval = 0;
+    let hasObs = false;
+    async function setupCameraStream(front) {
+        await killCameraStream();
+        cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: front ? "user" : "environment" }});
+        if (cameraStream.getTracks()[0]?.label == "OBS Virtual Camera" && !hasObs) {
+            hasObs = true;
+            const img = new Image();
+            img.src = "design/filters/obs.png";
+            cameraFilters.push((ctx)=>ctx.drawImage(img,0,0));
+        }
+        cameraVid.srcObject = cameraStream;
+        cameraVid.play();
+        cameraInterval = setInterval(renderCamera,33);
+    }
+    async function killCameraStream() {
+        if (cameraStream)
+            cameraStream.getTracks().forEach(track => track.stop());
+        if (cameraInterval)
+            clearInterval(cameraInterval);
+        cameraStream = null;
+        cameraInterval = 0;
+    }
+
+    let cameraFlip = false;
+    document.getElementById`flipCam`.onclick = () => (cameraFlip=!cameraFlip,setupCameraStream(cameraFlip));
+    document.getElementById`nextFilter`.onclick = () => (currentFilterIdx=(currentFilterIdx+1)%cameraFilters.length);
+    document.getElementById`takePhoto`.onclick = () => {
+        var link = document.createElement('a');
+        link.download = `x3_${(new Date()).toISOString().replace(/[:Z-]/g,'').split(".")[0]}Z.png`;
+        link.href = document.querySelector("camera-app canvas").toDataURL()
+        link.click();
+    };
+
+    let cameraCanvas;
+    let cameraCtx;
+    let cameraVid;
+    async function startCamera() {
+        if (!cameraFilters.length)
+            initCamFilters();
+        while (extraFilters.length)
+            cameraFilters.push(extraFilters.pop());
+        killCameraStream();
+        cameraCanvas = document.querySelector("camera-app canvas");
+        if (!cameraCtx)
+            cameraCtx = cameraCanvas.getContext('2d');
+        if (!cameraVid)
+            cameraVid = document.createElement("video");
+        try {
+            await setupCameraStream(cameraFlip);
+        } catch (e) {
+            console.error(e);
+            cameraCtx.fillStyle = "#200";
+            cameraCtx.fillRect(0,0,640,812);
+            cameraCtx.font = "48px Arimo";
+            cameraCtx.fillStyle = "#F00";
+            cameraCtx.fillText(e, 16, 400, 640 - 32)
+        }
+    }
+    async function stopCamera() {
+        killCameraStream();
+    }
+
+    function scAnimate() {
+        if (!sc.state.waveform || !sc.state.waveform.samples.length) return;
+        const estimatedPos = sc.getEstimatedPosition();
+        const sample = sc.state.waveform.samples[Math.floor(sc.state.waveform.samples.length*estimatedPos)];
+        const transScale = Math.max(0,Math.pow(sample/sc.state.waveform.height,8)-0.25)*2;
+        if (settings.musicshake && !isNaN(transScale)) {
+            document.querySelector("ipod-shell").style.scale = `calc(var(--scale) * ${1 + transScale/200})`;
+            document.querySelector("ipod-shell").style.translate = `calc(round(down, 50svw - 50%, 1px) + var(--scale) * ${(transScale*Math.sin(Date.now()))}px) calc(round(down, 50svh - 50%, 1px) + var(--scale) * ${(transScale*Math.sin(Date.now()/2))}px)`;
+        } else {
+            document.querySelector("ipod-shell").style.scale = '';
+            document.querySelector("ipod-shell").style.translate = '';
+        }
+        if (settings.waveform) {
+            if (scsvg.getAttribute("width") != innerWidth)
+                scsvg.setAttribute("width", innerWidth);
+            scsvg.querySelector("path").style.translate = `${-estimatedPos*sc.state.waveform.samples.length*SC_SVG_POINT_SIZE+(scsvg.getAttribute("width")/2)}px 0px`;
+        }
+    }
+
+    let SC_SVG_POINT_SIZE = 100;
+    const scsvg = document.querySelector("#scsvg");
+    function waveformToPath() {
+        if (!sc.state.waveform || !sc.state.waveform.samples.length) return;
+        const height = scsvg.getAttribute("height");
+        let d = "M 0 " + height/2;
+        const pointType = "L";
+        const getSampleHeight = (i) => {
+            return Math.pow(sc.state.waveform.samples[i]/sc.state.waveform.height, 16)*height;
+        }
+        for (let i = 0; i < sc.state.waveform.samples.length; i++)
+            d += ` ${pointType} ${i*SC_SVG_POINT_SIZE} ${height/2 - getSampleHeight(i)/2}`;
+        for (let i = sc.state.waveform.samples.length - 1; i >= 0; i--)
+            d += ` ${pointType} ${i*SC_SVG_POINT_SIZE} ${height/2 + getSampleHeight(i)/2}`;
+        d += ` ${pointType} 0 ` + height/2;
+        scsvg.querySelector("path").setAttribute("d", d);
+    }
+
+    function updateScSeek() {
+        const t = scSeek.value/scSeek.max;
+        scSeek.setAttribute("style",`--t:${t}`);
+    }
+
+    const SC_BASE_URL = "https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%3Aplaylists%3APLAYLISTID&color=%238c9484&auto_play=false&hide_related=false&show_comments=true&show_user=true&show_reposts=false&show_teaser=true";
+    const SC_DEFAULT_PLAYLIST_ID = 2262045545;
+    let sc_playlist_id = SC_DEFAULT_PLAYLIST_ID;
+    const scSeek = document.getElementById`scSeek`;
+    let scFrame;
+    let sc;
+    async function startMusic() {
+        if (!settings.soundcloud) {
+            const result = await summonDialog("SoundCloud", "This app requires embedding SoundCloud, is that fine?", false, [{text:"No"},{text:"Yes",id:"yes"}]);
+            if (result.id == "yes") {
+                document.querySelector("[data-bool-setting=soundcloud]").checked = true;
+                updateSettings();
+            } else {
+                return homeBtn();
+            }
+        }
+        if (!scFrame) {
+            document.querySelector("music-nowplay > :last-child").onclick = (e) => {
+                if (e.srcElement.id == "scPlay") return;
+                const permalinkUrl = new URL(sc.state.sound.permalink_url);
+                if (permalinkUrl.origin !== "https://soundcloud.com")
+                    return showToast("Bad URL", permalinkUrl);
+                window.open(permalinkUrl);
+            }
+            scFrame = document.createElement("iframe");
+            scFrame.setAttribute("allow", "autoplay; encrypted-media");
+            scFrame.setAttribute("inert", true);
+            scFrame.style.display = "none";
+            scFrame.src = (settings.scemu?"./soundcloud/emu.html?pl=PLAYLISTID":SC_BASE_URL).replace("PLAYLISTID", sc_playlist_id);
+            document.body.appendChild(scFrame);
+            sc = getSC(scFrame, settings.scemu);
+            (async () => {
+                sc.events.playback = async (hasTrackChange) => {
+                    if (hasTrackChange) {
+                        scart2.src = sc.state.sound.artwork_url;
+                        sctitle.innerText = sc.state.sound.title;
+                        scartist.innerText = sc.state.sound.user.username;
+                        waveformToPath();
+                        if (musicApp.inert && sc.state.playing)
+                            showToast("Now playing",`${sc.state.sound.user.username} - ${sc.state.sound.title}`,"design/music.svg");
+                    }
+                    scSeek.value = sc.state?.currentPosition ?? 0;
+                    scSeek.max = sc.state?.sound?.duration ?? 1;
+                    updateScSeek();
+                    scPlay.classList[sc.state.playing?"add":"remove"]("playing");
+                    if (sc.state.playing) {
+                        if (window?.introAudio && sc.state.playing && sc.state.currentPosition && !window.introAudio.paused)
+                            window.introAudio.pause();
+                        clockOverride = sc.state.sound.title;
+                        clock.innerText = clockOverride;
+                        scsvg.style.opacity = settings.waveform ? 1 : 0;
+                    } else {
+                        clockOverride = "";
+                        document.querySelector("ipod-shell").style.scale = '';
+                        document.querySelector("ipod-shell").style.translate = '';
+                        scsvg.style.opacity = 0;
+                    }
+                };
+                await sc.waitReady();
+                sc.setVolume(settings.volume*100*settings.volumeunmute);
+                scPlay.onclick = () => sc.toggle();
+                scSeek.oninput = () => (updateScSeek(), sc.seekTo(scSeek.value));
+                const musicList = document.querySelector("music-list");
+                musicList.innerText = '';
+                sc.sounds.forEach((e,i) => {
+                    const btn = document.createElement("button");
+                    btn.onclick = () => {sc.skip(i);sc.seekTo(0);sc.play()}
+                    btn.innerText = e.title;
+                    btn.style.display="block"
+                    musicList.appendChild(btn);
+                });
+            })();
+        }
+    }
+
+    function launchApp(appEl, appIcon) {
+        closeAllApps();
+        if (appEl == cameraApp)
+            startCamera();
+        if (appEl == musicApp)
+            startMusic();
+        if (appEl == stocksApp)
+            startStocks();
+        if (appEl == kittiaApp)
+            startKittia();
+        homeScreen.inert = true;
+        if (appIcon) {
+            let left = appIcon.offsetLeft + 15 + 30;
+            let top = appIcon.offsetTop + 13 + 30;
+            if (appIcon.offsetParent.tagName == "OPEN-FOLDER") {
+                //left += appIcon.offsetParent.offsetLeft;
+                left -= 15;
+                top += appIcon.offsetParent.offsetTop + 22;
+            }
+            if (appIcon.parentElement.tagName == "HOME-DOCK") {
+                left -= 17;
+                top -= 25;
+            }
+            appEl.style.transformOrigin = `${left}px ${top}px`;
+        }
+        appEl.classList.add("running");
+        appEl.style.display = "";
+        appEl.inert = false;
+    }
+    const challIcons = {
+        "octopusss": "design/octopusss.svg",
+        "kittidev": "design/kittidev.svg",
+        "get-rotated-idiot": "design/getrotatedidiot.svg",
+        "envelope": "design/envelope2.svg",
+    }
+
+    // Epic random
+    function mulberry32(a) {
+        return function() {
+          var t = a += 0x6D2B79F5;
+          t = Math.imul(t ^ t >>> 15, t | 1);
+          t ^= t + Math.imul(t ^ t >>> 7, t | 61);
+          return ((t ^ t >>> 14) >>> 0) / 4294967296;
+        }
+    }
+    function getRandomRGBSeeded(rand) {
+        return [Math.floor(rand()*256), Math.floor(rand()*256), Math.floor(rand()*256)];
+    }
+    function getIcon(challName) {
+        const seed = [...challName].reduce((a,b,i)=>a+b.charCodeAt(0)*i,0);
+        const rand = mulberry32(seed);
+        let iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 115 115">
+    <defs>
+        <clipPath id="e">
+            <rect y="0" width="115" height="115" rx="21" ry="21" />
+        </clipPath>
+        <linearGradient id="f" x1="57.5" y1="-5.2" x2="57.5" y2="120.2" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#COLOR1" />
+            <stop offset=".50" stop-color="#COLOR2" />
+            <stop offset="1" stop-color="#COLOR3" />
+        </linearGradient>
+        <linearGradient id="h" x1="57.24" y1="-4.31" x2="57.24" y2="57.5" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#fff" stop-opacity=".8" />
+            <stop offset=".11" stop-color="#fff" stop-opacity=".7" />
+            <stop offset=".29" stop-color="#fff" stop-opacity=".56" />
+            <stop offset=".47" stop-color="#fff" stop-opacity=".44" />
+            <stop offset=".65" stop-color="#fff" stop-opacity=".36" />
+            <stop offset=".83" stop-color="#fff" stop-opacity=".32" />
+            <stop offset="1" stop-color="#fff" stop-opacity=".3" />
+        </linearGradient>
+    </defs>
+        <g style="clip-path:url(#e)">
+            <rect style="fill:url(#f)" x="-5.2" y="-5.2" width="125.41" height="125.41" rx="21" ry="21" />
+            <foreignObject x="0" y="0" width="115" height="115">
+                <div style="opacity:0.5;background:repeating-conic-gradient(#0000 0%, #FFF1 1.3%, #0000 2.2%, #FFF1 2.9%, #0000 3.4%, #FFF1 4.8%, #0000 6.5%),repeating-conic-gradient(#FFF1 0%, #0000 1%, #FFF1 1.9%, #0000 2.25%, #FFF1 2.55%, #0000 3.7%, #FFF1 5%);width: 100%;height: 100%;" xmlns="http://www.w3.org/1999/xhtml"></div>
+            </foreignObject>
+            <polyline fill="#COLOR4" points="POINTS"></polyline>
+            <path style="fill:url(#h)" d="m58.94,57.5c29.56,0,60.62-5.55,61.04-20.04l-.15-41.78-125.33.3.15,41.48c4.55,14.26,27.41,20.04,64.3,20.04Z" />
+        </g>
+</svg>`;
+        const baseColor = getRandomRGBSeeded(rand);
+        iconSvg = iconSvg.replace("COLOR1", baseColor.map(i=>i*0.5).map(e=>Math.floor(e).toString(16).padStart(2,0)).join``);
+        iconSvg = iconSvg.replace("COLOR2", baseColor.map(i=>i*0.5+64).map(e=>Math.floor(e).toString(16).padStart(2,0)).join``);
+        iconSvg = iconSvg.replace("COLOR3", baseColor.map(i=>i*0.5+128).map(e=>Math.floor(e).toString(16).padStart(2,0)).join``);
+        iconSvg = iconSvg.replace("COLOR4", [...getRandomRGBSeeded(rand),Math.floor(rand()*256)].map(e=>Math.floor(e).toString(16).padStart(2,0)).join``);
+        iconSvg = iconSvg.replace("POINTS", [...Array(10)].map(e=>(rand()*85+15).toFixed(2)+","+(rand()*85+15).toFixed(2)).join(" "));
+        return `data:image/svg+xml;base64,${btoa(iconSvg)}`
+    }
+    function iconForChall(challName) {
+        return challIcons[challName] ?? getIcon(challName);
+    }
+    let lastChall = "";
+    let flagPlaceholder = "x3c{...}";
+    function openChallScreen(chall, appIcon) {
+        lastChall = chall.name;
+        flagPlaceholder = chall.flagFormat ?? "x3c{...}";
+        currentChallenge = chall;
+        const solveCount = solvesData ? getSplitSolves().filter(e => e.challengeName == chall.name).length : -1;
+        const challPoints = calculateChallPoints(chall.name);
+        const challSolved = isChallSolved(chall.name);
+        const byId = i=>document.getElementById(i);
+        byId`icon`.dataset.badge = challPoints;
+        byId`icon`.classList?.[challSolved?"add":"remove"]("solved");
+        byId`icon`.querySelector("img").src = iconForChall(chall.name);
+        byId`title`.innerText = chall.displayName;
+        byId`bigtitle`.innerText = chall.displayName;
+        byId`author`.innerText = chall.author;
+        // dangerous!
+        const d = byId`description`;
+        if (d.setHTML) // secure html enjoyer
+            d.setHTML(chall.description);
+        else // lmao safari enjoy getting hacked xD
+            d.innerHTML = chall.description;
+        // make sure everything still works:
+        // challengesData.forEach(e=>{d.innerHTML=e.description;x=d.innerHTML;
+        // d.setHTML(e.description);x==d.innerHTML||console.log(`failed: ${e.name}`)})
+        //byId`tags`.innerText = chall.tags.join`, `;
+        byId`tags`.innerText = chall.categories.join`, `;
+        byId`difficulty`.innerText = chall.difficulty;
+        byId`solves`.innerText = solveCount;
+        byId`attachments`.innerText = "";
+        chall.attachments.forEach(attachment => {
+            const link = document.createElement("a");
+            link.classList.add("attachment");
+            xD.getAccessToken().then(accessToken => link.href = (IS_ARCHIVE?`./handouts/${attachment.fileName}`:attachment.downloadUrl)+"?access_token="+accessToken);
+            link.innerText = `Download ${attachment.fileName}`;
+            byId`attachments`.appendChild(link);
+        });
+        vibrate(4);
+        launchApp(challScreen, appIcon);
+        submitFlagBtn.innerText = challSolved?"Solved":"Submit flag";
+        submitFlagBtn.inert = challSolved;
+        launchChallBtn.style.display = (chall.hasRemote || (chall.attachments && chall.attachments.length))?"":"none";
+        launchChallBtn.innerText = chall.hasRemote ? "LAUNCH" : "GET";
+        if (!chall.hasRemote) {
+            launchChallBtn.classList.remove("loading");
+            launchChallBtn.classList.add("ready");
+            challStatus.innerHTML = "hi cutie patootie :3";
+        }
+        updateInstanceStuff();
+    }
+
+    document.onkeydown = (e) => {
+        if (e.key == 'Escape')
+            homeBtn()
+    }
+
+    document.querySelectorAll("#home-button,#pwr-btn,#vol-up,#vol-down,#vol-mute").forEach(btn=>{
+        btn.addEventListener("pointerdown",(event)=>{
+            if (event.pointerType == "touch") return;
+            window.addEventListener("pointerup",()=>playAudio("btn_up"), {passive:true,once:true});
+            playAudio("btn_down");
+        }, {passive:true});
+        /*btn.addEventListener("touchstart",()=>{
+            window.addEventListener("touchend",()=>playAudio("btn_up"), {passive:true,once:true});
+            playAudio("btn_down");
+        }, {passive:true});*/
+        btn.addEventListener("keydown",(e)=>{
+            if (e.key != " ") return;
+            window.addEventListener("keyup",()=>playAudio("btn_up"), {passive:true,once:true});
+            playAudio("btn_down");
+        }, {passive:true});
+    });
+    document.querySelectorAll("#pwr-btn,#vol-up,#vol-down,#vol-mute").forEach(btn=>{
+        btn.addEventListener("touchstart",()=>vibrate(8), {passive:true});
+        btn.addEventListener("touchend",()=>vibrate(4), {passive:true});
+    });
+    document.querySelector("#home-button").addEventListener("click", homeBtn, {passive:true});
+    document.querySelector("#home-button").addEventListener("touchstart",()=>vibrate(15), {passive:true});
+    document.querySelector("#home-button").addEventListener("touchend",()=>vibrate(10), {passive:true});
+
+    function closeAllApps() {
+        document.querySelectorAll(".runnable").forEach(e=>{
+            if (e == cameraApp)
+                stopCamera();
+            e.classList.remove("running");
+            e.inert = true;
+            setTimeout(()=>{ if (e.inert) e.style.display = "none" },250);
+        })
+    }
+
+    function homeBtn() {
+        if ((dialogs=document.querySelectorAll(".iDialog")).length)
+            return dialogs.forEach(d=>d.querySelector("button").click());
+        if (homeScreen.inert == false)
+            closeAllFolders();
+        homeScreen.inert = false;
+        closeAllApps();
+    }
+
+    const launchChallBtn = document.querySelector("#launchChallBtn");
+    const challStatus = document.querySelector("#challStatus");
+    const CHALL_LAUNCH_VIBRATION = [15, ...[...Array(10)].map((_,i)=>i%2?(15-i):(80+i*30)),400,5,600,5];
+    launchChallBtn.onclick = async () => {
+        if (!currentChallenge?.hasRemote)
+            return xD.getAccessToken().then(accessToken => window.open((IS_ARCHIVE?`./handouts/${currentChallenge.attachments[0].fileName}`:currentChallenge.attachments[0].downloadUrl)+"?access_token="+accessToken));
+        if (runningInstance && currentChallenge?.name !== runningInstance?.name)
+            return summonDialog("Challenge running", `You need to stop "${runningInstance.name}" before launching this challenge.`, false, [{text:"Nevermind"},{text:"Stop",id:"stop"}]).then(e=>e.id=="stop"&&stopChallenge());
+        if (runningInstance && runningInstance?.status == 2) {
+            const url = runningInstance.urls?.[0];
+            return url.startsWith("http") ? window.open(url) : (navigator.clipboard.writeText(url) && showToast('Copied to clipboard', url, document.querySelector("#icon img")?.src));
+        }
+        if (runningInstance)
+            return;
+        vibrate(CHALL_LAUNCH_VIBRATION);
+        startChallenge();
+    }
+</script>
+<script>
+    // dumass code
+    /*
+    h=>(e=document.createElement(h.split` `[0].slice(1)),h.split`="`.reduce((a,c)=>(a&&e.setAttribute(a,c.split`"`[0]),c.split` `.at(-1)),0),e);
+    (h=>(e=document.createElement(h.split` `[0].slice(1)),h.split`="`.reduce((a,c)=>(a&&e.setAttribute(a,...c.split`"`),c.split` `.pop()),0),e))(`<img src="pic.png" style="border 1px solid">`)
+    (h=>(e=document.createElement(h.split` `[a=0].slice(1)),h.split`="`.map(c=>(a&&e.setAttribute(a,...c.split`"`),a=c.split` `.pop())),e))(`<img src="pic.png" style="border 1px solid">`)
+    (h=>h.split`="`.map(c=>(a&&e.setAttribute(a,...c.split`"`),a=c.split` `.pop()),e=document.createElement(h.split` `[a=0].slice(1)))&&e)(`<img src="pic.png" style="border 1px solid">`)
+    (h=>h[z=`split`]`="`.map(c=>(a&&e.setAttribute(a,...c[z]`"`),a=c[z]` `.pop()),e=document.createElement(h[z]` `[a=0].slice(1)))&&e)(`<img src="pic.png" style="border 1px solid" foo="bar baz">`)
+    (l=>l[y=`split`]`="`.map(r=>(a&&e.setAttribute(a,...r[y]`"`),a=r[y]` `.pop()),e=document.createElement(l[y]` `[a=0].slice(1)))&&e)(`<img src="pic.png" style="border 1px solid" foo="bar baz">`)
+    */
+
+    const nonSfx = [];
+    const audioSrc = ["kb1.wav", "kb2.wav", "kb3.wav", "btn_up.wav", "btn_down.wav", "charge.mp3", "Email 1.aac", "mvm.mp3", "tap1.wav", "tap2.wav", "tap3.wav"];
+    const audio = {}
+    function loadAudios() {
+    audioSrc.forEach((a) => {
+        const audioName = a.split(".")[0];
+        audio[audioName] = new Audio();
+        audio[audioName].src = `./assets/${a}`;
+    });
+    };
+
+    function playAudio(a) {
+        if (!settings.soundfx && !nonSfx.includes(a))
+            return;
+        try {
+            audio[a].currentTime = 0;
+            audio[a].volume = settings.volume*settings.volumeunmute;
+            audio[a].play();
+        } catch {}
+    }
+
+    
+    async function summonDialog(title, message, hasTextbox, buttons) {
+        let dialogPromiseResolve;
+        const dialogPromise = new Promise(r=>(dialogPromiseResolve = r));
+        const dialogResolve = (a) => {
+            d.remove();
+            dialogPromiseResolve(a);
+        };
+        const d = document.createElement("dialog");
+        d.classList.add("iDialog");
+        const p1 = document.createElement("p");
+        const p2 = document.createElement("p");
+        p1.innerText = title;
+        p2.innerText = message;
+        d.appendChild(p1);
+        d.appendChild(p2);
+        let textBox;
+        let hookEnter = ()=>{};
+        if (hasTextbox) {
+            textBox = document.createElement("input");
+            if (hasTextbox?.placeholder)
+                textBox.placeholder = hasTextbox.placeholder;
+            if (hasTextbox?.input)
+                textBox.value = hasTextbox.input;
+            textBox.setAttribute("type", "text");
+            d.appendChild(textBox);
+            let lastPress = 0;
+            let ignoreNext = false;
+            let lastKey;
+            textBox.onkeydown = (e) => {
+                if (e.repeat && Date.now() - lastPress < 50) {
+                    ignoreNext = true;
+                    return;
+                }
+                ignoreNext = false;
+                lastPress = Date.now();
+                lastKey = e.key;
+            }
+            textBox.oninput = () => {
+                if (!ignoreNext)
+                    playAudio(
+                        (lastKey == "Backspace" ? "kb3" : (
+                         " _".includes(lastKey) ? "kb2" : "kb1")));
+            }
+            textBox.addEventListener("keypress",(e=>e.key=="Enter"&&hookEnter()),{passive:true});
+            /*
+            let lastLen = 0;
+            textBox.onkeydown = (e) => {
+                if (textBox.value.length == lastLen)
+                    return;
+                console.log(lastLen, textBox.value.length)
+                lastLen = textBox.value.length;
+                if (e.repeat && Date.now() - lastPress < 50)
+                    return;
+                lastPress = Date.now();
+                playAudio(e.key == "Backspace" ? "kb2" : "kb1");
+            }
+            */
+        }
+        // todo: esc key to dismiss dialog, enter to submit textbox
+        // todo: inert other screens, un-inert after dialog dismiss
+        // todo: flag format hint text in textbox
+        const buttonsDiv = document.createElement("div");
+        buttons.forEach((button)=>{
+            const btn = document.createElement("button");
+            btn.innerText = button.text;
+            btn.onclick = () => (vibrate(4),playTapSound(),dialogResolve({...button,input:hasTextbox?textBox.value:null}));
+            hookEnter = btn.onclick;
+            buttonsDiv.appendChild(btn);
+        });
+        d.appendChild(buttonsDiv);
+        ipodScreen.appendChild(d);
+        d.show();
+        return dialogPromise;
+    }
+
+    async function startStocks() {
+        renderScoreboard();
+    }
+    document.querySelectorAll("stocks-nav > button").forEach(btn=>btn.onclick=()=>{
+        document.querySelectorAll("stocks-app [data-tab]").forEach(e=>e.classList[e.dataset.tab==btn.dataset.tab?"add":"remove"]("active"));
+        renderScoreboard();
+    });
+
+    submitFlagBtn.onclick = ()=>submitFlagDialog();
+    async function submitFlagDialog(flag) {
+        vibrate(4)
+        if (!loggedIn)
+            return summonDialog("Not logged in", "You need to log in to submit a flag", false, [{text:"I see"},{text:"Login",id:"login"}]).then(e=>e.id=="login"&&launchApp(accountApp));
+        const result = await summonDialog("Enter Flag", "Enter the flag for this challenge here", {placeholder:flagPlaceholder,input:flag||""}, [{text:"Cancel"},{text:"Submit",id:"submit"}]);
+        if (result.id == "submit")
+            submitFlag(result.input);
+    }
+</script>
+<script>
+  /***********/
+ /* SCORING */
+/***********/
+
+const scoreboardGraph = document.getElementById("scoreboardGraph");
+let authorIds = new Set();
+let playerIsAuthor = false;
+let і = atob`ZGV2ZWxvcGVy`;
+
+let splitSolvesCache;
+function getSplitSolves() {
+    if (splitSolvesCache) return splitSolvesCache;
+    if (!playersData) return solvesData;
+    authorIds = new Set(playersData.filter(e=>e.attributes.author).map(e=>e.id));
+    playerIsAuthor = authorIds.has(selfPlayerId);
+    splitSolvesCache = solvesData.filter(solve=>authorIds.has(solve.playerId) == playerIsAuthor);
+    return splitSolvesCache;
+}
+
+function svgLine(x1,y1,x2,y2,stroke="black") {
+    const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+    line.setAttribute('x1',x1);
+    line.setAttribute('y1',y1);
+    line.setAttribute('x2',x2);
+    line.setAttribute('y2',y2);
+    line.setAttribute("stroke", stroke);
+    return line;
+}
+function svgPath(d,stroke="black") {
+    const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d',d);
+    path.setAttribute("stroke", stroke);
+    return path;
+}
+function svgCircle(x,y,r,fill="black") {
+    const circle = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    circle.setAttribute('cx',x);
+    circle.setAttribute('cy',y);
+    circle.setAttribute('r',r);
+    circle.setAttribute("fill", fill);
+    return circle;
+}
+function solveCircle(x,y,solve,fill="black") {
+    const circle = svgCircle(x,y,4,fill);
+    circle.setAttribute("stroke", fill);
+    circle.classList.add("solve");
+    return circle;
+}
+function stopCircle(x,y,fill="black") {
+    const circle = svgCircle(x,y,2,fill);
+    circle.setAttribute("stroke", fill);
+    circle.classList.add("stop");
+    return circle;
+}
+function timeMarker(x,y1,y2,timeString,color="var(--text)") {
+    const group = document.createElementNS('http://www.w3.org/2000/svg','g');
+    const line1 = svgLine(x,y1,x,y2+25,color);
+    line1.style.opacity = 0.3;
+    const text = document.createElementNS('http://www.w3.org/2000/svg','text');
+    text.setAttribute('x',x+4);
+    text.setAttribute('y',y2+24);
+    text.setAttribute('fill',color);
+    text.textContent = timeString;
+    group.appendChild(line1);
+    group.appendChild(text);
+    group.classList.add("timeMarker");
+    return group;
+}
+
+function getPlayerName(playerId) {
+    return playersData.find(p => p.id == playerId)?.name ?? playerId;
+}
+
+function getPlayerLine(v, gB, graphYMult, newScore, t, scoreFor) {
+    const lineStart = [gB[0]+v[0]*gB[2],(gB[1]+gB[3])-v[1]*graphYMult];
+    const lineEnd = [gB[0]+t*gB[2],(gB[1]+gB[3])-newScore*graphYMult];
+    const linePath = `M ${lineStart[0]},${lineStart[1]} L ${lineEnd[0]},${lineEnd[1]}`;
+
+    const line = svgPath(linePath,v[2]);
+    line.classList.add(`score`);
+    line.classList.add(`sb-for-${scoreFor}`);
+    return line;
+}
+
+let scoreboardMinimized = true;
+async function scoreboardShowAll() {
+    scoreboardMinimized = false;
+    await renderScoreboard();
+    scoreboardMinimized = true;
+}
+
+async function renderActivity(sortedSolves) {
+    let lastFrame = 0;
+    const activityLog = document.getElementById("activityLog");
+    activityLog.createTBody().insertRow(-1).insertCell(-1).innerText = "Loading...";
+    const activiTbody = document.createElement("tbody");
+    activiTbody.innerText = "";
+    const firstBloods = new Set();
+    for (const [i,solve] of sortedSolves.entries()) {
+        const isFirstBlood = !firstBloods.has(solve.challengeName);
+        firstBloods.add(solve.challengeName);
+        //if (scoreboardMinimized) {
+        //    if (!isFirstBlood && solve.playerId != selfPlayerId)
+        //        continue;
+        //}
+        const tr = document.createElement("tr");
+        const dateStr = (tmp=getShorterDateStr(new Date(solve.solvedAt)),tmp.split(" ")[0].slice(0,2)+" "+tmp.split(" ")[1]);
+        for (const val of [solve.challengeName,getPlayerName(solve.playerId),dateStr]) {
+            const td = document.createElement("td");
+            td.title = val;
+            td.innerText = val;
+            if (funnyMappings[val])
+                td.innerHTML = funnyMappings[val];
+            tr.appendChild(td);
+        }
+        if (isFirstBlood)
+            tr.classList.add("blood");
+        if (solve.playerId == selfPlayerId)
+            tr.classList.add("self");
+        activiTbody.prepend(tr);
+        if (Date.now() > lastFrame + 8) {
+            await new Promise(resolve => requestAnimationFrame(resolve));
+            lastFrame = Date.now();
+        }
+    }
+    activityLog.querySelectorAll("tbody").forEach(e => e.remove());
+    activityLog.appendChild(activiTbody);
+}
+
+function getSolvePlayerData() {
+    const sortedSolves = getSplitSolves().sort((a,b)=>new Date(a.solvedAt).getTime()-new Date(b.solvedAt).getTime());
+    const sortedPlayers = [...new Set(getSplitSolves().map(e => e.playerId))]
+        .map(e=>[e,playerScoreAtTime(e,-1)])
+        .sort((a,b)=>b[1]-a[1]);
+    const proPlayers = sortedPlayers.map(e=>e[0]);
+    if (playersData)
+        for (const noSolvesPlayer of playersData.filter(e=>!proPlayers.includes(e.id)).filter(e=>authorIds.has(e.id) == playerIsAuthor).map(e=>[e.id,0])) sortedPlayers.push(noSolvesPlayer);
+    return {sortedSolves, sortedPlayers};
+}
+
+const EVENT_START = new Date("2026-12-04T18:00:00.000Z");
+const EVENT_END = new Date("2026-12-06T18:00:00.000Z");
+function getScoreboardRange() {
+    const startTime = (new Date() < EVENT_START) ? new Date((getSolvePlayerData().sortedSolves[0].solvedAt)) : EVENT_START;
+    const endTime = (IS_ARCHIVE || new Date() > EVENT_END) ? EVENT_END : new Date();
+    // ARCHIVE
+    return {startTime, endTime};
+}
+
+function getGraphedPlayers(sortedPlayers) {
+    const graphedPlayers = sortedPlayers.map(e=>e[0]).slice(0,5);
+    if (!graphedPlayers.length) return;
+    if (selfPlayerId && !graphedPlayers.includes(selfPlayerId)) graphedPlayers.push(selfPlayerId);
+    return graphedPlayers;
+}
+
+function getTopScoresAtT(t) {
+    const {sortedSolves, sortedPlayers} = getSolvePlayerData();
+    const {startTime, endTime} = getScoreboardRange();
+    const graphedPlayers = getGraphedPlayers(sortedPlayers);
+    if (!graphedPlayers.length) return [];
+    const targetDate = +startTime*(1-s(t))+ +endTime*s(t);
+    return [graphedPlayers.map(playerId => [playerId,playerScoreAtTime(playerId, targetDate)]).sort((a,b)=>b[1]-a[1]), targetDate];
+}
+
+function getLongerDateStr(date) {
+    return [["en-US","weekday","short"], ["et-ET","timeStyle","medium"]].map(([l,e,x]) => new Intl.DateTimeFormat(l, { [e]: x }).format(date)).join(" ");
+}
+
+function getShorterDateStr(date) {
+    return [["en-US","weekday"], ["et-ET","timeStyle"]].map(([l,e]) => new Intl.DateTimeFormat(l, { [e]: "short" }).format(date)).join(" ");
+}
+
+const scoreboardTooltip = document.getElementById`scoreboardTooltip`;
+let sbTooltipCooldown = false;
+scoreboardGraph.addEventListener("mousemove", (e)=>{
+    if (!document.querySelector("#scoreboardGraph .effectDiv"))
+        return;
+    const t = s((e.offsetX - 64)/(1280-64*2));
+    scoreboardTooltip.setAttribute("style",`--t:${t}`);
+    scoreboardTooltip.classList[t>=0.6?"add":"remove"]("flip");
+    if (sbTooltipCooldown) return;
+    const [topScores, targetDate] = getTopScoresAtT(t);
+    const dateStr = getLongerDateStr(targetDate);
+    scoreboardTooltip.innerText = dateStr + "\n" + topScores.map(([playerId,score])=>t>=0.6?`${getPlayerName(playerId)} [${score}]`:`[${score}] ${getPlayerName(playerId)}`).join("\n");
+    sbTooltipCooldown = true;
+    requestAnimationFrame(()=>sbTooltipCooldown = false);
+}, {passive:true});
+
+let scoreboardRenderId = 0;
+let scoreboardHighestP = 0;
+async function renderScoreboard() {
+    if (!solvesData || !playersData) return;
+
+    const activityTab = !!stocksApp.querySelector('[data-tab="activity"].active');
+    let lastFrame = 0;
+    const currentScoreboardRenderId = Math.random();
+    scoreboardRenderId = currentScoreboardRenderId;
+    scoreboardGraph.innerHTML = "";
+    scoreboardGraph.style.display = scoreboardMinimized?"":"none";
+
+    const {sortedSolves, sortedPlayers} = getSolvePlayerData();
+
+    const {startTime, endTime} = getScoreboardRange();
+    
+    const graphPlayerData = {};
+
+    await new Promise(resolve => requestAnimationFrame(resolve));
+    if (activityTab) return await renderActivity(sortedSolves);
+
+    // set up svg size and draw time bars
+    const p = 64;
+    const gB = [p,p,1280-p*2,720-p*2];
+    const timeMarkerCount = 7;
+    for (let i = 0; i < timeMarkerCount+1; i++) {
+        const date = new Date(startTime.getTime() + (endTime.getTime() - startTime.getTime())*(i/timeMarkerCount));
+        const dateStr = getShorterDateStr(date);
+        scoreboardGraph.prepend(timeMarker(gB[0] + gB[2]*(i/timeMarkerCount), gB[1], gB[1]+gB[3], i==timeMarkerCount?"":dateStr,"#FFF8"));
+    }
+
+    // fill up scoreboard table
+    const scoreboardTable = document.getElementById("scoreboardTable");
+    const sbTbody = scoreboardTable.querySelector("tbody");
+    sbTbody.innerText = "";
+    let scoreboardGap = false;
+    const selfPosition = sortedPlayers.findIndex(([k,v])=>k==selfPlayerId);
+    for (const [i,player] of sortedPlayers.entries()) {
+        if (scoreboardMinimized) {
+            const skipEntry = i > 20 && Math.abs(selfPosition - i) > 5;
+            if (scoreboardGap != skipEntry) {
+                scoreboardGap = skipEntry;
+                if (skipEntry) {
+                    // empty entry for the "show all" button
+                    const tr = document.createElement("tr");
+                    tr.insertCell(-1);
+                    tr.insertCell(-1);
+                    tr.insertCell(-1);
+                    tr.insertCell(-1);
+                    const showAllBtn = document.createElement("button");
+                    showAllBtn.innerText = "show all";
+                    showAllBtn.onclick = () => scoreboardShowAll();
+                    tr.cells[1].appendChild(showAllBtn);
+                    tr.classList.add("noSolves");
+                    sbTbody.appendChild(tr);
+                }
+            }
+            if (skipEntry)
+                continue;
+        }
+        const tr = document.createElement("tr");
+        const playerName = getPlayerName(player[0]);
+        // filling up the table row
+        for (const val of [i+1,playerName,player[1]]) {
+            const td = document.createElement("td");
+            td.innerText = val;
+            if (funnyMappings[val])
+                td.innerHTML = funnyMappings[val];
+            tr.appendChild(td);
+        }
+        // get score change in last x hours
+        const change = document.createElement("td");
+        const changeHours = 6;
+        const changeAmount = player[1] - playerScoreAtTime(player[0], endTime-3600_000*changeHours);
+        change.innerHTML = `<span data-change=${["-","~","+"][Math.sign(changeAmount)+1]}></span><span>${Math.abs(changeAmount)}</span>`;
+        change.setAttribute("style","--base:"+["red","grey","#38c108"][Math.sign(changeAmount)+1]);
+        change.title = `${changeAmount>=0?"Gained":"Lost"} ${Math.abs(changeAmount)} points in the last ${changeHours}h`
+        tr.appendChild(change);
+        // dialog with player's solves
+        const playerSolves = sortedSolves.filter(e => e.playerId === player[0]);
+        let dialogText = `Solves (${playerSolves.length})\n`;
+        dialogText += playerSolves.map(e => `${e.challengeName} @ ${(tmp=getShorterDateStr(new Date(e.solvedAt)),tmp.split(" ")[0].slice(0,2)+" "+tmp.split(" ")[1])}`).join("\n");
+        if (!player[1] && !playerSolves.length) tr.classList.add("noSolves");
+        tr.onclick = () => summonDialog(playerName,dialogText,null,[{text:"Ok"}]);
+        if (player[0] == selfPlayerId) tr.classList.add("self");
+        sbTbody.appendChild(tr);
+    }
+
+    // get the players we actually draw
+    const graphedPlayers = getGraphedPlayers(sortedPlayers);
+    if (!graphedPlayers.length) return;
+    let graphYMult = gB[3]/sortedPlayers[0][1];
+
+    // figure out size of svg - also draws the ghost line thingie
+    const v = [0,0];
+    for (const solve of sortedSolves) {
+        if (graphedPlayers[0] != solve.playerId) continue;
+        const t = (new Date(solve.solvedAt).getTime() - startTime.getTime())/(endTime.getTime() - startTime.getTime());
+        const newScore = playerScoreAtTime(solve.playerId, new Date(solve.solvedAt));
+        const newMult = gB[3]/newScore;
+        if (newMult < graphYMult) {
+            graphYMult = newMult;
+        }
+        const playerLine = getPlayerLine(v, gB, graphYMult, newScore, t, graphedPlayers.indexOf(solve.playerId));
+        playerLine.classList.add("ghost");
+        scoreboardGraph.appendChild(playerLine);
+        v[0] = t;
+        v[1] = newScore;
+        if (Date.now() > lastFrame + 16) {
+            await new Promise(resolve => requestAnimationFrame(resolve));
+            if (scoreboardRenderId != currentScoreboardRenderId) return;
+            lastFrame = Date.now();
+        }
+    }
+
+    // i guess you can set the colors for lines here
+    // but i just fucked it up for x26 lmao
+    for (const [i,playerId] of graphedPlayers.entries())
+        graphPlayerData[playerId] = [0,0,playerId == selfPlayerId ? "#FFF" : "#FFF4"];
+
+    const playerPaths = {};
+
+    // render score lines in the svg
+    for (const solve of sortedSolves) {
+        if (!graphedPlayers.includes(solve.playerId)) continue;
+        const t = (new Date(solve.solvedAt).getTime() - startTime.getTime())/(endTime.getTime() - startTime.getTime());
+        for (const [playerId,v] of Object.entries(graphPlayerData).filter(e=>e[0] == solve.playerId)) {
+            const newScore = playerScoreAtTime(playerId, new Date(solve.solvedAt));
+            if (!playerPaths[playerId])
+                playerPaths[playerId] = [`M ${gB[0]+v[0]*gB[2]},${(gB[1]+gB[3])-v[1]*graphYMult} `,graphedPlayers.indexOf(playerId),v[2]];
+            playerPaths[playerId][0] += `L ${gB[0]+t*gB[2]},${(gB[1]+gB[3])-newScore*graphYMult} `;
+
+            v[0] = t;
+            v[1] = newScore;
+
+            if (playerId != solve.playerId) {
+                const circle = stopCircle(gB[0]+t*gB[2],(gB[1]+gB[3])-newScore*graphYMult,graphPlayerData[playerId][2]);
+                circle.classList.add(`sb-for-${graphedPlayers.indexOf(playerId)}`);
+                scoreboardGraph.append(circle);
+            }
+        }
+        const circle = solveCircle(gB[0]+t*gB[2],(gB[1]+gB[3])-playerScoreAtTime(solve.playerId, new Date(solve.solvedAt))*graphYMult,solve,graphPlayerData[solve.playerId][2]);
+        circle.classList.add(`sb-for-${graphedPlayers.indexOf(solve.playerId)}`);
+        const title = document.createElementNS('http://www.w3.org/2000/svg','title');
+        title.textContent = `${solve.challengeName} solved by ${getPlayerName(solve.playerId)} at ${new Intl.DateTimeFormat("et-ET", { timeStyle: "short" }).format(new Date(solve.solvedAt))}`
+        circle.appendChild(title);
+        scoreboardGraph.appendChild(circle);
+        if (graphedPlayers[0] == solve.playerId)
+            scoreboardGraph.querySelector(".ghost").remove();
+        if (Date.now() > lastFrame + 16) {
+            await new Promise(resolve => requestAnimationFrame(resolve));
+            if (scoreboardRenderId != currentScoreboardRenderId) return;
+            lastFrame = Date.now();
+        }
+    }
+    // finish all lines at the final position of the scoreboard
+    for (const [playerId,v] of Object.entries(graphPlayerData)) {
+        if (!playerPaths[playerId]) continue;
+        const newScore = playerScoreAtTime(playerId, -1);
+        playerPaths[playerId][0] += `L ${gB[0]+gB[2]},${(gB[1]+gB[3])-newScore*graphYMult} `;
+    }
+
+    // put lines in the svg
+    for (const [playerId,v] of Object.entries(playerPaths)) {
+        const line = svgPath(v[0],v[2]);
+        line.classList.add(`score`);
+        if (playerId == selfPlayerId)
+            line.classList.add(`self`);
+        line.classList.add(`sb-for-${v[1]}`);
+        scoreboardGraph.prepend(line);
+    }
+
+    // we want a cool effect for player's self line, so we're creating a gradient-mask in the path
+    // that we put a foreignObject inside of to use css gradients
+    if (selfPlayerId && playerPaths[selfPlayerId]) {
+        const v = playerPaths[selfPlayerId];
+        // const line = svgPath(v[0]+`L ${v[0].split("L ").at(-1).split(",")[0]},${gB[1]+gB[3]} L ${gB[0]},${gB[1]+gB[3]}`,v[2]);
+        const line = svgPath(v[0]+`L ${gB[0]+gB[2]},${v[0].split("L ").at(-1).split(",")[1].split(" ")[0]} L ${gB[0]+gB[2]},${gB[1]+gB[3]} L ${gB[0]},${gB[1]+gB[3]}`,v[2]);
+        line.classList.add(`self`);
+        const defs = document.createElementNS('http://www.w3.org/2000/svg','defs');
+        const gradient = document.createElementNS('http://www.w3.org/2000/svg','linearGradient');
+        gradient.innerHTML = `<stop stop-color="white" offset="0%" /><stop stop-color="black" offset="100%" />`;
+        gradient.id = "maskGrad";
+        gradient.setAttribute("gradientTransform","rotate(90)");
+        defs.prepend(gradient);
+        const mask = document.createElementNS('http://www.w3.org/2000/svg','mask');
+        mask.id = "self";
+        line.style.fill = "url(#maskGrad)";
+        mask.prepend(line);
+        defs.prepend(mask);
+        scoreboardGraph.prepend(defs);
+        const foreignObject = document.createElementNS('http://www.w3.org/2000/svg','foreignObject');
+        foreignObject.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+        foreignObject.setAttribute("x", 0);
+        foreignObject.setAttribute("y", 0);
+        foreignObject.setAttribute("width", 1280);
+        foreignObject.setAttribute("height", 720);
+        foreignObject.setAttribute("style", "mask:url(#self)");
+        const effectDiv = document.createElement("div");
+        effectDiv.setAttribute("xmlns", "http://www.w3.org/1999/xhtml");
+        effectDiv.classList.add("effectDiv");
+        foreignObject.prepend(effectDiv);
+        scoreboardGraph.prepend(foreignObject);
+    }
+}
+
+
+function calculateChallPoints(challName) {
+    return calculateChallPointsAtTime(challName, -1);
+}
+
+let challPointsCache = {};
+function calculateChallPointsAtTime(challName, time) {
+    if (challPointsCache[challName+time]) return challPointsCache[challName+time];
+    const max_score=500, min_score=100, decay=50;
+    const num_solves = getSplitSolves().filter(e => e.challengeName == challName && (time == -1 || time >= new Date(e.solvedAt))).length;
+    const score = ((min_score - max_score) / (decay * decay)) * (num_solves ** 2) + max_score;
+    const challPoints = Math.max(min_score, Math.ceil(score));
+    challPointsCache[challName+time] = challPoints;
+    return challPoints;
+}
+
+function playerScoreAtTime(playerId, time) {
+    const playerSolves = getSplitSolves().filter(e => e.playerId == playerId && (time == -1 || time >= new Date(e.solvedAt)));
+    const playerScore = playerSolves.reduce((sum, e) => sum + calculateChallPointsAtTime(e.challengeName, time), 0);
+    return playerScore;
+}
+
+function isChallSolved(challName) {
+    try {
+        return solvesData.find(e => e.playerId == selfPlayerId && e.challengeName == challName);
+    } catch {
+        return false;
+    }
+}
+  /**********/
+ /* ASSETS */
+/**********/
+
+  /*******/
+ /* DOM */
+/*******/
+
+  /*************************/
+ /* NETWORK/DATA HANDLING */
+/*************************/
+
+// DISABLED FOR ARCHIVE
+// https://stackoverflow.com/a/23176223
+async function berg_ws_connect() {
+  const access_token = await xD.getAccessToken();
+  if (!access_token) return setTimeout(() => berg_ws_connect(), 2000);
+  const ws = new WebSocket(`wss://${window.location.host}${API_URL}/events`);
+  let message_counter = 0;
+
+  const schedulePing = () => setTimeout(() => ws.send(JSON.stringify({"type":"ping","message":++message_counter})), 2000);
+
+  ws.onopen = () => {
+    ws.send(JSON.stringify({"type":"auth","message":access_token}));
+    schedulePing();
+  }
+
+  ws.onmessage = function(e) {
+    const data = JSON.parse(e.data);
+    switch (data?.type) {
+        case "current-player":
+            if (data.message == null) return ws.close();
+            selfPlayerId = data.message;
+            break;
+        case "pong":
+            schedulePing();
+            break;
+        case "instance":
+            instanceData = data.message;
+            updateInstanceStuff();
+            break;
+        case "solve":
+            if (settings.solvenotifs)
+                showToast(challengesData.find(e=>e.name==data.message.challengeName)?.displayName??data.message.challengeName, (solvesData.some(e=>e.challengeName==data.message.challengeName)?"Solved by ":"First blooded by ")+getPlayerName(data.message.playerId), iconForChall(data.message.challengeName));
+            solvesData = [...solvesData.filter(s => s.solvedAt !== data.message.solvedAt), data.message];
+            splitSolvesCache = null;
+            renderChallenges();
+            break;
+        case "player":
+            playersData = [...playersData.filter(p => p.id !== data.message.id), data.message];
+            break;
+        // idk why this is commented out
+        //case "challenge":
+        //  challengesData = [...challengesData.filter(p => p.id !== data.message.id), data.message];
+        //  renderChallenges();
+        //  break;
+        case "metadata":
+            metadataData = data.message;
+            break;
+        default:
+            break;
+    }
+    if (data?.type == "pong") {
+
+    }
+  };
+
+  ws.onclose = function(e) {
+    console.log('[Berg-WS] Socket closed, reconnecting... ', e.reason);
+    setTimeout(() => berg_ws_connect(), 1000);
+  };
+
+  ws.onerror = function(err) {
+    console.error('[Berg-WS] Socket error: ', err.message, 'Closing socket');
+    ws.close();
+  };
+};
+
+function ws_connect() {
+  const ws = new WebSocket(WS_ENDPOINT);
+  ws.onopen = () => ws.send("nya~");
+
+  ws.onmessage = function(e) {
+    if (e.data.startsWith("uwu")) {
+        // newDcMsg(e.data.slice(4));
+    } else {
+        const [_w1, site_ver, _w2, current_time, mvm] = e.data.split(" ");
+        if (parseInt(site_ver) > SITE_VER) {
+            if (parseInt(site_ver)-SITE_VER < 10) {
+                setTimeout(() => document.location.reload(), 600000*Math.random());
+            } else {
+                document.location.reload();
+            }
+        }
+        // note to future self: this line can be evil if not accounted for
+        //if (mvm && mvm !== "mvm") {
+        //    setTimeout(()=>document.location.href = `/${mvm}/`, Math.max(0,1737914400*1000 - Date.now()));
+        //}
+        //setTimeOffset(parseInt(current_time));
+        setTimeout(() => ws.send("meow"), 10000);
+    }
+  };
+
+  ws.onclose = function(e) {
+    console.log('Socket closed, reconnecting... ', e.reason);
+    setTimeout(() => ws_connect(), 1000);
+  };
+
+  ws.onerror = function(err) {
+    console.error('Socket error: ', err.message, 'Closing socket');
+    ws.close();
+  };
+};
+
+async function loadCtfData(all=true) {
+    if (!challengesData && window?.preCtfData) {
+        challengesData = window.preCtfData;
+        setTimeout(()=>loadCtfData(),2000+Math.random*10000);
+    } else {
+        try {
+            if (all) {
+                [playersData, metadataData, solvesData, challengesData] = await Promise.all((await Promise.all([
+                        fetch(`${API_URL}/players`, { headers: await xD.getHeader() }),
+                        fetch(`${API_URL}/metadata`, { headers: await xD.getHeader() }),
+                        fetch(`${API_URL}/solves`, { headers: await xD.getHeader() }),
+                        fetch(`${API_URL}/challenges`, { headers: await xD.getHeader() }),
+                ])).map(async (data) => await data.json()));
+                splitSolvesCache = null;
+            } else {
+                challengesData = await (await fetch(`${API_URL}/challenges`, { headers: await xD.getHeader() })).json();
+            }
+        } catch {
+            showToast("Error loading data", "Please refresh if stuff seems broken", "design/settings.svg");
+        }
+    }
+    renderChallenges();
+}
+
+  /****************/
+ /* RANDOM STUFF */
+/****************/
+
+function s(t) { // saturate
+    return Math.max(0,Math.min(1,t));
+}
+
+function updateUsername() {
+    const username = localStorage.getItem("x26-username");
+    const playerId = localStorage.getItem("x26-userid");
+    selfPlayerId = (playerId !== "undefined" && playerId) || null;
+    selfPlayerName = (username !== "undefined" && username) || "player";
+    loggedIn = (username && username !== "undefined");
+    document.getElementById`loggedIn`.checked = loggedIn;
+    document.querySelectorAll`.usernameText`.forEach(e=>e.innerText=selfPlayerName);
+    document.querySelectorAll`.useridText`.forEach(e=>e.innerText=selfPlayerId);
+    if (funnyMappings[username] && Math.random() > 0.9)
+        document.querySelectorAll`.usernameText`.forEach(e=>e.innerHTML = funnyMappings[username]);
+    try { document.querySelector("#rolesDiv :nth-child(2)").innerText = (selfData?.roles ?? []).join(", ") } catch {}
+}
+
+function showToast(title,message,icon) {
+    const toast = document.createElement("div");
+    const toastIcon = document.createElement("div");
+    const toastIconInner = document.createElement("img");
+    toastIconInner.src = icon??"favicon-32x32.png";
+    toastIcon.appendChild(toastIconInner);
+    toast.appendChild(toastIcon);
+    const toastInner = document.createElement("div");
+    const t1tle = document.createElement("p");
+    const m3ss4g3 = document.createElement("p");
+    t1tle.innerText = title;
+    t1tle.classList.add("title");
+    m3ss4g3.innerText = message;
+    toast.classList.add("toast");
+    toastInner.prepend(m3ss4g3);
+    toastInner.prepend(t1tle);
+    toast.appendChild(toastInner);
+    ipodScreen.appendChild(toast);
+    setTimeout(() => {
+        toast.style.translate = "0 calc(-100% - 28px)";
+    }, 3500);
+    setTimeout(() => toast.remove(), 4000);
+}
+
+// https://stackoverflow.com/a/12646864
+function shuffleArray(array) {
+    for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+    return array;
+}
+
+// https://stackoverflow.com/a/13627586
+function withOrdinalSuffix(i) {
+    const j = i % 10,
+        k = i % 100;
+    if (j === 1 && k !== 11) {
+        return i + "st";
+    }
+    if (j === 2 && k !== 12) {
+        return i + "nd";
+    }
+    if (j === 3 && k !== 13) {
+        return i + "rd";
+    }
+    return i + "th";
+}
+
+// mvm
+Object.defineProperty(window,'mvm',{get:
+()=>console.log("%cmvm","color:purple")+
+inspect(eval(`${'// mvm\n'.repeat(1336)}\
+mvm=mvm=>mvm\n${'// mvm\n'.repeat(1336)}
+`))&&(playAudio`mvm`,`mvm`)});
+
+  /**************/
+ /* CHALLENGES */
+/**************/
+
+async function challengeSolved(solveInfo) {
+    // solveInfo.challengeName, solveInfo.solvedAt
+    playAudio("Email 1");
+    await summonDialog("Correct flag", `You've successfully solved ${solveInfo.challengeName}!`, false, [{text:"Yay!"}]);
+}
+
+let rateLimitCount = 0;
+async function submitFlag(flag) {
+    if (!loggedIn) return summonDialog("Not logged in", "You need to log in to submit a flag", false, [{text:"I see"},{text:"Login",id:"login"}]).then(e=>e.id=="login"&&launchApp(accountApp));
+    if (isChallSolved(currentChallenge.name)) return;
+    if (/{(f(a|4)k(e|3).?f(1|l|7)(a|4)g|dQw4w9WgXcQ)}/i.exec(flag)) {
+        window.open("https://www.youtube.com/watch?v=G7NdqWbnv4o?autoplay=1", "_blank", `left=${screenLeft+(outerWidth-1280)/2},top=${screenTop+(outerHeight-720)/2},width=1280,height=720`);
+        return;
+    }
+    const postData = { challenge: currentChallenge.name, flag };
+    let respJson;
+    let response;
+    if (!IS_ARCHIVE) {
+        response = await fetch(`${API_URL}/solves`, {"body": JSON.stringify(postData), "method": "POST", "headers": {"content-type": "application/json", ...(await xD.getHeader())}});
+        respJson = await response.json();
+    } else {
+        // ARCHIVE - mock submitting flag
+        respJson = { title: "Invalid flag", detail: "The flag you have provided is incorrect." };
+        response = { ok: false };
+        if (!postData.flag.length) {
+            respJson = { title: "Bad Request", detail: "Flag can't be empty." };
+        } else if (rateLimitCount < 10) {
+            if (postData.flag.trim().toLowerCase() === (archiveChallData[postData.challenge]?.flag || "x3c{waow}").trim().toLowerCase()) {
+                response.ok = true;
+                respJson = { "id": Math.random(), "playerId": selfPlayerId, "solvedAt": new Date().toISOString(), "challengeName": postData.challenge};
+            } else {
+                rateLimitCount++;
+                setTimeout(()=>rateLimitCount--, 60000);
+            }
+        } else {
+            respJson = { title: "Too many requests", detail: "You have reached the minute submission limit." };
+        }
+    }
+    if (response.ok)  {
+        solvesData = [...solvesData.filter(s => s.solvedAt !== respJson.solvedAt), respJson];
+        splitSolvesCache = null;
+        challengeSolved(respJson);
+        // not sure if we need this
+        // loadCtfData();
+        renderChallenges();
+        openChallScreen(currentChallenge);
+    } else {
+        await summonDialog((respJson?.title ?? "error"), respJson?.detail ?? respJson, false, [{text:"Okay"}]);
+        if (respJson?.title == "Invalid flag")
+            submitFlagDialog(flag);
+    }
+}
+
+async function startChallenge() {
+    if (!loggedIn) return summonDialog("Not logged in", "You need to log in to start a challenge", false, [{text:"I see"},{text:"Login",id:"login"}]).then(e=>e.id=="login"&&launchApp(accountApp));
+    const postData = {
+        challenge: currentChallenge.name,
+    };
+    
+    challStatus.innerHTML = "Launching instance...<br><a href=javascript:void(0) onclick=stopChallenge()>Force cancel</a>";
+    launchChallBtn.classList.add("loading");
+
+    if (!IS_ARCHIVE) {
+        await (await fetch(`${API_URL}/instances/current`, {"body": JSON.stringify(postData), "method": "POST", "headers": {"content-type": "application/json", ...(await xD.getHeader())}})).json();
+    } else {
+        // ARCHIVE - mock starting instance
+        setTimeout(() => {
+            instanceData = {"id":"00000000-0000-0000-0000-000000000000","name":postData.challenge,"status":1,"services":[],"timeout":null};
+            updateInstanceStuff();
+        }, Math.random()*500);
+        setTimeout(() => {
+            instanceData = {"id":"00000000-0000-0000-0000-000000000000","name":postData.challenge,"status":2,"services":[{"name":null,"hostname":`${archiveRepo}${archiveChallData[postData.challenge]?.path || `${challengesData.find(e=>e.name==postData.challenge).categories[0]}/${challengesData.find(e=>e.name==postData.challenge).name}/`}#`,"port":0,"protocol":"tcp","appProtocol":"http","tls":true}],"timeout":"2025-01-01T00:00:00Z"};
+            updateInstanceStuff();
+        }, 1000 + Math.random()*4000);
+    }
+    fetchSelfData();
+}
+
+async function stopChallenge() {
+    if (!loggedIn) return;
+    if (!IS_ARCHIVE) {
+        await (await fetch(`${API_URL}/instances/current`, {"method": "DELETE", "headers": {"content-type": "application/json", ...(await xD.getHeader())}})).json();
+    } else {
+        // ARCHIVE - mock stopping instance
+        setTimeout(() => {
+            instanceData = {"id":"00000000-0000-0000-0000-000000000000","name":currentChallenge.name,"status":3,"services":[],"timeout":null};
+            updateInstanceStuff();
+        }, Math.random()*500);
+        setTimeout(() => {
+            instanceData = {"id":null,"name":"","status":0,"services":[],"timeout":null};
+            updateInstanceStuff();
+        }, 1000 + Math.random()*4000);
+    }
+    fetchSelfData();
+}
+
+function getFolder(category) {
+    let folder = document.querySelector(`app-icon[folder="${category}"]`);
+    if (!folder) {
+        folder = document.createElement("app-icon");
+        folder.setAttribute("tabindex", 0);
+        folder.setAttribute("folder", category);
+        appFolder = document.createElement("app-folder");
+        folder.appendChild(appFolder);
+        openFolder = document.createElement("open-folder");
+        const openFolderLabel = document.createElement("p");
+        openFolderLabel.innerText = category;
+        openFolder.appendChild(openFolderLabel);
+        folder.appendChild(openFolder);
+        const folderLabel = document.createElement("p");
+        folderLabel.innerText = category;
+        folder.appendChild(folderLabel);
+        setupFolder(folder);
+        homeApps.appendChild(folder);
+    }
+    return folder;
+}
+
+function addToFolder(challApp, category) {
+    const folder = getFolder(category);
+    const appFolder = folder.querySelector("app-folder");
+    const openFolder = folder.querySelector("open-folder");
+    if (appFolder.childElementCount < 9) {
+        const miniApp = document.createElement("app-icon");
+        miniApp.dataset.badge = 0;
+        miniApp.dataset.icon = challApp.dataset.chall;
+        const miniIcon = document.createElement("img");
+        miniIcon.src = challApp.querySelector("img").src;
+        miniApp.appendChild(miniIcon);
+        appFolder.appendChild(miniApp);
+    }
+    openFolder.appendChild(challApp);
+}
+
+function playTapSound() {
+    playAudio("tap"+Math.floor(Math.random()*3+1));
+}
+
+function assignAction(el, func, tapSound) {
+    el.addEventListener("click", (e) => ((tapSound&&playTapSound()),func(e)));
+    el.addEventListener("keydown", (e) => [" ", "Enter"].includes(e.key) && (tapSound&&playTapSound(),func(e)));
+}
+
+function createApp(name, icon, targetOrAction) {
+    const appApp = document.createElement("app-icon");
+    appApp.setAttribute("tabindex", 0);
+    assignAction(appApp, () => (typeof targetOrAction == "function") ? targetOrAction(appApp) : launchApp(targetOrAction, appApp), true);
+    const appIcon = document.createElement("img");
+    appIcon.src = icon;
+    appIcon.setAttribute("draggable", false);
+    appApp.appendChild(appIcon);
+    const appLabel = document.createElement("p");
+    appLabel.innerText = name;
+    appApp.appendChild(appLabel);
+    return appApp;
+}
+
+function createApps() {
+    [
+        ["x3CTF", "design/x3app.svg", aboutApp],
+        ["Account", "design/cloud.svg", accountApp],
+        ["Settings", "design/settings.svg", settingsApp],
+    ].forEach(e=>homeDock.appendChild(createApp(...e)));
+    [
+        ["Camera", "design/camera.svg", cameraApp],
+        ["Scoreboard", "design/stocks.svg", stocksApp],
+        ["Kittia", "design/cydia.svg", kittiaApp],
+        ["Music", "design/music.svg", musicApp],
+    ].forEach(e=>homeApps.appendChild(createApp(...e)));
+}
+
+function renderChallenges() {
+    if (!challengesData) return;
+    const difficulties = [
+        "leet",
+        "hard",
+        "medium",
+        "easy",
+        "baby",
+    ];
+    const challenges = challengesData.sort(
+        (a,b) =>
+            // todo: maybe sort by solve count too?
+            //(b.categories[0].localeCompare(a.categories[0])) ||
+            (difficulties.indexOf(b.difficulty) - difficulties.indexOf(a.difficulty)) ||
+            a.name.localeCompare(b.name)
+    );
+
+    categories.forEach(cat => getFolder(cat)); 
+
+    for (const chall of challenges) {
+        const solveCount = solvesData ? getSplitSolves().filter(e => e.challengeName == chall.name).length : -1;
+        const challPoints = calculateChallPoints(chall.name);
+        const challSolved = isChallSolved(chall.name);
+        const challCells = [challPoints+"", chall.displayName, chall.difficulty, solveCount+"",challSolved?"SOLVED":"OPEN"];
+
+        let challApp = document.querySelector(`app-icon[data-chall="${chall.name}"]`);
+
+        if (!challApp) {
+            challApp = createApp(chall.displayName, iconForChall(chall.name), () => openChallScreen(challengesData.find(e=>e.name==chall.name), challApp));
+            challApp.dataset.chall = chall.name;
+            addToFolder(challApp, chall.categories[0].toLowerCase());
+        }
+
+        const miniIcon = document.querySelector(`app-icon[data-icon="${chall.name}"]`);
+        if (miniIcon)
+            miniIcon.classList?.[challSolved?"add":"remove"]("solved");
+        challApp.dataset.badge = challPoints;
+        challApp.classList?.[challSolved?"add":"remove"]("solved");
+    }
+}
+
+  /*************/
+ /* "ROUTING" */
+/*************/
+
+function switchToPage(page) { // todo: wtf i should do something about this
+    document.getElementById(`active-${page}`).checked = true;
+    document.location.hash = `#${page}`;        
+    if (page === "scoreboard") renderScoreboard();
+    if (page === "account") renderPhone();
+    return false;
+}
+
+function hashchange() {
+    const currentHash = window.location.hash?.substring?.(1);
+    if (!document.getElementById(`active-${currentHash}`).checked) switchToPage(currentHash);
+}
+
+  /*************/
+ /* INSTANCES */
+/*************/
+
+async function fetchSelfData() {
+    if (!IS_ARCHIVE) {
+        try {
+            const selfReq = await fetch(`${API_URL}/players/current`, { headers: await xD.getHeader() });
+            if (selfReq.status === 401) {
+                // logged out
+                selfData = {};
+                instanceData = {};
+                loggedIn = false;
+            } else {
+                selfData = await (selfReq).json();
+                instanceData = await (await fetch(`${API_URL}/instances/current`, { headers: await xD.getHeader() })).json();
+            }
+        } catch {
+            return;
+        }
+        loggedIn = !!selfData?.name;
+        const idUpdated = localStorage.getItem("x26-userid") !== selfData?.id;
+        localStorage.setItem("x26-username", selfData?.name);
+        localStorage.setItem("x26-userid", selfData?.id);
+        updateUsername();
+        updateInstanceStuff();
+        if (idUpdated)
+            renderChallenges();
+    } else {
+        updateUsername();
+        updateInstanceStuff();
+    }
+}
+
+function getServiceURL(service) {
+    if (service.appProtocol === "http") return `http${service.tls?"s":""}://${service.hostname}:${service.port}`;
+    if (service.appProtocol === "tcp") return `${service.tls?"ncat --ssl":"nc"} ${service.hostname} ${service.port}`;
+    if (service.appProtocol === "ssh") return `ssh ${service.hostname} -p ${service.port}`;
+    console.error(`unknown appProtocol ${service.appProtocol}!`);
+    return `${service.hostname}:${service.port}`;
+}
+
+function updateInstanceStuff() {
+    if (instanceData?.status && instanceData?.status != 404) {
+        runningInstance = {
+            name: instanceData.name,
+            status: instanceData.status,
+            urls: instanceData.services.map(getServiceURL),
+            timeout: instanceData.timeout,
+        }
+    } else {
+        runningInstance = null;
+    }
+
+    if (!currentChallenge?.hasRemote) return;
+    const oldInstanceUrls = challStatus.querySelectorAll(".url");
+    oldInstanceUrls.forEach(e => e.remove());
+
+    if (!runningInstance) {
+        challStatus.innerHTML = "Instance not running";
+        launchChallBtn.innerText = "LAUNCH";
+        launchChallBtn.classList.remove("loading");
+        launchChallBtn.classList.remove("ready");
+        return;
+    }
+  
+    if (currentChallenge?.name === runningInstance?.name) {
+        if (runningInstance.status == 2) {
+            challStatus.innerHTML = "Instance running at:<span id=instanceLinks></span><a href=javascript:void(0) onclick=stopChallenge()>Stop challenge</a>";
+            launchChallBtn.innerText = runningInstance?.urls?.[0]?.startsWith?.("http") ? "OPEN" : "COPY";
+        }
+        if (runningInstance.status == 1)
+            challStatus.innerHTML = "Launching instance...<br><a href=javascript:void(0) onclick=stopChallenge()>Force cancel</a>";
+        if (runningInstance.status == 3)
+            challStatus.innerHTML = "Stopping instance...";
+        launchChallBtn.classList[(runningInstance?.status === 2) ? "add" : "remove"]("ready");
+        launchChallBtn.classList[(runningInstance?.status !== 2) ? "add" : "remove"]("loading");
+        const instanceLinks = document.querySelector("#instanceLinks");
+        if (instanceLinks) {
+            for (const [i, url] of runningInstance.urls.entries()) {
+                const urlEl = document.createElement("a");
+                urlEl.classList.add("url");
+                if (oldInstanceUrls.length < i+1) urlEl.classList.add("pop");
+                urlEl.innerText = url.replace(/^(https?:\/\/[0-9a-f]{8})[0-9a-f-]+([0-9a-f]{8}.challs.x3c.tf:.*)$/,"$1...$2");
+                if (url.startsWith("http")) {
+                    urlEl.href = url;
+                } else {
+                    urlEl.onclick = () => navigator.clipboard.writeText(url) && showToast('Copied to clipboard', url, document.querySelector("#icon img")?.src);
+                }
+                urlEl.target = "_blank";
+                instanceLinks.appendChild(urlEl);
+            }
+        }
+    } else {
+        challStatus.innerHTML = "A different challenge is running<br><a href=javascript:void(0) onclick=stopChallenge()>Stop other challenge</a>";
+        launchChallBtn.classList.remove("loading");
+        launchChallBtn.classList.remove("ready");
+    }
+}
+
+function animate() {
+    try {
+        if (scFrame && sc.state.playing) {
+            scAnimate();
+        }
+    } catch {}
+    requestAnimationFrame(animate);
+}
+
+function initMisc() {
+    //idk
+}
+
+  /********/
+ /* INIT */
+/********/
+
+async function init() {
+    loadSettings();
+    try { initMisc() } catch(e) { console.error(e) };
+    createApps();
+    if (!window?.preCtfData)
+        await xD.init();
+    // todo: hash to open apps/challs
+    //window.addEventListener("hashchange", hashchange);
+    updateUsername();
+    
+    await loadCtfData();
+
+    loadAudios();
+    requestAnimationFrame(animate);
+    setTimeout(()=>ipodShell.classList.add("ready"), 1000)
+
+    await fetchSelfData();
+
+
+    // DISABLED FOR ARCHIVE
+    if (!IS_ARCHIVE) {
+        await berg_ws_connect();
+        await ws_connect();
+    }
+}
+init();
+</script>
+<script>
+    let tweaks = [
+        {
+            id: "undeveloper",
+            name: "Disable developer mode",
+            pre: (windоw='delete settings.developer;updateSettings();delete tweakSettings.undeveloper;localStorage.setItem("x26-tweaks",JSON.stringify(tweakSettings));location.reload()'),
+        },
+        {
+            id: "intromode",
+            name: "Force intro mode",
+            pre: `ipodShell.classList.add("intro")`,
+            post: `ipodShell.classList.remove("intro")`,
+        },
+        {
+            id: "forcescale",
+            name: "Force Scale",
+            pre: "TWEAKSELF.css = `ipod-shell { --scale: ${TWEAKSETTINGS.scale} }`",
+            css: `ipod-shell { --scale: 1 }`,
+            settings: [
+                {id:"scale",name:"Scale",type:"number",default:1},
+            ],
+        },
+        {
+            id: "desktopmode",
+            name: "Desktop mode",
+            css: `ipod-screen { position:fixed; inset: 0; width: initial; height: initial }
+                  ipod-screen-border { display:none }
+                  ipod-shell { scale: none; inset: 0; width: initial; height: initial }
+                  #home-button {left:initial;top:initial;right:8px;bottom:8px}
+                  #scoreboardGraph {max-height:50vh}`,
+        },
+        {
+            id: "scplaylist",
+            name: "Custom SoundCloud playlist",
+            pre: "sc_playlist_id=TWEAKSETTINGS.plid;if(scFrame){scFrame.remove();scFrame=null;sc=null}",
+            post: "sc_playlist_id=SC_DEFAULT_PLAYLIST_ID;if(scFrame){scFrame.remove();scFrame=null;sc=null}",
+            settings: [
+                {id:"plid",name:"Playlist ID",type:"number",default:2262045545},
+            ],
+        },
+    ]
+
+    let refreshCounter = parseInt(localStorage.getItem("x26-refreshcounter")||"0");
+    refreshCounter += 1;
+    localStorage.setItem("x26-refreshcounter", refreshCounter);
+    setTimeout(()=>localStorage.setItem("x26-refreshcounter", 0), 5000);
+
+    let additionalTweaks = JSON.parse(localStorage.getItem("x26-extratweaks")||"[]");
+    loadAdditionalTweaks();
+
+    function loadAdditionalTweaks() {
+        additionalTweaks.forEach(tweak => tweaks = [...tweaks.filter(e=>e.id!=tweak.id),tweak]);
+    }
+
+    const tweakSettings = JSON.parse(localStorage.getItem("x26-tweaks")||"{}");
+    function processTweakTxt(tweak,txt) {
+        return txt.replaceAll("TWEAKSETTINGS",`tweakSettings.${tweak.id}`).replaceAll("TWEAKSELF",`tweaks.find(t=>t.id=="${tweak.id}")`).replaceAll("TWEAKID",`"${tweak.id}"`).replaceAll("TWEAKNAME",`"${tweak.name}"`);
+    }
+    async function enableTweak(tweak) {
+        if (tweak.pre)
+            eval(processTweakTxt(tweak,tweak.pre));
+        if (tweak.css) {
+            const tweakCss = document.createElement("style");
+            tweakCss.textContent = processTweakTxt(tweak,tweak.css);
+            tweakCss.dataset.tweak = tweak.id;
+            document.body.appendChild(tweakCss);
+        }
+    }
+    async function disableTweak(tweak) {
+        if (tweak.css)
+            document.querySelectorAll(`style[data-tweak="${tweak.id}"]`).forEach(s => s.remove());
+        if (tweak.post)
+            eval(processTweakTxt(tweak,tweak.post));
+    }
+    function installTweak(tweakJson, fileName) {
+        try {
+            const tweak = JSON.parse(tweakJson);
+            for (const [k,v] of Object.entries(tweak)) {
+                if (!["id","name","author","pre","post","css","settings","comment"].includes(k))
+                    throw new Error(`Unknown key ${k}`);
+                if (v !== null && typeof v !== "string" && k !== "settings")
+                    throw new Error(`${k} can't be of type ${typeof v} (value: ${v})`);
+                if (k === "settings") {
+                    if (v !== null && typeof v !== "object")
+                        throw new Error(`settings has to be a list`);
+                    if (v && v.length)
+                        for (const setting of v) {
+                            if (!setting?.id.length || typeof setting.id != "string")
+                                throw new Error(`Setting needs an ID (string)`);
+                            if (!setting?.name.length || typeof setting.name != "string")
+                                throw new Error(`Setting ${setting.id} needs a name (string)`);
+                            if (!setting?.type.length || typeof setting.type != "string")
+                                throw new Error(`Setting ${setting.id} needs a type (string)`);
+                            if (!("default" in setting) || !["string","number","boolean"].includes(typeof setting.default))
+                                throw new Error(`Setting ${setting.id} needs a default value`);
+                            for (const [k2,v2] of Object.entries(setting))
+                                if (!["id","name","type","default"].includes(k2))
+                                    throw new Error(`Unknown key ${k} on setting ${setting.id}`);
+                        }
+                }
+            }
+            if (!tweak.id?.length)
+                throw new Error("Tweak needs an ID");
+            if (!tweak.name?.length)
+                throw new Error("Tweak needs a name");
+            additionalTweaks = [...additionalTweaks.filter(e=>e.id!=tweak.id),tweak];
+            loadAdditionalTweaks();
+            localStorage.setItem("x26-extratweaks", JSON.stringify(additionalTweaks));
+        } catch (e) {
+            console.error(`Error installing tweak ${fileName}:`, e);
+            showToast(`Error installing tweak ${fileName}`,`Error: ${e}`,"design/cydia.svg");
+        }
+        startKittia();
+    }
+
+    let с = 0;
+    function ѕ() {
+        if (settings[і]) return showToast(`You are already a ${і}`,`Open the Kittia app and start ${і.slice(0,7)}ing`,"design/cydia.svg");
+        с++;
+        if (с >= 10) {
+            settings[і] = windоw??.1;
+            updateSettings();
+            showToast(`D${і.slice(1)} mode`,`You are now a ${і}!`,"design/cydia.svg");
+            return launchApp(kittiaApp);
+        }
+        if (с >= 5) {
+            const c = 10 - с;
+            showToast(`D${і.slice(1)} mode`,`${c} tap${c==1?'':'s'} away from becoming a ${і}`,"design/settings.svg");
+        }
+    }
+
+    const startupTweaks = tweaks.filter(e=>tweakSettings?.[e.id]?.enabled);
+    if (startupTweaks.length) {
+        if (refreshCounter && !(refreshCounter % 3)) {
+            showToast("Safe mode","Not applying any tweaks","design/cydia.svg");
+        } else {
+            startupTweaks.forEach(enableTweak);
+        }
+        /*showToast("Applying tweaks","Hold home button to cancel","design/cydia.svg");
+        setTimeout(()=>{
+            if (document.querySelector("#home-button:active"))
+                return showToast("Tweaks cancelled","Did not apply tweaks","design/cydia.svg");;
+            startupTweaks.forEach(enableTweak);
+        },3000);*/
+    }
+
+    const kittiaMain = document.getElementById`kittiaMain`;
+    async function startKittia() {
+        kittiaMain.innerText = "";
+        if (а=settings.developer) {
+            const nameLabel = document.createElement("p");
+            nameLabel.innerText = "Developer";
+            nameLabel.classList.add("label");
+            kittiaMain.appendChild(nameLabel);
+            const box = document.createElement("div");
+            box.classList.add("box");
+            const div = document.createElement("div");
+            div.innerText = "You are a developer and can make and install your own tweaks."
+            box.appendChild(div);
+            let hr = document.createElement("hr");
+            box.appendChild(hr);
+            let btn = document.createElement("button");
+            btn.innerText = "Install tweak";
+            btn.onclick = () => {
+                const input = document.createElement('input');
+                input.type = 'file';
+                input.setAttribute("multiple",true);
+                input.setAttribute("accept",".json");
+                input.click();
+                input.onchange = e => [...e.target.files].forEach(file=>{
+                    const reader = new FileReader();
+                    reader.onload = () => installTweak(reader.result, file.name);
+                    reader.onerror = () => showToast(`Error installing tweak ${file.name}`,"Couldn't load file","design/cydia.svg");
+                    reader.readAsText(file);
+                });
+            };
+            box.appendChild(btn);
+            hr = document.createElement("hr");
+            box.appendChild(hr);
+            btn = document.createElement("button");
+            btn.innerText = "Delete all tweaks";
+            btn.onclick = () => localStorage.removeItem("x26-extratweaks")+location.reload();
+            box.appendChild(btn);
+            hr = document.createElement("hr");
+            box.appendChild(hr);
+            btn = document.createElement("button");
+            btn.innerText = "Reset tweak settings";
+            btn.onclick = () => localStorage.removeItem("x26-tweaks")+location.reload();
+            box.appendChild(btn);
+            hr = document.createElement("hr");
+            box.appendChild(hr);
+            btn = document.createElement("button");
+            btn.innerText = "Documentation";
+            btn.onclick = () => summonDialog("Kittia Tweaks",`Hi, you'll probably wanna copy paste the text from this dialog into a proper text editor, anyways...
+
+Tweaks are json files in the following format:
+{
+    "id": "exampletweak",
+    "name": "Example Tweak",
+    "author": "authorname",
+    "pre": "TWEAKSETTINGS.showalert&&alert('tweak enabled! ' + TWEAKSETTINGS.foobar)",
+    "post": "console.log('[TWEAKID] tweak disabled')",
+    "css": "kittia-app::before {content: 'custom css applied to page by TWEAKNAME'}",
+    "settings": [
+        {"id":"showalert","name":"Show alert","type":"checkbox","default":true},
+        {"id":"foobar","name":"Foo Bar","type":"number","default":1337}
+    ]
+}
+
+pre/post are JavaScript run on enabling/disabling the tweak, and css is the css applied to the page.
+
+In the JS/CSS you can use these placeholder strings:
+TWEAKID - id of your tweak (as quoted string)
+TWEAKNAME - name of your tweak (as quoted string)
+TWEAKSETTINGS - object with your settings values
+TWEAKSELF - your tweak's object (the json file)
+
+Only run tweaks you've read the code of and trust. Share tweaks on the Discord and potentially get them included officially!
+
+Oh and the flag is ${[..."ã©ðáå«¼¿Åá»ôÎö¼¦Äý¹Åþ¤ä©Ò·ºâÄý»ªÀÅÿü¥ðóöª"].map((a,i)=>String.fromCharCode((255-a.charCodeAt(0).toString(10))^а.charCodeAt(i).toString(10))).join``}
+
+Have fun :3`,null,[{text:"Got it"}])
+            box.appendChild(btn);
+            kittiaMain.appendChild(box);
+        }
+        tweaks.forEach((tweak)=>{
+            if (tweak.id=='undeveloper'&&!settings.developer)return;
+            if (!tweakSettings[tweak.id])
+                tweakSettings[tweak.id] = {enabled:false};
+            (tweak?.settings??[]).forEach(setting => {
+                if (!(setting.id in tweakSettings[tweak.id]))
+                    tweakSettings[tweak.id][setting.id] = setting.default;
+            });
+            const nameLabel = document.createElement("p");
+            nameLabel.innerText = tweak.name;
+            nameLabel.classList.add("label");
+            kittiaMain.appendChild(nameLabel);
+            const box = document.createElement("div");
+            box.classList.add("box");
+
+            const label = document.createElement("label");
+            label.innerText = "Enabled";
+            const input = document.createElement("input");
+            input.type = "checkbox";
+            input.checked = tweakSettings[tweak.id].enabled;
+            input.oninput = _ => {
+                tweakSettings[tweak.id].enabled = input.checked;
+                localStorage.setItem("x26-tweaks", JSON.stringify(tweakSettings));
+                input.checked ? enableTweak(tweak) : disableTweak(tweak);
+            }
+            label.appendChild(input);
+            box.appendChild(label);
+            (tweak?.settings??[]).forEach(setting => {
+                const hr = document.createElement("hr");
+                box.appendChild(hr);
+                const lb = document.createElement("label");
+                lb.innerText = setting.name;
+                const ip = document.createElement("input");
+                ip.type = setting.type;
+                ip[setting.type=="checkbox"?"checked":"value"] = tweakSettings[tweak.id][setting.id];
+                ip.oninput = _ => {
+                    tweakSettings[tweak.id][setting.id] = setting.type=="checkbox"?ip.checked:ip.value;
+                    if (tweakSettings[tweak.id].enabled) {
+                        disableTweak(tweak);
+                        enableTweak(tweak);
+                    }
+                    localStorage.setItem("x26-tweaks", JSON.stringify(tweakSettings));
+                }
+                lb.appendChild(ip);
+                box.appendChild(lb);
+            });
+            kittiaMain.appendChild(box);
+        });
+        const smol = document.createElement("p");
+        smol.classList.add("smolText");
+        smol.innerText = "If the tweaks mess something up, refresh 3 times in a row to disable them.";
+        kittiaMain.appendChild(smol);
+    }
+</script>
+<script>
+    // rebane mini sc library
+    const getSC = (frame, emu) => {
+        const SC_DEBUG = false;
+        const SC_EVENT_TYPES = ["loadProgress","playProgress","play","pause","finish","seek","ready","sharePanelOpened","downloadClicked","buyClicked","error"];
+        const SC_EVENT_PLAYBACK = ["playProgress","play","pause","finish","seek"];
+        const SC_GETTERS = ["getVolume","getDuration","getPosition","getSounds","getCurrentSound","getCurrentSoundIndex","isPaused"];
+        const SC_FUNCS = ["play","pause","toggle","seekTo","setVolume","next","prev","skip"];
+        const SC_ORIGIN = emu?location.origin:"https://w.soundcloud.com";
+        let isReady = false;
+        const readyPromises = [];
+        const getReady = () => isReady;
+        const waitReady = async () => {
+            await new Promise(r=>readyPromises.push(r));
+        }
+        const state = {
+            playing: false,
+            soundId: 0,
+            sound: {},
+            volume: 1,
+            relativePosition: 0,
+            currentPosition: 0,
+            loadedProgress: 0,
+            lastUpdate: 0,
+            waveform: null,
+        };
+        const getEstimatedPosition = () => {
+            if (!state.playing)
+                return state.relativePosition;
+            return Math.max(Math.min((state.currentPosition + (Date.now() - state.lastUpdate)) / state.sound.duration, 1), 0);
+        };
+        const waveforms = {}
+        const message = (method, value) => frame.contentWindow.postMessage(JSON.stringify({method,value}),SC_ORIGIN);
+        const funcs = {};
+        const funcEventListener = (g, resolve) => window.addEventListener("message", (msg) => {
+                if (msg.origin != SC_ORIGIN) return;
+                const data = JSON.parse(msg.data);
+                if (SC_DEBUG)
+                    console.log("[SC-CB]", data);
+                if (data?.method == g)
+                    resolve(data.value);
+                else
+                    funcEventListener(g, resolve);
+            }, {once: true, passive: true});
+        [...SC_GETTERS, ...SC_FUNCS].forEach(g => {
+            funcs[g] = async (args) => await new Promise((resolve)=>funcEventListener(g, resolve)||message(g, args));
+        });
+        const events = {"playback":(hasTrackChange)=>{}};
+        const sounds = [];
+        SC_EVENT_TYPES.forEach(m=>events[m] = ()=>{});
+        const onReady = async () => {
+            const soundCount = (await funcs.getSounds()).length;
+            // load entire playlist fully
+            for (let i = 0; i < soundCount; i+=1) {
+                funcs.skip(i);
+                //await new Promise(r=>setTimeout(r,1000));
+            }
+            for (let i = 0; i < 50; i++) {
+                const cs = await funcs.getSounds();
+                if (!cs.find(e=>!e.title))
+                    break;
+                await new Promise(r=>setTimeout(r,100));
+            }
+            const currentSounds = await funcs.getSounds();
+            currentSounds.filter(s => s.title).forEach(s => sounds.push(s));
+            const currentSound = await funcs.getCurrentSound();
+            if (!sounds.find(e => e.id == currentSound.id))
+                sounds.push(currentSound);
+            isReady = true;
+            readyPromises.forEach(r=>r());
+            SC_EVENT_TYPES.forEach(m=>message("addEventListener", m));
+            // back to first track + dont play it
+            funcs.skip(0);
+            funcs.pause();
+            await new Promise(r=>setTimeout(r,100));
+            funcs.skip(0);
+            await new Promise(r=>setTimeout(r,100));
+            funcs.pause();
+        };
+        window.addEventListener("message", async (msg) => {
+            if (msg.origin != SC_ORIGIN) return;
+            const data = JSON.parse(msg.data);
+            if (SC_DEBUG)
+                console.log(data);
+            if (data?.method == "ready")
+                onReady();
+            if (SC_EVENT_TYPES.includes(data?.method)) {
+                try { events[data.method]?.(data?.value) } catch { console.error("[SC] Failed to callback", data.method, "on function", events[data.method]); }
+            }
+            if (SC_EVENT_PLAYBACK.includes(data?.method)) {
+                const {currentPosition, loadedProgress, relativePosition, soundId} = data.value;
+                let hasTrackChange = false;
+                state.lastUpdate = Date.now();
+                if (soundId != state.soundId) {
+                    hasTrackChange = true;
+                    state.soundId = soundId;
+                    state.sound = sounds.find(s => s.id == soundId) || await (async ()=>{
+                        (await funcs.getSounds()).filter(s => s.title).filter(s => !sounds.find(x => x.id == s.id)).forEach(s => isReady && sounds.push(s));
+                        if (sounds.find(s => s.id == soundId))
+                            return sounds.find(s => s.id == soundId);
+                        const newSound = await funcs.getCurrentSound();
+                        if (isReady)
+                            sounds.push(newSound);
+                        return newSound;
+                    })();
+                    state.waveform = waveforms[soundId] || await (async ()=>{
+                        const wf = await (await fetch(state.sound.waveform_url)).json();
+                        waveforms[soundId] = wf;
+                        return wf;
+                    })();
+                }
+                state.relativePosition = relativePosition;
+                state.currentPosition = currentPosition;
+                state.loadedProgress = loadedProgress;
+                if (data.method == "pause" || data.method == "finish")
+                    state.playing = false;
+                if (data.method == "play")
+                    state.playing = true;
+                try { events.playback?.(hasTrackChange) } catch { console.error("[SC] Failed to callback playback on function", events.playback); }
+            }
+        }, false)
+        return {
+            message,
+            getReady,
+            waitReady,
+            events,
+            sounds,
+            state,
+            getEstimatedPosition,
+            ...funcs,
+        };
+    }
+</script>

@@ -1,0 +1,2061 @@
+{
+    "tasks":
+    [
+        "kittidev",
+        "jaywalk",
+        "lisp",
+        "lost",
+        "lucky-primes",
+        "protocols",
+        "protocols-revenge",
+        "qflip",
+        "scrombler",
+        "Tier List",
+        "token",
+        "yay-stego",
+        "bmp",
+        "cool-theory",
+        "drunk-exe",
+        "envelope",
+        "heapsorry",
+        "larplusplus",
+        "\\x00code",
+        "one-line-trig",
+        "polyd",
+        "x3 Renderer",
+        "avrtf",
+        "cmsidh",
+        "🔄",
+        "rose",
+        "x3 Shop",
+        "dkz",
+        "The x3 Daily",
+        "tinkeratops",
+        "Notification"
+    ],
+    "standings":
+    [
+        {
+            "pos": 1,
+            "team": "PissedFrenchSkateboardingBears",
+            "score": 8475,
+            "taskStats":
+            {
+                "one-line-trig":
+                {
+                    "points": 490,
+                    "time": 1796446833751
+                },
+                "\\x00code":
+                {
+                    "points": 495,
+                    "time": 1796475550337
+                },
+                "lost":
+                {
+                    "points": 316,
+                    "time": 1796477501306
+                },
+                "Tier List":
+                {
+                    "points": 423,
+                    "time": 1796420065404
+                },
+                "envelope":
+                {
+                    "points": 481,
+                    "time": 1796461742505
+                },
+                "cool-theory":
+                {
+                    "points": 496,
+                    "time": 1796494370886
+                },
+                "scrombler":
+                {
+                    "points": 477,
+                    "time": 1796502874509
+                },
+                "lisp":
+                {
+                    "points": 449,
+                    "time": 1796529393832
+                },
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796425750622
+                },
+                "lucky-primes":
+                {
+                    "points": 430,
+                    "time": 1796426785008
+                },
+                "yay-stego":
+                {
+                    "points": 423,
+                    "time": 1796433031224
+                },
+                "bmp":
+                {
+                    "points": 477,
+                    "time": 1796435930049
+                },
+                "avrtf":
+                {
+                    "points": 490,
+                    "time": 1796447350040
+                },
+                "protocols":
+                {
+                    "points": 464,
+                    "time": 1796545236848
+                },
+                "protocols-revenge":
+                {
+                    "points": 477,
+                    "time": 1796547529075
+                },
+                "qflip":
+                {
+                    "points": 493,
+                    "time": 1796557603581
+                },
+                "token":
+                {
+                    "points": 449,
+                    "time": 1796568417486
+                },
+                "rose":
+                {
+                    "points": 499,
+                    "time": 1796570079504
+                },
+                "jaywalk":
+                {
+                    "points": 484,
+                    "time": 1796590488394
+                }
+            }
+        },
+        {
+            "pos": 2,
+            "team": "CrOwOatia",
+            "score": 7568,
+            "taskStats":
+            {
+                "lucky-primes":
+                {
+                    "points": 430,
+                    "time": 1796409883556
+                },
+                "one-line-trig":
+                {
+                    "points": 490,
+                    "time": 1796512202778
+                },
+                "cool-theory":
+                {
+                    "points": 496,
+                    "time": 1796517870343
+                },
+                "yay-stego":
+                {
+                    "points": 423,
+                    "time": 1796473886819
+                },
+                "scrombler":
+                {
+                    "points": 477,
+                    "time": 1796514886657
+                },
+                "lost":
+                {
+                    "points": 316,
+                    "time": 1796424745163
+                },
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796424976352
+                },
+                "envelope":
+                {
+                    "points": 481,
+                    "time": 1796434297976
+                },
+                "jaywalk":
+                {
+                    "points": 484,
+                    "time": 1796484521482
+                },
+                "protocols":
+                {
+                    "points": 464,
+                    "time": 1796558513675
+                },
+                "protocols-revenge":
+                {
+                    "points": 477,
+                    "time": 1796567794492
+                },
+                "qflip":
+                {
+                    "points": 493,
+                    "time": 1796577583714
+                },
+                "token":
+                {
+                    "points": 449,
+                    "time": 1796581642904
+                },
+                "bmp":
+                {
+                    "points": 477,
+                    "time": 1796586178689
+                },
+                "polyd":
+                {
+                    "points": 500,
+                    "time": 1796586267956
+                },
+                "larplusplus":
+                {
+                    "points": 500,
+                    "time": 1796587976044
+                },
+                "lisp":
+                {
+                    "points": 449,
+                    "time": 1796590132936
+                }
+            }
+        },
+        {
+            "pos": 3,
+            "team": "BKISC",
+            "score": 7498,
+            "taskStats":
+            {
+                "Tier List":
+                {
+                    "points": 423,
+                    "time": 1796453265065
+                },
+                "bmp":
+                {
+                    "points": 477,
+                    "time": 1796445765260
+                },
+                "polyd":
+                {
+                    "points": 500,
+                    "time": 1796468970059
+                },
+                "protocols":
+                {
+                    "points": 464,
+                    "time": 1796461703054
+                },
+                "protocols-revenge":
+                {
+                    "points": 477,
+                    "time": 1796530043439
+                },
+                "lucky-primes":
+                {
+                    "points": 430,
+                    "time": 1796436499067
+                },
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796439870235
+                },
+                "yay-stego":
+                {
+                    "points": 423,
+                    "time": 1796443389639
+                },
+                "lost":
+                {
+                    "points": 316,
+                    "time": 1796452195601
+                },
+                "larplusplus":
+                {
+                    "points": 500,
+                    "time": 1796474450805
+                },
+                "cool-theory":
+                {
+                    "points": 496,
+                    "time": 1796544602460
+                },
+                "lisp":
+                {
+                    "points": 449,
+                    "time": 1796547976856
+                },
+                "scrombler":
+                {
+                    "points": 477,
+                    "time": 1796559479081
+                },
+                "envelope":
+                {
+                    "points": 481,
+                    "time": 1796562300343
+                },
+                "token":
+                {
+                    "points": 449,
+                    "time": 1796569021943
+                },
+                "one-line-trig":
+                {
+                    "points": 490,
+                    "time": 1796570745734
+                },
+                "jaywalk":
+                {
+                    "points": 484,
+                    "time": 1796583353894
+                }
+            }
+        },
+        {
+            "pos": 4,
+            "team": "The Flat Network Society",
+            "score": 6574,
+            "taskStats":
+            {
+                "lucky-primes":
+                {
+                    "points": 430,
+                    "time": 1796481161567
+                },
+                "scrombler":
+                {
+                    "points": 477,
+                    "time": 1796493440725
+                },
+                "lisp":
+                {
+                    "points": 449,
+                    "time": 1796526406989
+                },
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796411544188
+                },
+                "envelope":
+                {
+                    "points": 481,
+                    "time": 1796481488967
+                },
+                "jaywalk":
+                {
+                    "points": 484,
+                    "time": 1796512481894
+                },
+                "protocols-revenge":
+                {
+                    "points": 477,
+                    "time": 1796518895433
+                },
+                "lost":
+                {
+                    "points": 316,
+                    "time": 1796424789954
+                },
+                "token":
+                {
+                    "points": 449,
+                    "time": 1796428753841
+                },
+                "yay-stego":
+                {
+                    "points": 423,
+                    "time": 1796429598485
+                },
+                "bmp":
+                {
+                    "points": 477,
+                    "time": 1796433535067
+                },
+                "protocols":
+                {
+                    "points": 464,
+                    "time": 1796444197954
+                },
+                "drunk-exe":
+                {
+                    "points": 500,
+                    "time": 1796506524062
+                },
+                "avrtf":
+                {
+                    "points": 490,
+                    "time": 1796542090167
+                },
+                "\\x00code":
+                {
+                    "points": 495,
+                    "time": 1796562676264
+                }
+            }
+        },
+        {
+            "pos": 5,
+            "team": "billionware",
+            "score": 6036,
+            "taskStats":
+            {
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796408447532
+                },
+                "token":
+                {
+                    "points": 449,
+                    "time": 1796479510819
+                },
+                "lost":
+                {
+                    "points": 316,
+                    "time": 1796509555185
+                },
+                "protocols":
+                {
+                    "points": 464,
+                    "time": 1796515649303
+                },
+                "yay-stego":
+                {
+                    "points": 423,
+                    "time": 1796516663507
+                },
+                "bmp":
+                {
+                    "points": 477,
+                    "time": 1796531584611
+                },
+                "\\x00code":
+                {
+                    "points": 495,
+                    "time": 1796480501986
+                },
+                "lucky-primes":
+                {
+                    "points": 430,
+                    "time": 1796506290617
+                },
+                "protocols-revenge":
+                {
+                    "points": 477,
+                    "time": 1796517765584
+                },
+                "lisp":
+                {
+                    "points": 449,
+                    "time": 1796521804202
+                },
+                "Tier List":
+                {
+                    "points": 423,
+                    "time": 1796437413871
+                },
+                "🔄":
+                {
+                    "points": 500,
+                    "time": 1796493728238
+                },
+                "one-line-trig":
+                {
+                    "points": 490,
+                    "time": 1796566359239
+                },
+                "envelope":
+                {
+                    "points": 481,
+                    "time": 1796570360864
+                }
+            }
+        },
+        {
+            "pos": 6,
+            "team": "b01lers",
+            "score": 4657,
+            "taskStats":
+            {
+                "protocols":
+                {
+                    "points": 464,
+                    "time": 1796453206274
+                },
+                "lost":
+                {
+                    "points": 316,
+                    "time": 1796454914008
+                },
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796507268860
+                },
+                "protocols-revenge":
+                {
+                    "points": 477,
+                    "time": 1796524576766
+                },
+                "avrtf":
+                {
+                    "points": 490,
+                    "time": 1796532974194
+                },
+                "\\x00code":
+                {
+                    "points": 495,
+                    "time": 1796425102724
+                },
+                "Tier List":
+                {
+                    "points": 423,
+                    "time": 1796440856806
+                },
+                "yay-stego":
+                {
+                    "points": 423,
+                    "time": 1796501418199
+                },
+                "token":
+                {
+                    "points": 449,
+                    "time": 1796543853686
+                },
+                "envelope":
+                {
+                    "points": 481,
+                    "time": 1796544009455
+                },
+                "scrombler":
+                {
+                    "points": 477,
+                    "time": 1796590557239
+                }
+            }
+        },
+        {
+            "pos": 7,
+            "team": "Latvian Lattice Lovers",
+            "score": 4547,
+            "taskStats":
+            {
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796410073115
+                },
+                "yay-stego":
+                {
+                    "points": 423,
+                    "time": 1796499587304
+                },
+                "scrombler":
+                {
+                    "points": 477,
+                    "time": 1796509191728
+                },
+                "lucky-primes":
+                {
+                    "points": 430,
+                    "time": 1796520975174
+                },
+                "Tier List":
+                {
+                    "points": 423,
+                    "time": 1796522484017
+                },
+                "protocols":
+                {
+                    "points": 464,
+                    "time": 1796535519237
+                },
+                "bmp":
+                {
+                    "points": 477,
+                    "time": 1796421525109
+                },
+                "token":
+                {
+                    "points": 449,
+                    "time": 1796522506029
+                },
+                "lost":
+                {
+                    "points": 316,
+                    "time": 1796425937078
+                },
+                "protocols-revenge":
+                {
+                    "points": 477,
+                    "time": 1796571280862
+                },
+                "lisp":
+                {
+                    "points": 449,
+                    "time": 1796583415128
+                }
+            }
+        },
+        {
+            "pos": 8,
+            "team": "Belgian Red Daemons",
+            "score": 4150,
+            "taskStats":
+            {
+                "bmp":
+                {
+                    "points": 477,
+                    "time": 1796492605945
+                },
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796412052932
+                },
+                "token":
+                {
+                    "points": 449,
+                    "time": 1796476841692
+                },
+                "lucky-primes":
+                {
+                    "points": 430,
+                    "time": 1796424270501
+                },
+                "yay-stego":
+                {
+                    "points": 423,
+                    "time": 1796487185742
+                },
+                "Tier List":
+                {
+                    "points": 423,
+                    "time": 1796565511050
+                },
+                "cool-theory":
+                {
+                    "points": 496,
+                    "time": 1796577871379
+                },
+                "one-line-trig":
+                {
+                    "points": 490,
+                    "time": 1796582270160
+                },
+                "jaywalk":
+                {
+                    "points": 484,
+                    "time": 1796588917594
+                },
+                "lost":
+                {
+                    "points": 316,
+                    "time": 1796590697520
+                }
+            }
+        },
+        {
+            "pos": 9,
+            "team": "CzechCyberTeam",
+            "score": 4134,
+            "taskStats":
+            {
+                "Tier List":
+                {
+                    "points": 423,
+                    "time": 1796410797139
+                },
+                "lost":
+                {
+                    "points": 316,
+                    "time": 1796421294251
+                },
+                "avrtf":
+                {
+                    "points": 490,
+                    "time": 1796488929661
+                },
+                "envelope":
+                {
+                    "points": 481,
+                    "time": 1796497046911
+                },
+                "token":
+                {
+                    "points": 449,
+                    "time": 1796508693882
+                },
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796483608072
+                },
+                "protocols":
+                {
+                    "points": 464,
+                    "time": 1796497205785
+                },
+                "yay-stego":
+                {
+                    "points": 423,
+                    "time": 1796498497910
+                },
+                "lisp":
+                {
+                    "points": 449,
+                    "time": 1796552601750
+                },
+                "protocols-revenge":
+                {
+                    "points": 477,
+                    "time": 1796565719888
+                }
+            }
+        },
+        {
+            "pos": 10,
+            "team": "CCCAC",
+            "score": 4117,
+            "taskStats":
+            {
+                "scrombler":
+                {
+                    "points": 477,
+                    "time": 1796524388880
+                },
+                "yay-stego":
+                {
+                    "points": 423,
+                    "time": 1796500591656
+                },
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796422460717
+                },
+                "token":
+                {
+                    "points": 449,
+                    "time": 1796429368666
+                },
+                "lost":
+                {
+                    "points": 316,
+                    "time": 1796432053021
+                },
+                "lisp":
+                {
+                    "points": 449,
+                    "time": 1796568945824
+                },
+                "protocols":
+                {
+                    "points": 464,
+                    "time": 1796572659753
+                },
+                "Tier List":
+                {
+                    "points": 423,
+                    "time": 1796574119962
+                },
+                "protocols-revenge":
+                {
+                    "points": 477,
+                    "time": 1796584148464
+                },
+                "bmp":
+                {
+                    "points": 477,
+                    "time": 1796589243713
+                }
+            }
+        },
+        {
+            "pos": 11,
+            "team": "TRX",
+            "score": 3718,
+            "taskStats":
+            {
+                "lost":
+                {
+                    "points": 316,
+                    "time": 1796513645858
+                },
+                "Tier List":
+                {
+                    "points": 423,
+                    "time": 1796509497184
+                },
+                "protocols":
+                {
+                    "points": 464,
+                    "time": 1796511564675
+                },
+                "scrombler":
+                {
+                    "points": 477,
+                    "time": 1796512750597
+                },
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796513667681
+                },
+                "yay-stego":
+                {
+                    "points": 423,
+                    "time": 1796513706255
+                },
+                "protocols-revenge":
+                {
+                    "points": 477,
+                    "time": 1796551452268
+                },
+                "envelope":
+                {
+                    "points": 481,
+                    "time": 1796562528290
+                },
+                "\\x00code":
+                {
+                    "points": 495,
+                    "time": 1796579874887
+                }
+            }
+        },
+        {
+            "pos": 12,
+            "team": "fsharp_hk",
+            "score": 3647,
+            "taskStats":
+            {
+                "scrombler":
+                {
+                    "points": 477,
+                    "time": 1796453753401
+                },
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796420984833
+                },
+                "lucky-primes":
+                {
+                    "points": 430,
+                    "time": 1796514802842
+                },
+                "token":
+                {
+                    "points": 449,
+                    "time": 1796531584796
+                },
+                "yay-stego":
+                {
+                    "points": 423,
+                    "time": 1796423140632
+                },
+                "bmp":
+                {
+                    "points": 477,
+                    "time": 1796427564684
+                },
+                "lost":
+                {
+                    "points": 316,
+                    "time": 1796439156636
+                },
+                "protocols":
+                {
+                    "points": 464,
+                    "time": 1796463555930
+                },
+                "lisp":
+                {
+                    "points": 449,
+                    "time": 1796570484682
+                }
+            }
+        },
+        {
+            "pos": 13,
+            "team": "WE_0WN_Y0U",
+            "score": 3546,
+            "taskStats":
+            {
+                "lucky-primes":
+                {
+                    "points": 430,
+                    "time": 1796496915604
+                },
+                "one-line-trig":
+                {
+                    "points": 490,
+                    "time": 1796507572026
+                },
+                "lost":
+                {
+                    "points": 316,
+                    "time": 1796478824575
+                },
+                "Tier List":
+                {
+                    "points": 423,
+                    "time": 1796487002535
+                },
+                "rose":
+                {
+                    "points": 499,
+                    "time": 1796487436138
+                },
+                "avrtf":
+                {
+                    "points": 490,
+                    "time": 1796536459113
+                },
+                "token":
+                {
+                    "points": 449,
+                    "time": 1796571035449
+                },
+                "lisp":
+                {
+                    "points": 449,
+                    "time": 1796579639682
+                }
+            }
+        },
+        {
+            "pos": 14,
+            "team": "DragonSec SI",
+            "score": 3300,
+            "taskStats":
+            {
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796471529943
+                },
+                "lost":
+                {
+                    "points": 316,
+                    "time": 1796515049434
+                },
+                "bmp":
+                {
+                    "points": 477,
+                    "time": 1796507750190
+                },
+                "protocols":
+                {
+                    "points": 464,
+                    "time": 1796514252182
+                },
+                "protocols-revenge":
+                {
+                    "points": 477,
+                    "time": 1796568379145
+                },
+                "🔄":
+                {
+                    "points": 500,
+                    "time": 1796586770669
+                },
+                "yay-stego":
+                {
+                    "points": 423,
+                    "time": 1796587764461
+                },
+                "envelope":
+                {
+                    "points": 481,
+                    "time": 1796590438447
+                }
+            }
+        },
+        {
+            "pos": 15,
+            "team": "TLL-TTL",
+            "score": 3191,
+            "taskStats":
+            {
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796465255861
+                },
+                "yay-stego":
+                {
+                    "points": 423,
+                    "time": 1796466802083
+                },
+                "Tier List":
+                {
+                    "points": 423,
+                    "time": 1796416964356
+                },
+                "bmp":
+                {
+                    "points": 477,
+                    "time": 1796485738222
+                },
+                "protocols":
+                {
+                    "points": 464,
+                    "time": 1796491904707
+                },
+                "lost":
+                {
+                    "points": 316,
+                    "time": 1796505723897
+                },
+                "protocols-revenge":
+                {
+                    "points": 477,
+                    "time": 1796567715997
+                },
+                "token":
+                {
+                    "points": 449,
+                    "time": 1796575798948
+                }
+            }
+        },
+        {
+            "pos": 16,
+            "team": "KaktusDelta",
+            "score": 2824,
+            "taskStats":
+            {
+                "lucky-primes":
+                {
+                    "points": 430,
+                    "time": 1796410013357
+                },
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796410036187
+                },
+                "jaywalk":
+                {
+                    "points": 484,
+                    "time": 1796410173313
+                },
+                "token":
+                {
+                    "points": 449,
+                    "time": 1796527696259
+                },
+                "one-line-trig":
+                {
+                    "points": 490,
+                    "time": 1796411192703
+                },
+                "qflip":
+                {
+                    "points": 493,
+                    "time": 1796510039617
+                },
+                "lost":
+                {
+                    "points": 316,
+                    "time": 1796566886918
+                }
+            }
+        },
+        {
+            "pos": 17,
+            "team": "exe2py",
+            "score": 2824,
+            "taskStats":
+            {
+                "lost":
+                {
+                    "points": 316,
+                    "time": 1796447474323
+                },
+                "scrombler":
+                {
+                    "points": 477,
+                    "time": 1796530566011
+                },
+                "envelope":
+                {
+                    "points": 481,
+                    "time": 1796493460658
+                },
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796423111210
+                },
+                "lisp":
+                {
+                    "points": 449,
+                    "time": 1796536154859
+                },
+                "avrtf":
+                {
+                    "points": 490,
+                    "time": 1796555955448
+                },
+                "token":
+                {
+                    "points": 449,
+                    "time": 1796589606018
+                }
+            }
+        },
+        {
+            "pos": 18,
+            "team": "UofTCTF",
+            "score": 2485,
+            "taskStats":
+            {
+                "lucky-primes":
+                {
+                    "points": 430,
+                    "time": 1796410961430
+                },
+                "one-line-trig":
+                {
+                    "points": 490,
+                    "time": 1796419899858
+                },
+                "jaywalk":
+                {
+                    "points": 484,
+                    "time": 1796527887283
+                },
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796421854080
+                },
+                "yay-stego":
+                {
+                    "points": 423,
+                    "time": 1796424039370
+                },
+                "cool-theory":
+                {
+                    "points": 496,
+                    "time": 1796541646018
+                }
+            }
+        },
+        {
+            "pos": 19,
+            "team": "Kalmarunionen",
+            "score": 2438,
+            "taskStats":
+            {
+                "yay-stego":
+                {
+                    "points": 423,
+                    "time": 1796505691024
+                },
+                "lucky-primes":
+                {
+                    "points": 430,
+                    "time": 1796423007390
+                },
+                "envelope":
+                {
+                    "points": 481,
+                    "time": 1796426976534
+                },
+                "qflip":
+                {
+                    "points": 493,
+                    "time": 1796433867089
+                },
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796466518935
+                },
+                "lisp":
+                {
+                    "points": 449,
+                    "time": 1796583850142
+                }
+            }
+        },
+        {
+            "pos": 20,
+            "team": "MiaoMiaoTeam",
+            "score": 2372,
+            "taskStats":
+            {
+                "x3 Shop":
+                {
+                    "points": 500,
+                    "time": 1796522232404
+                },
+                "x3 Renderer":
+                {
+                    "points": 500,
+                    "time": 1796433771531
+                },
+                "lisp":
+                {
+                    "points": 449,
+                    "time": 1796564776700
+                },
+                "Tier List":
+                {
+                    "points": 423,
+                    "time": 1796573109349
+                },
+                "The x3 Daily":
+                {
+                    "points": 500,
+                    "time": 1796581309957
+                }
+            }
+        },
+        {
+            "pos": 21,
+            "team": "Watchtower",
+            "score": 1773,
+            "taskStats":
+            {
+                "Tier List":
+                {
+                    "points": 423,
+                    "time": 1796497561784
+                },
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796523305136
+                },
+                "lost":
+                {
+                    "points": 316,
+                    "time": 1796526782415
+                },
+                "yay-stego":
+                {
+                    "points": 423,
+                    "time": 1796429690259
+                },
+                "lisp":
+                {
+                    "points": 449,
+                    "time": 1796575537736
+                }
+            }
+        },
+        {
+            "pos": 22,
+            "team": "N4UR15",
+            "score": 1672,
+            "taskStats":
+            {
+                "lost":
+                {
+                    "points": 316,
+                    "time": 1796411073353
+                },
+                "scrombler":
+                {
+                    "points": 477,
+                    "time": 1796412236297
+                },
+                "lucky-primes":
+                {
+                    "points": 430,
+                    "time": 1796420561303
+                },
+                "token":
+                {
+                    "points": 449,
+                    "time": 1796422461613
+                }
+            }
+        },
+        {
+            "pos": 23,
+            "team": "bi0s",
+            "score": 1646,
+            "taskStats":
+            {
+                "yay-stego":
+                {
+                    "points": 423,
+                    "time": 1796447912304
+                },
+                "lost":
+                {
+                    "points": 316,
+                    "time": 1796470290049
+                },
+                "lucky-primes":
+                {
+                    "points": 430,
+                    "time": 1796467859001
+                },
+                "bmp":
+                {
+                    "points": 477,
+                    "time": 1796444013185
+                }
+            }
+        },
+        {
+            "pos": 24,
+            "team": "Hawksec UNIFEI",
+            "score": 1426,
+            "taskStats":
+            {
+                "jaywalk":
+                {
+                    "points": 484,
+                    "time": 1796514484532
+                },
+                "qflip":
+                {
+                    "points": 493,
+                    "time": 1796503257415
+                },
+                "lisp":
+                {
+                    "points": 449,
+                    "time": 1796563875232
+                }
+            }
+        },
+        {
+            "pos": 25,
+            "team": "lainchan",
+            "score": 1385,
+            "taskStats":
+            {
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796411537471
+                },
+                "Tier List":
+                {
+                    "points": 423,
+                    "time": 1796411552853
+                },
+                "jaywalk":
+                {
+                    "points": 484,
+                    "time": 1796477664033
+                },
+                "lost":
+                {
+                    "points": 316,
+                    "time": 1796506057397
+                }
+            }
+        },
+        {
+            "pos": 26,
+            "team": "idktheflag",
+            "score": 1357,
+            "taskStats":
+            {
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796550600825
+                },
+                "lucky-primes":
+                {
+                    "points": 430,
+                    "time": 1796550806672
+                },
+                "lisp":
+                {
+                    "points": 449,
+                    "time": 1796553241037
+                },
+                "lost":
+                {
+                    "points": 316,
+                    "time": 1796561542109
+                }
+            }
+        },
+        {
+            "pos": 27,
+            "team": "bhackari",
+            "score": 1353,
+            "taskStats":
+            {
+                "heapsorry":
+                {
+                    "points": 500,
+                    "time": 1796486571820
+                },
+                "lucky-primes":
+                {
+                    "points": 430,
+                    "time": 1796497479259
+                },
+                "Tier List":
+                {
+                    "points": 423,
+                    "time": 1796579039047
+                }
+            }
+        },
+        {
+            "pos": 28,
+            "team": "r3vn3rd",
+            "score": 1277,
+            "taskStats":
+            {
+                "scrombler":
+                {
+                    "points": 477,
+                    "time": 1796444995833
+                },
+                "jaywalk":
+                {
+                    "points": 484,
+                    "time": 1796456009195
+                },
+                "lost":
+                {
+                    "points": 316,
+                    "time": 1796442143306
+                }
+            }
+        },
+        {
+            "pos": 29,
+            "team": "nhk",
+            "score": 1085,
+            "taskStats":
+            {
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796506271782
+                },
+                "heapsorry":
+                {
+                    "points": 500,
+                    "time": 1796497482307
+                },
+                "Tier List":
+                {
+                    "points": 423,
+                    "time": 1796542148835
+                }
+            }
+        },
+        {
+            "pos": 30,
+            "team": "Organizers",
+            "score": 1075,
+            "taskStats":
+            {
+                "avrtf":
+                {
+                    "points": 490,
+                    "time": 1796564670051
+                },
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796568808440
+                },
+                "Tier List":
+                {
+                    "points": 423,
+                    "time": 1796569020711
+                }
+            }
+        },
+        {
+            "pos": 31,
+            "team": "3 Hackers Found On Facebook Marketplace",
+            "score": 1075,
+            "taskStats":
+            {
+                "lisp":
+                {
+                    "points": 449,
+                    "time": 1796530060899
+                },
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796424465635
+                },
+                "protocols":
+                {
+                    "points": 464,
+                    "time": 1796570504250
+                }
+            }
+        },
+        {
+            "pos": 32,
+            "team": "LogJammers",
+            "score": 1034,
+            "taskStats":
+            {
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796417199838
+                },
+                "yay-stego":
+                {
+                    "points": 423,
+                    "time": 1796421699869
+                },
+                "token":
+                {
+                    "points": 449,
+                    "time": 1796499501803
+                }
+            }
+        },
+        {
+            "pos": 33,
+            "team": "hckrs",
+            "score": 1008,
+            "taskStats":
+            {
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796408483922
+                },
+                "yay-stego":
+                {
+                    "points": 423,
+                    "time": 1796416542570
+                },
+                "Tier List":
+                {
+                    "points": 423,
+                    "time": 1796426629922
+                }
+            }
+        },
+        {
+            "pos": 34,
+            "team": "0xE0000000",
+            "score": 985,
+            "taskStats":
+            {
+                "\\x00code":
+                {
+                    "points": 495,
+                    "time": 1796569291258
+                },
+                "avrtf":
+                {
+                    "points": 490,
+                    "time": 1796590506186
+                }
+            }
+        },
+        {
+            "pos": 35,
+            "team": "siginthq",
+            "score": 942,
+            "taskStats":
+            {
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796411697422
+                },
+                "lost":
+                {
+                    "points": 316,
+                    "time": 1796418301856
+                },
+                "protocols":
+                {
+                    "points": 464,
+                    "time": 1796420098598
+                }
+            }
+        },
+        {
+            "pos": 36,
+            "team": "Histausse",
+            "score": 942,
+            "taskStats":
+            {
+                "token":
+                {
+                    "points": 449,
+                    "time": 1796423583450
+                },
+                "qflip":
+                {
+                    "points": 493,
+                    "time": 1796549534010
+                }
+            }
+        },
+        {
+            "pos": 37,
+            "team": "owly",
+            "score": 922,
+            "taskStats":
+            {
+                "Tier List":
+                {
+                    "points": 423,
+                    "time": 1796411757200
+                },
+                "rose":
+                {
+                    "points": 499,
+                    "time": 1796494561323
+                }
+            }
+        },
+        {
+            "pos": 38,
+            "team": "ctfplayer",
+            "score": 908,
+            "taskStats":
+            {
+                "lost":
+                {
+                    "points": 316,
+                    "time": 1796475704514
+                },
+                "lucky-primes":
+                {
+                    "points": 430,
+                    "time": 1796509715788
+                },
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796583684141
+                }
+            }
+        },
+        {
+            "pos": 39,
+            "team": "tsvyv",
+            "score": 872,
+            "taskStats":
+            {
+                "Tier List":
+                {
+                    "points": 423,
+                    "time": 1796424001441
+                },
+                "lisp":
+                {
+                    "points": 449,
+                    "time": 1796565017683
+                }
+            }
+        },
+        {
+            "pos": 40,
+            "team": "Cache Me If You Shell",
+            "score": 853,
+            "taskStats":
+            {
+                "lucky-primes":
+                {
+                    "points": 430,
+                    "time": 1796415137994
+                },
+                "Tier List":
+                {
+                    "points": 423,
+                    "time": 1796418440812
+                }
+            }
+        },
+        {
+            "pos": 41,
+            "team": "frayed_cat",
+            "score": 655,
+            "taskStats":
+            {
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796429475775
+                },
+                "qflip":
+                {
+                    "points": 493,
+                    "time": 1796472076421
+                }
+            }
+        },
+        {
+            "pos": 42,
+            "team": "Herald",
+            "score": 592,
+            "taskStats":
+            {
+                "lucky-primes":
+                {
+                    "points": 430,
+                    "time": 1796576286731
+                },
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796577599046
+                }
+            }
+        },
+        {
+            "pos": 43,
+            "team": "krackentosh",
+            "score": 585,
+            "taskStats":
+            {
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796416108122
+                },
+                "yay-stego":
+                {
+                    "points": 423,
+                    "time": 1796417341788
+                }
+            }
+        },
+        {
+            "pos": 44,
+            "team": "Status 418",
+            "score": 585,
+            "taskStats":
+            {
+                "yay-stego":
+                {
+                    "points": 423,
+                    "time": 1796417128496
+                },
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796427557042
+                }
+            }
+        },
+        {
+            "pos": 45,
+            "team": "strawberry",
+            "score": 585,
+            "taskStats":
+            {
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796416959042
+                },
+                "Tier List":
+                {
+                    "points": 423,
+                    "time": 1796491673622
+                }
+            }
+        },
+        {
+            "pos": 46,
+            "team": "aaadarsh1337",
+            "score": 478,
+            "taskStats":
+            {
+                "lost":
+                {
+                    "points": 316,
+                    "time": 1796411051182
+                },
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796413429743
+                }
+            }
+        },
+        {
+            "pos": 47,
+            "team": "slowtabs",
+            "score": 478,
+            "taskStats":
+            {
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796414702792
+                },
+                "lost":
+                {
+                    "points": 316,
+                    "time": 1796416158671
+                }
+            }
+        },
+        {
+            "pos": 48,
+            "team": "p3trpreter",
+            "score": 478,
+            "taskStats":
+            {
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796415864544
+                },
+                "lost":
+                {
+                    "points": 316,
+                    "time": 1796418268303
+                }
+            }
+        },
+        {
+            "pos": 49,
+            "team": "404 brain not found [NO LLM]",
+            "score": 478,
+            "taskStats":
+            {
+                "lost":
+                {
+                    "points": 316,
+                    "time": 1796471635566
+                },
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796473899695
+                }
+            }
+        },
+        {
+            "pos": 50,
+            "team": "0xx3",
+            "score": 478,
+            "taskStats":
+            {
+                "lost":
+                {
+                    "points": 316,
+                    "time": 1796466851738
+                },
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796496032762
+                }
+            }
+        },
+        {
+            "pos": 51,
+            "team": "FazeCT",
+            "score": 430,
+            "taskStats":
+            {
+                "lucky-primes":
+                {
+                    "points": 430,
+                    "time": 1796462732241
+                }
+            }
+        },
+        {
+            "pos": 52,
+            "team": "CyberTaskForce Zero",
+            "score": 430,
+            "taskStats":
+            {
+                "lucky-primes":
+                {
+                    "points": 430,
+                    "time": 1796510776755
+                }
+            }
+        },
+        {
+            "pos": 53,
+            "team": "CTFREI",
+            "score": 316,
+            "taskStats":
+            {
+                "lost":
+                {
+                    "points": 316,
+                    "time": 1796409683960
+                }
+            }
+        },
+        {
+            "pos": 54,
+            "team": "Adastra",
+            "score": 316,
+            "taskStats":
+            {
+                "lost":
+                {
+                    "points": 316,
+                    "time": 1796464999481
+                }
+            }
+        },
+        {
+            "pos": 55,
+            "team": "_beathooven_",
+            "score": 316,
+            "taskStats":
+            {
+                "lost":
+                {
+                    "points": 316,
+                    "time": 1796564106909
+                }
+            }
+        },
+        {
+            "pos": 56,
+            "team": "wwweli",
+            "score": 316,
+            "taskStats":
+            {
+                "lost":
+                {
+                    "points": 316,
+                    "time": 1796588850282
+                }
+            }
+        },
+        {
+            "pos": 57,
+            "team": "0-Day Aarhus",
+            "score": 162,
+            "taskStats":
+            {
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796408739693
+                }
+            }
+        },
+        {
+            "pos": 58,
+            "team": "WROng_flag",
+            "score": 162,
+            "taskStats":
+            {
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796414355825
+                }
+            }
+        },
+        {
+            "pos": 59,
+            "team": "tailred",
+            "score": 162,
+            "taskStats":
+            {
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796416345134
+                }
+            }
+        },
+        {
+            "pos": 60,
+            "team": "s0",
+            "score": 162,
+            "taskStats":
+            {
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796424561172
+                }
+            }
+        },
+        {
+            "pos": 61,
+            "team": "Nullspace",
+            "score": 162,
+            "taskStats":
+            {
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796439140245
+                }
+            }
+        },
+        {
+            "pos": 62,
+            "team": "TCP1P",
+            "score": 162,
+            "taskStats":
+            {
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796448898481
+                }
+            }
+        },
+        {
+            "pos": 63,
+            "team": "Team Dachschaden",
+            "score": 162,
+            "taskStats":
+            {
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796500681325
+                }
+            }
+        },
+        {
+            "pos": 64,
+            "team": "Debbie",
+            "score": 162,
+            "taskStats":
+            {
+                "kittidev":
+                {
+                    "points": 162,
+                    "time": 1796569519672
+                }
+            }
+        }
+    ]
+}

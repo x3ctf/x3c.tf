@@ -1,0 +1,925 @@
+{
+    "artwork_url": null,
+    "created_at": "2026-07-02T15:31:05Z",
+    "description": "Playlist I put together for the x3CTF 2026 event.",
+    "duration": 7505399,
+    "embeddable_by": "all",
+    "genre": "",
+    "id": 2262045545,
+    "kind": "playlist",
+    "label_name": "",
+    "last_modified": "2026-12-05T11:58:50Z",
+    "license": "all-rights-reserved",
+    "likes_count": 3,
+    "managed_by_feeds": false,
+    "permalink": "x3c26",
+    "permalink_url": "https://soundcloud.com/rebane2001/sets/x3c26",
+    "public": true,
+    "purchase_title": null,
+    "purchase_url": null,
+    "release_date": "2026-12-04T00:00:00Z",
+    "reposts_count": 0,
+    "secret_token": null,
+    "sharing": "public",
+    "tag_list": "cybersecurity",
+    "title": "x3CTF 2026",
+    "uri": "https://api.soundcloud.com/playlists/soundcloud%3Aplaylists%3A2262045545",
+    "user_id": 36518119,
+    "set_type": "",
+    "is_album": false,
+    "published_at": "2026-12-03T17:11:38Z",
+    "display_date": "2026-12-03T17:11:38Z",
+    "user":
+    {
+        "avatar_url": "https://i1.sndcdn.com/avatars-YyjczEFXBpQcd0QW-PIkmCQ-large.jpg",
+        "first_name": "",
+        "followers_count": 12,
+        "full_name": "",
+        "id": 36518119,
+        "kind": "user",
+        "last_modified": "2020-07-18T17:31:32Z",
+        "last_name": "",
+        "permalink": "rebane2001",
+        "permalink_url": "https://soundcloud.com/rebane2001",
+        "uri": "https://api.soundcloud.com/users/soundcloud%3Ausers%3A36518119",
+        "urn": "soundcloud:users:36518119",
+        "username": "rebane2001",
+        "verified": false,
+        "city": null,
+        "country_code": null,
+        "badges":
+        {
+            "pro": false,
+            "creator_mid_tier": false,
+            "pro_unlimited": false,
+            "verified": false
+        },
+        "station_urn": "soundcloud:system-playlists:artist-stations:36518119",
+        "station_permalink": "artist-stations:36518119"
+    },
+    "tracks":
+    [
+        {
+            "artwork_url": "https://i1.sndcdn.com/artworks-TPuUrAa57vmAOxJU-kXNdSg-large.jpg",
+            "caption": null,
+            "commentable": true,
+            "comment_count": 28,
+            "created_at": "2022-12-28T14:00:47Z",
+            "description": "this sucks\n\nlyrics:\n\nim boutta glitch and stop\nim playna life and got a lot of bugs\nn i can barely make out of sence\ni need a pass\nto reset all i setted\nim looking into right to the sun\nmy mind blinded i cant figure out\nit feels like i will absolutely gone\nbut it doesnt even matter\nim boutta glitch and stop\nim playna life and got a lot of bugs\nn i can barely make out of sence\ni need a pass\nto reset all i setted\nreloading almost done\nim setting servers into endless down\nand i can barely see him afar\nits been so long\ntraitor\n\n/:/'access: granted/...,.,.\n/.,/\"restoring\" from ;backup,../\n\nim boutta glitch and stop\nim playna life and got a lot of bugs\nn i cant barely make out of sence\ni need a pass\nto reset all i setted\nim looking into right to the sun\nmy mind blinded i cant figure out\nit feels like i will absolutely gone\nbut it doesnt even matter\nim boutta glitch and stop\nim playna life and got a lot of bugs\nn i cant barely make out of sence\ni need a pass\nto reset all i setted\nreloading almost done\nim setting servers into endless down\nand i can barely see him afar\nits been so long\ntraitor",
+            "downloadable": false,
+            "download_count": 0,
+            "duration": 127785,
+            "full_duration": 127765,
+            "embeddable_by": "all",
+            "genre": "customgenre",
+            "has_downloads_left": false,
+            "id": 1411673593,
+            "kind": "track",
+            "label_name": null,
+            "last_modified": "2025-10-02T11:29:50Z",
+            "license": "all-rights-reserved",
+            "likes_count": 57,
+            "permalink": "traitor",
+            "permalink_url": "https://soundcloud.com/byble/traitor",
+            "playback_count": 1835,
+            "public": true,
+            "publisher_metadata":
+            {
+                "id": 1411673593,
+                "urn": "soundcloud:tracks:1411673593",
+                "contains_music": true
+            },
+            "purchase_title": null,
+            "purchase_url": null,
+            "release_date": null,
+            "reposts_count": 8,
+            "secret_token": null,
+            "sharing": "public",
+            "state": "finished",
+            "streamable": true,
+            "tag_list": "bybleID hyperpop bewitch dariacock dariacore DICKS",
+            "title": "traitor",
+            "uri": "https://api.soundcloud.com/tracks/soundcloud%3Atracks%3A1411673593",
+            "urn": "soundcloud:tracks:1411673593",
+            "user_id": 495199029,
+            "visuals": null,
+            "waveform_url": "https://wave.sndcdn.com/SdgwM5ee4Cvi_m.json",
+            "display_date": "2022-12-28T14:00:47Z",
+            "media":
+            {
+                "transcodings":
+                [
+                    {
+                        "url": "https://api-widget.soundcloud.com/media/soundcloud:tracks:1411673593/658e6e85-802c-4804-a5c5-541c3b2faa95/stream/hls",
+                        "preset": "aac_160k",
+                        "duration": 127785,
+                        "snipped": false,
+                        "format":
+                        {
+                            "protocol": "hls",
+                            "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+                        },
+                        "quality": "sq",
+                        "is_legacy_transcoding": false
+                    },
+                    {
+                        "url": "https://api-widget.soundcloud.com/media/soundcloud:tracks:1411673593/d6505a9a-0cf4-4c28-94be-02b2e0b334e1/stream/hls",
+                        "preset": "aac_96k",
+                        "duration": 127785,
+                        "snipped": false,
+                        "format":
+                        {
+                            "protocol": "hls",
+                            "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+                        },
+                        "quality": "lq",
+                        "is_legacy_transcoding": false
+                    },
+                    {
+                        "url": "https://api-widget.soundcloud.com/media/soundcloud:tracks:1411673593/3f2aa1af-61ac-4f70-8505-52ec6fe37fad/stream/hls",
+                        "preset": "abr_sq",
+                        "duration": 127785,
+                        "snipped": false,
+                        "format":
+                        {
+                            "protocol": "hls",
+                            "mime_type": "audio/mpegurl"
+                        },
+                        "quality": "sq",
+                        "is_legacy_transcoding": false
+                    }
+                ]
+            },
+            "station_urn": "soundcloud:system-playlists:track-stations:1411673593",
+            "station_permalink": "track-stations:1411673593",
+            "track_authorization": "n/a",
+            "monetization_model": "NOT_APPLICABLE",
+            "policy": "ALLOW",
+            "user":
+            {
+                "avatar_url": "https://a1.sndcdn.com/images/default_avatar_large.png",
+                "first_name": "",
+                "followers_count": 111,
+                "full_name": "",
+                "id": 495199029,
+                "kind": "user",
+                "last_modified": "2025-11-02T02:58:44Z",
+                "last_name": "",
+                "permalink": "byble",
+                "permalink_url": "https://soundcloud.com/byble",
+                "uri": "https://api.soundcloud.com/users/soundcloud%3Ausers%3A495199029",
+                "urn": "soundcloud:users:495199029",
+                "username": "byble",
+                "verified": false,
+                "city": "",
+                "country_code": null,
+                "badges":
+                {
+                    "pro": false,
+                    "creator_mid_tier": false,
+                    "pro_unlimited": false,
+                    "verified": false
+                },
+                "station_urn": "soundcloud:system-playlists:artist-stations:495199029",
+                "station_permalink": "artist-stations:495199029"
+            }
+        },
+        {
+            "artwork_url": "https://i1.sndcdn.com/artworks-fevHp2Rzslk2FyA7-na6Jjg-large.jpg",
+            "caption": null,
+            "commentable": true,
+            "comment_count": 266,
+            "created_at": "2021-02-20T00:39:06Z",
+            "description": "@notlieu\n@angelus7k\n@funeral\n@sebseb122\n\nprod. me\n\nart by: @/ratstep on twitter",
+            "downloadable": false,
+            "download_count": 0,
+            "duration": 226332,
+            "full_duration": 226325,
+            "embeddable_by": "all",
+            "genre": "",
+            "has_downloads_left": false,
+            "id": 989176504,
+            "kind": "track",
+            "label_name": null,
+            "last_modified": "2022-06-22T01:40:41Z",
+            "license": "all-rights-reserved",
+            "likes_count": 9082,
+            "permalink": "social",
+            "permalink_url": "https://soundcloud.com/delto/social",
+            "playback_count": 492196,
+            "public": true,
+            "publisher_metadata":
+            {
+                "id": 989176504,
+                "urn": "soundcloud:tracks:989176504",
+                "artist": "Delto, lieu, angelus, funeral, SEBii",
+                "contains_music": true,
+                "isrc": "QM42K2138467",
+                "writer_composer": "Chloe Delto"
+            },
+            "purchase_title": null,
+            "purchase_url": null,
+            "release_date": null,
+            "reposts_count": 480,
+            "secret_token": null,
+            "sharing": "public",
+            "state": "finished",
+            "streamable": true,
+            "tag_list": "",
+            "title": "Social (ft. lieu, angelus, funeral, sebii)",
+            "uri": "https://api.soundcloud.com/tracks/soundcloud%3Atracks%3A989176504",
+            "urn": "soundcloud:tracks:989176504",
+            "user_id": 36520697,
+            "visuals":
+            {
+                "urn": "soundcloud:tracks:989176504",
+                "enabled": true,
+                "visuals":
+                [
+                    {
+                        "urn": "soundcloud:visuals:139798224",
+                        "entry_time": 0,
+                        "visual_url": "https://va.sndcdn.com/bg/soundcloud:tracks:989176504/1f35467a-3c45-47fb-8b87-1f9c3ec33b32.jpg"
+                    }
+                ],
+                "tracking": null
+            },
+            "waveform_url": "https://wave.sndcdn.com/UVAMkZiRMNjc_m.json",
+            "display_date": "2021-02-28T23:00:12Z",
+            "media":
+            {
+                "transcodings":
+                [
+                    {
+                        "url": "https://api-widget.soundcloud.com/media/soundcloud:tracks:989176504/c84a9b8f-ac13-4139-b4b9-3afc0ade5c04/stream/hls",
+                        "preset": "aac_160k",
+                        "duration": 226332,
+                        "snipped": false,
+                        "format":
+                        {
+                            "protocol": "hls",
+                            "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+                        },
+                        "quality": "sq",
+                        "is_legacy_transcoding": false
+                    },
+                    {
+                        "url": "https://api-widget.soundcloud.com/media/soundcloud:tracks:989176504/53910b17-e023-4141-8403-cbb08ca92eb1/stream/hls",
+                        "preset": "aac_96k",
+                        "duration": 226332,
+                        "snipped": false,
+                        "format":
+                        {
+                            "protocol": "hls",
+                            "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+                        },
+                        "quality": "lq",
+                        "is_legacy_transcoding": false
+                    },
+                    {
+                        "url": "https://api-widget.soundcloud.com/media/soundcloud:tracks:989176504/98e0f105-fa81-4f8f-ba1a-2cdeedf0249a/stream/hls",
+                        "preset": "abr_sq",
+                        "duration": 226332,
+                        "snipped": false,
+                        "format":
+                        {
+                            "protocol": "hls",
+                            "mime_type": "audio/mpegurl"
+                        },
+                        "quality": "sq",
+                        "is_legacy_transcoding": false
+                    }
+                ]
+            },
+            "station_urn": "soundcloud:system-playlists:track-stations:989176504",
+            "station_permalink": "track-stations:989176504",
+            "track_authorization": "n/a",
+            "monetization_model": "NOT_APPLICABLE",
+            "policy": "ALLOW",
+            "user":
+            {
+                "avatar_url": "https://i1.sndcdn.com/avatars-0FzHEKms7kyb7ces-hzGZyA-large.jpg",
+                "first_name": "",
+                "followers_count": 6942,
+                "full_name": "",
+                "id": 36520697,
+                "kind": "user",
+                "last_modified": "2025-03-20T02:54:23Z",
+                "last_name": "",
+                "permalink": "delto",
+                "permalink_url": "https://soundcloud.com/delto",
+                "uri": "https://api.soundcloud.com/users/soundcloud%3Ausers%3A36520697",
+                "urn": "soundcloud:users:36520697",
+                "username": "Delto",
+                "verified": true,
+                "city": "",
+                "country_code": null,
+                "badges":
+                {
+                    "pro": false,
+                    "creator_mid_tier": false,
+                    "pro_unlimited": false,
+                    "verified": true
+                },
+                "station_urn": "soundcloud:system-playlists:artist-stations:36520697",
+                "station_permalink": "artist-stations:36520697"
+            }
+        },
+        {
+            "artwork_url": "https://i1.sndcdn.com/artworks-Gxac1plAk2QaPgc5-Mecyjg-large.jpg",
+            "caption": null,
+            "commentable": true,
+            "comment_count": 192,
+            "created_at": "2021-11-26T06:38:57Z",
+            "description": "i havent finished this nor have i touched this in a while but id still like it 2 see the light of day also happy thanksgibing yeaaaaaaaaa !!!!!!",
+            "downloadable": true,
+            "download_count": 100,
+            "duration": 115351,
+            "full_duration": 115357,
+            "embeddable_by": "all",
+            "genre": "dogstep",
+            "has_downloads_left": false,
+            "id": 1167078391,
+            "kind": "track",
+            "label_name": null,
+            "last_modified": "2022-05-16T12:55:20Z",
+            "license": "all-rights-reserved",
+            "likes_count": 3583,
+            "permalink": "3v4cu4737h3d4nc3fl00rr3m1x",
+            "permalink_url": "https://soundcloud.com/0d13stnks/3v4cu4737h3d4nc3fl00rr3m1x",
+            "playback_count": 121836,
+            "public": true,
+            "publisher_metadata":
+            {
+                "id": 1167078391,
+                "urn": "soundcloud:tracks:1167078391",
+                "contains_music": true
+            },
+            "purchase_title": null,
+            "purchase_url": null,
+            "release_date": null,
+            "reposts_count": 167,
+            "secret_token": null,
+            "sharing": "public",
+            "state": "finished",
+            "streamable": true,
+            "tag_list": "dariacore cascada \"evacuate the dancefloor\" remix",
+            "title": "3v4cu4737h3d4nc3fl00rr3m1x",
+            "uri": "https://api.soundcloud.com/tracks/soundcloud%3Atracks%3A1167078391",
+            "urn": "soundcloud:tracks:1167078391",
+            "user_id": 1004285806,
+            "visuals": null,
+            "waveform_url": "https://wave.sndcdn.com/OeWsxM6rLV96_m.json",
+            "display_date": "2021-11-26T06:38:57Z",
+            "media":
+            {
+                "transcodings":
+                [
+                    {
+                        "url": "https://api-widget.soundcloud.com/media/soundcloud:tracks:1167078391/2b1c432d-7d91-442e-9a13-8f5bc12481ef/stream/hls",
+                        "preset": "aac_160k",
+                        "duration": 115351,
+                        "snipped": false,
+                        "format":
+                        {
+                            "protocol": "hls",
+                            "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+                        },
+                        "quality": "sq",
+                        "is_legacy_transcoding": false
+                    },
+                    {
+                        "url": "https://api-widget.soundcloud.com/media/soundcloud:tracks:1167078391/f8087cdb-18fa-4105-a921-33fa58b0c8e2/stream/hls",
+                        "preset": "aac_96k",
+                        "duration": 115351,
+                        "snipped": false,
+                        "format":
+                        {
+                            "protocol": "hls",
+                            "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+                        },
+                        "quality": "lq",
+                        "is_legacy_transcoding": false
+                    },
+                    {
+                        "url": "https://api-widget.soundcloud.com/media/soundcloud:tracks:1167078391/f3dd286a-c905-491c-ba7e-a6d330ed4403/stream/hls",
+                        "preset": "abr_sq",
+                        "duration": 115351,
+                        "snipped": false,
+                        "format":
+                        {
+                            "protocol": "hls",
+                            "mime_type": "audio/mpegurl"
+                        },
+                        "quality": "sq",
+                        "is_legacy_transcoding": false
+                    }
+                ]
+            },
+            "station_urn": "soundcloud:system-playlists:track-stations:1167078391",
+            "station_permalink": "track-stations:1167078391",
+            "track_authorization": "n/a",
+            "monetization_model": "NOT_APPLICABLE",
+            "policy": "ALLOW",
+            "user":
+            {
+                "avatar_url": "https://i1.sndcdn.com/avatars-85V24ALNNqSfYBh3-xzlkMg-large.jpg",
+                "first_name": "",
+                "followers_count": 1700,
+                "full_name": "",
+                "id": 1004285806,
+                "kind": "user",
+                "last_modified": "2021-08-10T22:31:05Z",
+                "last_name": "",
+                "permalink": "0d13stnks",
+                "permalink_url": "https://soundcloud.com/0d13stnks",
+                "uri": "https://api.soundcloud.com/users/soundcloud%3Ausers%3A1004285806",
+                "urn": "soundcloud:users:1004285806",
+                "username": "0d13stnks",
+                "verified": false,
+                "city": null,
+                "country_code": null,
+                "badges":
+                {
+                    "pro": false,
+                    "creator_mid_tier": false,
+                    "pro_unlimited": false,
+                    "verified": false
+                },
+                "station_urn": "soundcloud:system-playlists:artist-stations:1004285806",
+                "station_permalink": "artist-stations:1004285806"
+            }
+        },
+        {
+            "artwork_url": "https://i1.sndcdn.com/artworks-NXhDU9DPKgaSog7M-shIjgg-large.png",
+            "caption": null,
+            "commentable": true,
+            "comment_count": 38,
+            "created_at": "2024-12-20T05:04:15Z",
+            "description": "lyrics:\n\nDug a hole, in my life\nI’ve tried a thousand times\nTo make it up, I'll do it cause\nI know it’s not alright\n\nAnd you told me it wasn't fair\nCould you try to pretend you care\nDidn't know what it meant back then\nWhen you told me I was your friend\n\nThe older myths, still decide\nThe proof is you and I\nBut only one, can tell the truth\nThe other always lies\n\nAnd you told me it wasn't fair\nCould you try to pretend you care\nDidn't know what it meant back then\nWhen you told me I was your friend\n\nBut now I see what I was in a dream\nI’m gonna sing to the sound and they’ll never find out\n\nAnd you told me it wasn't fair\nCould you try to pretend you care\nDidn't know what it meant back then\nWhen you told me I was your friend\nNow I know every word you said\nCan we try to forget again\nNow I know what you meant back then\nWhen you told me this was the end",
+            "downloadable": false,
+            "download_count": 0,
+            "duration": 241971,
+            "full_duration": 241998,
+            "embeddable_by": "all",
+            "genre": "indie rock",
+            "has_downloads_left": false,
+            "id": 1990451711,
+            "kind": "track",
+            "label_name": "",
+            "last_modified": "2025-02-06T20:12:48Z",
+            "license": "all-rights-reserved",
+            "likes_count": 996,
+            "permalink": "myth",
+            "permalink_url": "https://soundcloud.com/acloudyskye/myth",
+            "playback_count": 29232,
+            "public": true,
+            "publisher_metadata":
+            {
+                "id": 1990451711,
+                "urn": "soundcloud:tracks:1990451711",
+                "artist": "acloudyskye",
+                "contains_music": true,
+                "isrc": "QZZ7N2471539",
+                "explicit": false,
+                "writer_composer": "Skye K."
+            },
+            "purchase_title": null,
+            "purchase_url": "https://acloudyskye.bandcamp.com/track/myth",
+            "release_date": "2024-12-18T00:00:00Z",
+            "reposts_count": 82,
+            "secret_token": null,
+            "sharing": "public",
+            "state": "finished",
+            "streamable": true,
+            "tag_list": "",
+            "title": "Myth",
+            "uri": "https://api.soundcloud.com/tracks/soundcloud%3Atracks%3A1990451711",
+            "urn": "soundcloud:tracks:1990451711",
+            "user_id": 256739171,
+            "visuals": null,
+            "waveform_url": "https://wave.sndcdn.com/AMcTBwTSLUiP_m.json",
+            "display_date": "2024-12-20T05:04:15Z",
+            "media":
+            {
+                "transcodings":
+                [
+                    {
+                        "url": "https://api-widget.soundcloud.com/media/soundcloud:tracks:1990451711/10e64564-f100-4a1e-80b9-ce4ea36e3f9b/stream/hls",
+                        "preset": "aac_160k",
+                        "duration": 241971,
+                        "snipped": false,
+                        "format":
+                        {
+                            "protocol": "hls",
+                            "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+                        },
+                        "quality": "sq",
+                        "is_legacy_transcoding": false
+                    },
+                    {
+                        "url": "https://api-widget.soundcloud.com/media/soundcloud:tracks:1990451711/cc1d536f-fb03-4647-b212-aea01169c66c/stream/hls",
+                        "preset": "aac_96k",
+                        "duration": 241971,
+                        "snipped": false,
+                        "format":
+                        {
+                            "protocol": "hls",
+                            "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+                        },
+                        "quality": "lq",
+                        "is_legacy_transcoding": false
+                    },
+                    {
+                        "url": "https://api-widget.soundcloud.com/media/soundcloud:tracks:1990451711/cc57b897-2508-40aa-aeef-efb9bb21830b/stream/hls",
+                        "preset": "abr_sq",
+                        "duration": 241971,
+                        "snipped": false,
+                        "format":
+                        {
+                            "protocol": "hls",
+                            "mime_type": "audio/mpegurl"
+                        },
+                        "quality": "sq",
+                        "is_legacy_transcoding": false
+                    }
+                ]
+            },
+            "station_urn": "soundcloud:system-playlists:track-stations:1990451711",
+            "station_permalink": "track-stations:1990451711",
+            "track_authorization": "n/a",
+            "monetization_model": "NOT_APPLICABLE",
+            "policy": "ALLOW",
+            "user":
+            {
+                "avatar_url": "https://i1.sndcdn.com/avatars-ca6mly8m3zUM0XYE-W3cwHg-large.jpg",
+                "first_name": "",
+                "followers_count": 9538,
+                "full_name": "",
+                "id": 256739171,
+                "kind": "user",
+                "last_modified": "2026-10-16T15:57:08Z",
+                "last_name": "",
+                "permalink": "acloudyskye",
+                "permalink_url": "https://soundcloud.com/acloudyskye",
+                "uri": "https://api.soundcloud.com/users/soundcloud%3Ausers%3A256739171",
+                "urn": "soundcloud:users:256739171",
+                "username": "acloudyskye",
+                "verified": true,
+                "city": "NYC",
+                "country_code": null,
+                "badges":
+                {
+                    "pro": false,
+                    "creator_mid_tier": false,
+                    "pro_unlimited": true,
+                    "verified": true
+                },
+                "station_urn": "soundcloud:system-playlists:artist-stations:256739171",
+                "station_permalink": "artist-stations:256739171"
+            }
+        },
+        {
+            "artwork_url": "https://i1.sndcdn.com/artworks-yFqKUhzkgeuVzgFe-M55BTA-large.jpg",
+            "caption": null,
+            "commentable": true,
+            "comment_count": 55,
+            "created_at": "2024-01-18T23:51:05Z",
+            "description": "DOWNLOAD THIS TRACK\nhttps://www.dropbox.com/scl/fi/1ecv43w1di0sno27kdpsz/The-Girl-from-Planet-024.wav?rlkey=8hzbsozk7w9izu4rsfdnb5jwv&dl=0\n\nCheck the YouTube upload here:\nhttps://www.youtube.com/watch?v=OgpYEPYx3Eg\n\nThumbnail Artwork:\nhttps://twitter.com/Saruky__/status/1748129195241205819\n\nMain Vocals\n\nCaramelldansen - Caramell\nSummit - Skrillex\nsummertime - maggie\nSTAY  - Justin Bieber/The Kid LAROI\nHotline Bling - Drake\nParty Rock Anthem - LMFAO\nANTONYMPH - Vylet Pony\nFishy Love - Griffinilla\nCalifornia Girls - Katy Perry\nLast Friday Night (T.G.I.F.) - Katy Perry\nTik Tok - Ke$ha\nSomebody That I Used To Know - Gotye\nRude - MAGIC!\nGood Time - Owl City\nToxic - Britney Spears\nFirework - Katy Perry\nBlinding Lights - The Weeknd\nCinema - Benny Benassi (Skrillex Mix)\nbad guy - Billie Eilish\nthank u, next - Ariana Grande\nTechnologic - Daft Punk\nThis Is How We Do - Katy Perry\nKill Everybody - Skrillex\nBaby - Justin Bieber\n\nBacking Vocals and Melodies\n\nShelter - Porter Robinson (V)\nDreamscape - 009 Sound System (V)\nScary Monsters And Nice Sprites - Skrillex (V)\nDating Start! - Toby Fox (M)\nGaster's Theme - Toby Fox (M)\nBeautiful Girls - Sean Kingston (M)\nA CYBER'S WORLD? - Toby Fox (M)\n\nBF's Melodies\n\nCaramelldansen - Caramell\nInto The Mind - Toby Fox",
+            "downloadable": false,
+            "download_count": 0,
+            "duration": 250251,
+            "full_duration": 250253,
+            "embeddable_by": "all",
+            "genre": "brainslurp",
+            "has_downloads_left": false,
+            "id": 1721426982,
+            "kind": "track",
+            "label_name": null,
+            "last_modified": "2026-05-15T17:11:40Z",
+            "license": "all-rights-reserved",
+            "likes_count": 1642,
+            "permalink": "the-girl-from-planet-024",
+            "permalink_url": "https://soundcloud.com/saruky/the-girl-from-planet-024",
+            "playback_count": 78517,
+            "public": true,
+            "publisher_metadata":
+            {
+                "id": 1721426982,
+                "urn": "soundcloud:tracks:1721426982",
+                "contains_music": true
+            },
+            "purchase_title": null,
+            "purchase_url": null,
+            "release_date": null,
+            "reposts_count": 121,
+            "secret_token": null,
+            "sharing": "public",
+            "state": "finished",
+            "streamable": true,
+            "tag_list": "Kaleidocore Nikku Hotline024 17Bucks",
+            "title": "The Girl From Planet 024",
+            "uri": "https://api.soundcloud.com/tracks/soundcloud%3Atracks%3A1721426982",
+            "urn": "soundcloud:tracks:1721426982",
+            "user_id": 467914710,
+            "visuals": null,
+            "waveform_url": "https://wave.sndcdn.com/0zX2jnjVwh1f_m.json",
+            "display_date": "2024-01-18T23:51:05Z",
+            "media":
+            {
+                "transcodings":
+                [
+                    {
+                        "url": "https://api-widget.soundcloud.com/media/soundcloud:tracks:1721426982/cc6bdd1a-d584-4af4-b15f-a2f97b8adc7e/stream/hls",
+                        "preset": "aac_160k",
+                        "duration": 250251,
+                        "snipped": false,
+                        "format":
+                        {
+                            "protocol": "hls",
+                            "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+                        },
+                        "quality": "sq",
+                        "is_legacy_transcoding": false
+                    },
+                    {
+                        "url": "https://api-widget.soundcloud.com/media/soundcloud:tracks:1721426982/3622d507-445d-478f-b18a-5ee21ded96de/stream/hls",
+                        "preset": "aac_96k",
+                        "duration": 250251,
+                        "snipped": false,
+                        "format":
+                        {
+                            "protocol": "hls",
+                            "mime_type": "audio/mp4; codecs=\"mp4a.40.2\""
+                        },
+                        "quality": "lq",
+                        "is_legacy_transcoding": false
+                    },
+                    {
+                        "url": "https://api-widget.soundcloud.com/media/soundcloud:tracks:1721426982/70a5a812-66cb-4869-bcf4-914523c7e5fd/stream/hls",
+                        "preset": "abr_sq",
+                        "duration": 250251,
+                        "snipped": false,
+                        "format":
+                        {
+                            "protocol": "hls",
+                            "mime_type": "audio/mpegurl"
+                        },
+                        "quality": "sq",
+                        "is_legacy_transcoding": false
+                    }
+                ]
+            },
+            "station_urn": "soundcloud:system-playlists:track-stations:1721426982",
+            "station_permalink": "track-stations:1721426982",
+            "track_authorization": "n/a",
+            "monetization_model": "NOT_APPLICABLE",
+            "policy": "ALLOW",
+            "user":
+            {
+                "avatar_url": "https://i1.sndcdn.com/avatars-TAHDiF8oc0YwyGD8-IwDLZg-large.jpg",
+                "first_name": "",
+                "followers_count": 9148,
+                "full_name": "",
+                "id": 467914710,
+                "kind": "user",
+                "last_modified": "2025-11-12T00:18:56Z",
+                "last_name": "",
+                "permalink": "saruky",
+                "permalink_url": "https://soundcloud.com/saruky",
+                "uri": "https://api.soundcloud.com/users/soundcloud%3Ausers%3A467914710",
+                "urn": "soundcloud:users:467914710",
+                "username": "Saru__",
+                "verified": false,
+                "city": "",
+                "country_code": null,
+                "badges":
+                {
+                    "pro": false,
+                    "creator_mid_tier": false,
+                    "pro_unlimited": false,
+                    "verified": false
+                },
+                "station_urn": "soundcloud:system-playlists:artist-stations:467914710",
+                "station_permalink": "artist-stations:467914710"
+            }
+        },
+        {
+            "id": 2231318987,
+            "kind": "track",
+            "monetization_model": "NOT_APPLICABLE",
+            "policy": "ALLOW"
+        },
+        {
+            "id": 1177170421,
+            "kind": "track",
+            "monetization_model": "NOT_APPLICABLE",
+            "policy": "ALLOW"
+        },
+        {
+            "id": 2079963513,
+            "kind": "track",
+            "monetization_model": "NOT_APPLICABLE",
+            "policy": "ALLOW"
+        },
+        {
+            "id": 1928966765,
+            "kind": "track",
+            "monetization_model": "NOT_APPLICABLE",
+            "policy": "ALLOW"
+        },
+        {
+            "id": 1678164360,
+            "kind": "track",
+            "monetization_model": "NOT_APPLICABLE",
+            "policy": "ALLOW"
+        },
+        {
+            "id": 404666847,
+            "kind": "track",
+            "monetization_model": "NOT_APPLICABLE",
+            "policy": "ALLOW"
+        },
+        {
+            "id": 2149162752,
+            "kind": "track",
+            "monetization_model": "NOT_APPLICABLE",
+            "policy": "ALLOW"
+        },
+        {
+            "id": 2133543384,
+            "kind": "track",
+            "monetization_model": "NOT_APPLICABLE",
+            "policy": "ALLOW"
+        },
+        {
+            "id": 2153183439,
+            "kind": "track",
+            "monetization_model": "NOT_APPLICABLE",
+            "policy": "ALLOW"
+        },
+        {
+            "id": 1556860405,
+            "kind": "track",
+            "monetization_model": "NOT_APPLICABLE",
+            "policy": "ALLOW"
+        },
+        {
+            "id": 1570346272,
+            "kind": "track",
+            "monetization_model": "NOT_APPLICABLE",
+            "policy": "ALLOW"
+        },
+        {
+            "id": 1464429790,
+            "kind": "track",
+            "monetization_model": "NOT_APPLICABLE",
+            "policy": "ALLOW"
+        },
+        {
+            "id": 884000704,
+            "kind": "track",
+            "monetization_model": "NOT_APPLICABLE",
+            "policy": "ALLOW"
+        },
+        {
+            "id": 940636666,
+            "kind": "track",
+            "monetization_model": "NOT_APPLICABLE",
+            "policy": "ALLOW"
+        },
+        {
+            "id": 921819076,
+            "kind": "track",
+            "monetization_model": "NOT_APPLICABLE",
+            "policy": "ALLOW"
+        },
+        {
+            "id": 290447193,
+            "kind": "track",
+            "monetization_model": "NOT_APPLICABLE",
+            "policy": "ALLOW"
+        },
+        {
+            "id": 279307903,
+            "kind": "track",
+            "monetization_model": "NOT_APPLICABLE",
+            "policy": "ALLOW"
+        },
+        {
+            "id": 283403425,
+            "kind": "track",
+            "monetization_model": "NOT_APPLICABLE",
+            "policy": "ALLOW"
+        },
+        {
+            "id": 2196065759,
+            "kind": "track",
+            "monetization_model": "NOT_APPLICABLE",
+            "policy": "ALLOW"
+        },
+        {
+            "id": 1150953253,
+            "kind": "track",
+            "monetization_model": "NOT_APPLICABLE",
+            "policy": "ALLOW"
+        },
+        {
+            "id": 1277414131,
+            "kind": "track",
+            "monetization_model": "NOT_APPLICABLE",
+            "policy": "ALLOW"
+        },
+        {
+            "id": 1138431688,
+            "kind": "track",
+            "monetization_model": "NOT_APPLICABLE",
+            "policy": "ALLOW"
+        },
+        {
+            "id": 1414300450,
+            "kind": "track",
+            "monetization_model": "NOT_APPLICABLE",
+            "policy": "ALLOW"
+        },
+        {
+            "id": 2306446967,
+            "kind": "track",
+            "monetization_model": "NOT_APPLICABLE",
+            "policy": "ALLOW"
+        },
+        {
+            "id": 1259044183,
+            "kind": "track",
+            "monetization_model": "NOT_APPLICABLE",
+            "policy": "ALLOW"
+        },
+        {
+            "id": 800290315,
+            "kind": "track",
+            "monetization_model": "NOT_APPLICABLE",
+            "policy": "ALLOW"
+        },
+        {
+            "id": 2312855138,
+            "kind": "track",
+            "monetization_model": "NOT_APPLICABLE",
+            "policy": "ALLOW"
+        },
+        {
+            "id": 1138445353,
+            "kind": "track",
+            "monetization_model": "NOT_APPLICABLE",
+            "policy": "ALLOW"
+        },
+        {
+            "id": 1959859475,
+            "kind": "track",
+            "monetization_model": "NOT_APPLICABLE",
+            "policy": "ALLOW"
+        },
+        {
+            "id": 2209712243,
+            "kind": "track",
+            "monetization_model": "NOT_APPLICABLE",
+            "policy": "ALLOW"
+        },
+        {
+            "id": 928819057,
+            "kind": "track",
+            "monetization_model": "NOT_APPLICABLE",
+            "policy": "ALLOW"
+        },
+        {
+            "id": 1752067131,
+            "kind": "track",
+            "monetization_model": "NOT_APPLICABLE",
+            "policy": "ALLOW"
+        },
+        {
+            "id": 1185010789,
+            "kind": "track",
+            "monetization_model": "NOT_APPLICABLE",
+            "policy": "ALLOW"
+        },
+        {
+            "id": 1285760335,
+            "kind": "track",
+            "monetization_model": "NOT_APPLICABLE",
+            "policy": "ALLOW"
+        },
+        {
+            "id": 618136227,
+            "kind": "track",
+            "monetization_model": "NOT_APPLICABLE",
+            "policy": "ALLOW"
+        },
+        {
+            "id": 2275866269,
+            "kind": "track",
+            "monetization_model": "NOT_APPLICABLE",
+            "policy": "ALLOW"
+        }
+    ],
+    "track_count": 41
+}

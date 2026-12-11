@@ -4,363 +4,59 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>\x3C/script></title>
-	<link rel="icon" type="image/x-icon" href="./favicon.ico" />
-  <meta content="x3CTF 2026" property="og:title" />
-  <meta content="\x3C/script>" property="og:description" />
-  <meta content="https://x3c.tf/" property="og:url" />
-  <meta content="#F7F7E4" data-react-helmet="true" name="theme-color" />
-	<link rel="icon" type="image/png" href="favicon.ico" />
-	<style>
-		@font-face {
-			font-family: "Nokia";
-			src: url("nokiafc22.ttf") format("truetype");
+  	<meta content="x3CTF" property="og:title" />
+  	<meta content="\x3C/script>" property="og:description" />
+  	<meta content="https://x3c.tf/" property="og:url" />
+  	<meta content="#474B79" name="theme-color" />
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@0,600&family=Cherry+Bomb+One&display=block" rel="stylesheet">
+	<link rel="icon" type="image/x-icon" href="favicon.ico" />
+	<style type="text/css">
+		body,html {
+			font-family: system-ui, sans-serif;
+			background: linear-gradient(#15545d, #8b8fa9 30%),linear-gradient(#419CA8,#BEBEBF 30%);
+			color: #224;
+			height: 100%;
+			overflow: hidden;
+			align-content: center;
+			text-align: center;
 		}
-		@font-face {
-			font-family: "XanhMono";
-			src: url("XanhMono-Regular.ttf") format("truetype");
-		}
-
-		html, body {
-			background: #f7f7e4;
-			font-family: Nokia, monospace;
-			font-size: 16px;
-			line-height: 1.1;
-			text-size-adjust: none;
-  			-webkit-text-size-adjust: none;
-  			color-scheme: light;
-  			color: #444;
-		}
-
 		h1 {
-			font-size: 2em;
-			font-weight: normal;
-			color: #000;
-			@media (width >= 800px) {
-				margin-top: 0;
-			}
+			font-family: "Cherry Bomb One", sans-serif;
 		}
-		h2 {
-			font-size: 1em;
-			text-transform: uppercase;
-			font-weight: normal;
-			background: #d4e1e9;
-			color: #000;
-/*			width: fit-content;*/
-			padding: 3px 3px 0 3px;
-			margin-bottom: -8px;
-		}
-		body {
-			transform: rotate3d(0, 0, 1, 0deg);
-		}
-		section {
-			@media (width >= 800px) {
-				max-width: 400px;
-			}
-		}
-		a[href] {
-			color: #757575;
-			color: #00F;
-		}
-		#countdown {
-			font-size: 3em;
-			text-align: right;
-			@media (width >= 800px) {
-				position: fixed;
-				top: 0;
-				left: 0;
-				transform: translate(calc(50vw - 200px + 400px - 50%), calc(50vh - 50%)) rotate(45deg) skew(45deg, 0);
-				font-size: min(10vw, 20vh);
-			}
-			margin: 0;
-			font-family: "XanhMono", monospace;
-			color: #4b492f;
-			z-index: -1;
-		}
-		::selection {
-			color:#F7F7E4;
-			background:#444444;
-		}
-		ecsc-rules {
-			display: block;
-			background: #000518;
-			color: #FFF;
-			font-family: sans-serif;
-			padding: 4px 16px;
-			margin: 8px 0 8px -50px;
-			border-radius: 8px;
-			p:has(i) {
-				text-wrap: pretty;
-			}
-			i {
-				color: #57C1FF;
-			}
-			a[href] {
-				color: inherit;
-			}
-		}
-		#account {
-			& > div {
-				display: flex;
-				gap: 8px;
-				align-items: center;
-			}
-			button { background:#4B492F; color:#FFF; font:inherit; border:none; cursor:pointer; padding: 8px 12px }
+		a {
+			display: inline-block;
+           	text-decoration: none;
+           	img {
+           		box-shadow: 0 3px 3px 0 #0008;
+           		border-radius: 22px;
+           	}
+			&:hover img {
+                filter: brightness(1.1);
+            }
+            &:active img {
+                filter: brightness(0.8);
+            }
+            p {
+            	font-family: Arimo, Helvetica, sans-serif;
+            	font-weight: 600;
+            	color: #FFF;
+            	text-shadow: 0 3px 1px #0008;
+            	margin: 8px 0 0;
+            }
+            @media not (prefers-reduced-motion: reduce) {
+            	transition: scale 0.1s;
+            	&:hover:not(:active) {
+            		scale: 1.03;
+            	}
+            }
 		}
 	</style>
 </head>
 <body>
-<div></div>
-<h1>x3CTF 2026</h1>
-<p id="countdown"></p>
-<section id="account">
-	<p>
-	<div class="loggedIn" style="display:none">
-		<button onclick="xD.logout()">Log out</button><div id="username">asdasd</div>
-	</div>
-	<div class="loggedOut">
-		<button onclick="xD.login()">Log in</button><button onclick="document.location.href='https://idp.x3c.tf/if/flow/berg-enrollment/'">Register</button>
-	</div>
-	</p>
-</section>
-<section>
-<h2>About</h2>
-
-<p>x3CTF is a cute little jeopardy-style CTF with web, pwn, rev, crypto, and misc challs!</p>
-
-<p>x3CTF 2026 will run from Dec 4th 18:00 UTC until Dec 6th 18:00 UTC (48h). Be here a few minutes early for a fun surprise ^_^.</p>
-
-<p>Check us out on <a href="https://ctftime.org/event/3450">CTFtime</a>, join our <a href="https://discord.gg/WpFHfD6nqH">Discord</a> server, and explore our <a href="/archive/">previous years' archives</a>.</p>
-<section>
-</section>
-<h2>Prizes</h2>
-
-<p>List of prizes:</p>
-
-...
-
-<p>We haven't figured them out yet, sorry :(.</p>
-
-<p>We reserve the right to not send out a physical prize if shipping it would be prohibitively difficult or expensive (<a href="https://www.omniva.ee/public/files/failid/hinnakiri-rv-pakiteenused-era-est-en-2024.pdf">shipping costs</a> over 50€ will be decided on a case-by-case basis).</p>
-</section>
-<section>
-<h2>Rules</h2>
-
-<ol>
-<li>You are allowed to play either individually or with a team. When playing with a team, register and use a single account for the entire team.  
-<ol> same as the other one
-<li>If playing on a team, you are allowed to also have 1 personal account, but you are not allowed to submit flags on the personal account.  </li>
-</ol></li>
-<li>There is no bruteforce or scanning of public infrastructure required to solve the challenges.  </li>
-<li>Attacking or abusing the organizers infrastructure is forbidden.<br />
-Valid challenge targets are located at:  
-<ol>
-<li>https://&lt;UUID>.x3c.tf&ZeroWidthSpace;:1337  </li>
-<li>https://&lt;UUID>.x3c.tf&ZeroWidthSpace;:31337  </li>
-<li>instances.x3c.tf:30000-65535 (tcp/udp)  </li>
-</ol></li>
-<li>Don't share flags or discuss challenges outside of your team while the CTF is running. <br>
-<ul>
-<li>You are, of course, allowed to discuss the challenges and share solutions once the CTF has ended.  </li>
-</ul></li>
-<li><b>No AI.</b> <br>
-<ul>
-<li><details><summary>(more details)</summary>
-<ecsc-rules>
-<p><b><i>We're stealing the <a href="https://handbook.ecsc2026.de/competition/#611-llm-usage-restrictions">ECSC no AI policy</a>, so essentially:</i></b></p>
-<p>The use of large language models (LLMs) is restricted during the competition. This section describes which kinds of LLM usage are allowed and which are prohibited.</p>
-<p>The term LLM is used here, but the same rules apply to other models that behave similarly to an LLM, even if they are not formally LLMs.</p>
-<p>It is not always clear whether a service uses an LLM, and the LLM features are not always easy to turn off. To leave participants as much freedom as possible within the spirit of the competition, below is a non-exhaustive list of cases where the organizers have a clear stance.</p>
-<p><b>Prohibited</b></p>
-<ul>
-<li>Agentic AI, such as Codex or Claude Code
-<li>LLM-based chats, such as ChatGPT
-<li>LLM-based code completion, such as Copilot
-<li>AI summaries in search engines such as Google
-<li>AI search, such as Google Search in AI mode
-<li>Locally run models
-</ul>
-<p><b>Allowed, for their intended purpose only</b></p>
-<ul>
-<li>Translation software, such as DeepL, for translating text
-<li>OCR software
-<li>Pregenerated content, such as LLM-generated blog posts or services like DeepWiki. The content must be pregenerated: using any interactive LLM features these services offer (e.g. DeepWiki's chat) is forbidden.
-</ul>
-<p>If you are unsure whether a service you want to use is allowed, ask the organizers.</p>
-</ecsc-rules>
-</details></li>
-</ul></li>
-<li>Have fun! <br>
-<ul>
-<li>Let others have fun too! We're an inclusive CTF and discrimination or harassment will not be tolerated.</li>
-</ul></li>
-</ol>
-</section>
-<section>
-<h2>Credits</h2>
-
-<p>The x3CTF team consists of <a href="https://blog.gk.wtf/">Coderion</a>, <a href="https://dagurb.com">DagurB</a>, Raptor, rdx4.2, <a href="https://lyra.horse">Rebane</a>, and ShadowCone.<br />
-We're using the Berg CTF Platform by <a href="https://norelect.ch/">NoRelect</a>, with a custom frontend by Rebane.<br />
-Music: ??? (surprise!)</p>
-</section>
-2026 nya~
-<script type="text/javascript">
-const PRE_SITE_VER = 1;
-const TARGET_TIME = 1796407200*1000;
-
-// rebane epic oidc
-if (!window?.xD)
-    window.xD = (() => {
-        const REDIRECT_URI = document.domain.includes("test") ? `https://${document.domain}/frontend/oidc-callback` : "https://x3c.tf/";
-        const LOGOUT_URI = "https://idp.x3c.tf/if/flow/default-invalidation-flow/";
-        const CLIENT_ID = "berg-client";
-        const PRE = "x26";
-        let refreshTimeout;
-
-        async function bufferToBase64(buffer) {
-          const base64url = await new Promise(r => {
-            const reader = new FileReader()
-            reader.onload = () => r(reader.result)
-            reader.readAsDataURL(new Blob([buffer]))
-          });
-          return base64url.slice(base64url.indexOf(',') + 1);
-        }
-    
-        function cryptoHex(bytes) {
-            return Array.from(crypto.getRandomValues(new Uint8Array(bytes)))
-                .map(b => b.toString(16).padStart(2, '0')).join('');
-        }
-    
-        async function login() {
-            const state = cryptoHex(16);
-            const code_verifier = cryptoHex(32);
-            const code_verifier_enc = new TextEncoder().encode(code_verifier);
-            const hashBuffer = await crypto.subtle.digest('SHA-256', code_verifier_enc);
-            const code_challenge = (await bufferToBase64(new Uint8Array(hashBuffer))).replace(/=/g, "").replace(/\+/g, "-").replace(/\//g, "_");
-    
-            localStorage.setItem(`${PRE}-state`, state);
-            localStorage.setItem(`${PRE}-verifier`, code_verifier);
-    
-            const params = {
-                "client_id": CLIENT_ID,
-                "redirect_uri": REDIRECT_URI,
-                "response_type": "code",
-                "scope": "openid offline_access",
-                "state": state,
-                "code_challenge": code_challenge,
-                "code_challenge_method": "S256",
-                "response_mode": "query",
-            };
-            document.location = `/api/openid/authorize?${new URLSearchParams(params)}`;
-        }
-    
-        async function logout() {
-            localStorage.removeItem(`${PRE}-refresh`);
-            await fetch("/api/openid/end-session");
-            document.location.href = LOGOUT_URI;
-        }
-    
-        async function fetchAccessToken(code = null) {
-            const params = code ? {
-                "client_id": CLIENT_ID,
-                "code": code,
-                "redirect_uri": REDIRECT_URI,
-                "code_verifier": localStorage.getItem(`${PRE}-verifier`),
-                "grant_type": "authorization_code",
-            } : {
-                "client_id": CLIENT_ID,
-                "refresh_token": localStorage.getItem(`${PRE}-refresh`),
-                "grant_type": "refresh_token",
-            };
-            try {
-                const resp = await fetch("/api/openid/token", {
-                      "headers": { "content-type": "application/x-www-form-urlencoded" },
-                      "body": new URLSearchParams(params),
-                      "method": "POST",
-                    });
-                const {access_token, refresh_token, expires_in} = await resp.json();
-                if (refreshTimeout)
-                    clearTimeout(refreshTimeout);
-                refreshTimeout = setTimeout(() => fetchAccessToken(), expires_in*1000);
-                localStorage.setItem(`${PRE}-refresh`, refresh_token);
-                localStorage.setItem(`${PRE}-access`, access_token);
-                localStorage.setItem(`${PRE}-expires`, Math.floor(Date.now()/1000 + expires_in));
-                return access_token;
-            } catch (e) {
-                // idk some error, token probably expired
-                console.error(e);
-                localStorage.removeItem(`${PRE}-refresh`);
-            }
-        }
-
-        async function getAccessToken() {
-            const refresh_token = localStorage.getItem(`${PRE}-refresh`);
-            if (!refresh_token || refresh_token === "undefined") return localStorage.removeItem(`${PRE}-refresh`);
-            const expires_at = parseInt(localStorage.getItem(`${PRE}-expires`, 0));
-            if (!isNaN(expires_at) && Date.now()/1000 < expires_at) return localStorage.getItem(`${PRE}-access`);
-            return await fetchAccessToken();
-        }
-
-        async function getHeader() {
-            const access_token = await getAccessToken();
-            return access_token ? {"Authorization": `Bearer ${access_token}`} : {};
-        }
-        
-        async function init() {
-            const urlParams = new URLSearchParams(window.location.search);
-            const state = localStorage.getItem(`${PRE}-state`);
-            if (state && urlParams.get("state") === state) {
-                const code = urlParams.get("code");
-                if (code) {
-                    history.pushState({}, "", "?");
-                    localStorage.removeItem(`${PRE}-state`);
-                    await fetchAccessToken(code);
-                }
-            }
-        }
-
-        return {init, login, logout, getHeader, getAccessToken};
-    })();
-
-const time_offset = null;
-
-const countdownTime = document.querySelector("#countdown");
-
-function getOffsetTime(canFallback = false) {
-	if (time_offset === null) return canFallback ? Date.now() : 0;
-	return Date.now() - time_offset;
-}
-
-function animate() {
-	const timeLeft = (TARGET_TIME-getOffsetTime(true))/1000;
-	const timeSplit = [Math.floor(timeLeft/24/60/60), (timeLeft/60/60)%24, (timeLeft/60)%60, timeLeft%60, timeLeft%1];
-	const timeText = 
-		(timeSplit[0] ? (`${timeSplit[0]}:`) : ``) +
-		timeSplit.slice(1,4).map(t => String(Math.floor(t)).padStart(2,"0")).join(":") +
-		(timeSplit[0] ? "" : ("." + String(timeSplit[4]).slice(2,5).padEnd(3,"0")));
-	countdownTime.textContent = timeText;//.replace(/1/g,"I");
-	if (timeLeft <= 3600) {
-		document.location.reload();
-		return;
-	}
-}
-
-async function checkLogin() {
-	try {
-		const playerData = (await (await fetch("./api/players/current", {"headers": await xD.getHeader()})).json());
-		document.querySelector("#username").innerText = playerData.name;
-		document.querySelectorAll(".loggedOut").forEach(e => e.style.display = "none");
-		document.querySelectorAll(".loggedIn").forEach(e => e.style.display = "");
-		localStorage.setItem("x26-username", playerData?.name);
-		localStorage.setItem("x26-userid", playerData?.id);
-	} catch {}
-}
-
-window.onload = async () => {
-	animate();
-	setInterval(animate, 1000);
-	await xD.init();
-	checkLogin();
-}
-</script>
+<h1>x3CTF 2026 is over.</h1>
+<a href="/archive"><img draggable=false width=115 height=115 src="/archive/2026/design/x3app.svg"><p>x3CTF archive</p></a>
+<p style="color:#224;margin-bottom:60px">see you next time <span style="font-family:sans-serif">^_-</span></p>
 </body>
 </html>
